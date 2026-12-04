@@ -79,23 +79,23 @@
       <div class="search-container">
         <div class="search-input-wrapper">
           <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="global-search-input" class="search-input" placeholder="Buscar en todos los parciales (ej: CSMA, CIDR, OSI, CRC)..." autocomplete="off">
-          <button id="btn-clear-search" class="btn-clear-search" style="display: none;" title="Limpiar búsqueda">&times;</button>
+          <input type="search" id="global-search-input" class="search-input" placeholder="Buscar en todos los parciales (ej: CSMA, CIDR, OSI, CRC)..." autocomplete="off" aria-label="Buscar preguntas, respuestas y explicaciones" aria-controls="search-results-panel">
+          <button id="btn-clear-search" class="btn-clear-search" type="button" style="display: none;" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
         </div>
         <!-- Panel de Resultados de Búsqueda -->
-        <div id="search-results-panel" class="search-results-panel" style="display: none;">
+        <div id="search-results-panel" class="search-results-panel" style="display: none;" role="region" aria-label="Resultados de búsqueda">
           <div class="search-results-header">
-            <span id="search-results-count" class="search-results-count">0 conceptos encontrados</span>
+            <span id="search-results-count" class="search-results-count" role="status" aria-live="polite" aria-atomic="true">0 preguntas encontradas</span>
             <button id="btn-close-search" class="btn btn-ghost btn-sm">Cerrar búsqueda</button>
           </div>
-          <div id="search-results-list" class="search-results-list">
+          <div id="search-results-list" class="search-results-list" role="list" aria-label="Preguntas encontradas">
             <!-- Resultados inyectados dinámicamente -->
           </div>
         </div>
       </div>
 
       <!-- RESUMEN RÁPIDO DE PROGRESO -->
-      <div class="menu-kpi-strip" aria-label="Resumen de progreso">
+      <div class="menu-kpi-strip" role="group" aria-label="Resumen de progreso">
         <div class="kpi-pill">
           <span class="kpi-pill-label">Banco total</span>
           <span class="kpi-pill-value"><span id="kpi-total-questions">826</span> preguntas</span>
@@ -246,8 +246,8 @@
             <span id="score-badge-unidad1" class="topic-best-score">Sin intentos</span>
           </div>
           <div class="topic-card-content">
-            <h3 class="topic-card-title">Unidad 1</h3>
-            <span id="card-meta-unidad1" class="topic-card-meta">40 preguntas &bull; Conceptos y Fundamentos</span>
+            <h3 class="topic-card-title">Fundamentos de redes</h3>
+            <span id="card-meta-unidad1" class="topic-card-meta">40 preguntas &bull; Arquitectura, modelos y conceptos</span>
           </div>
           <div class="topic-card-progress">
             <div id="topic-progress-unidad1" class="topic-card-progress-fill"></div>
@@ -262,8 +262,8 @@
             <span id="score-badge-unidad2" class="topic-best-score">Sin intentos</span>
           </div>
           <div class="topic-card-content">
-            <h3 class="topic-card-title">Unidad 2</h3>
-            <span id="card-meta-unidad2" class="topic-card-meta">135 preguntas &bull; Capa Enlace y Conmutación</span>
+            <h3 class="topic-card-title">Enlace de datos y conmutación</h3>
+            <span id="card-meta-unidad2" class="topic-card-meta">135 preguntas &bull; Tramas, Ethernet y switching</span>
           </div>
           <div class="topic-card-progress">
             <div id="topic-progress-unidad2" class="topic-card-progress-fill"></div>
@@ -278,8 +278,8 @@
             <span id="score-badge-unidad3" class="topic-best-score">Sin intentos</span>
           </div>
           <div class="topic-card-content">
-            <h3 class="topic-card-title">Unidad 3</h3>
-            <span id="card-meta-unidad3" class="topic-card-meta">60 preguntas &bull; Capa de Red y Ruteo</span>
+            <h3 class="topic-card-title">Capa de Red y enrutamiento</h3>
+            <span id="card-meta-unidad3" class="topic-card-meta">60 preguntas &bull; Direccionamiento IPv4 y protocolos de ruteo</span>
           </div>
           <div class="topic-card-progress">
             <div id="topic-progress-unidad3" class="topic-card-progress-fill"></div>
@@ -339,7 +339,7 @@
           </button>
 
           <!-- Botón de Marcar con Estrella en la pregunta actual -->
-          <button id="btn-star-question" class="btn btn-outline btn-sm btn-star" title="Marcar con estrella (Atajo: S o *)">
+          <button id="btn-star-question" class="btn btn-outline btn-sm btn-star" title="Marcar con estrella (Atajo: S o *)" aria-pressed="false">
             <svg class="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span id="star-btn-label">Marcar</span>
           </button>
@@ -408,7 +408,7 @@
 
         <!-- Barra de Progreso Visual -->
         <div class="progress-bar-container">
-          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          <div id="progress-bar-fill" class="progress-bar-fill" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-valuetext="0 de 50 preguntas respondidas"></div>
         </div>
       </div>
 
@@ -421,7 +421,7 @@
               <span id="question-topic-pill" class="question-topic-pill" style="display: none;">IPv4</span>
             </div>
             <div class="question-header-right">
-              <span id="question-status-badge" class="question-status-badge pending">Pendiente</span>
+              <span id="question-status-badge" class="question-status-badge pending" aria-live="polite">Pendiente</span>
             </div>
           </div>
 
@@ -435,7 +435,7 @@
           </div>
 
           <!-- Caja de Feedback Inmediato (Acierto/Error + info) - Se oculta en modo Simulacro -->
-          <div id="feedback-box" class="feedback-box" style="display: none;">
+          <div id="feedback-box" class="feedback-box" style="display: none;" role="status" aria-live="polite" aria-atomic="true">
             <div class="feedback-header">
               <span id="feedback-icon" class="feedback-icon"></span>
               <span id="feedback-title" class="feedback-title">Explicación</span>
@@ -940,12 +940,14 @@
     </div>
 
     <!-- Toast de Notificaciones -->
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   </div>
 
   <!-- Scripts: Primero la base de datos embebida (para funcionamiento sin CORS ni servidor), luego la lógica de app.js -->
   <script src="data.js"></script>
+  <script src="quiz-core.js"></script>
+  <script src="quiz-storage.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

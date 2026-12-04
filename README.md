@@ -11,6 +11,15 @@ Aplicación web estática para estudiar Redes de Datos. Incluye **826 preguntas*
 - Flashcards, buscador global, historial de intentos y seguimiento del progreso.
 - Persistencia local en el navegador mediante `localStorage`.
 
+## Organización y contenido
+
+- `data.js` contiene el banco offline; los JSON son sus fuentes por tema.
+- `quiz-core.js` concentra búsqueda normalizada (sin distinguir acentos) y distribución ponderada de preguntas.
+- `quiz-storage.js` encapsula la persistencia, valida datos leídos y avisa en consola si el navegador bloquea o no puede interpretar el almacenamiento.
+- `app.js` coordina las vistas, la interacción y los modos de práctica.
+
+Se conservan dos enunciados idénticos en temas distintos del Parcial 1 (FCS en Acceso al medio/Unidad 2 y CIDR en IPv4/Unidad 3) para mantener la práctica contextual de cada tema. El verificador los reporta sin reducir el conteo.
+
 ## Abrir el quiz
 
 Descargá o cloná el proyecto y abrí `index.html` en un navegador moderno. El banco completo está integrado en `data.js`, por lo que la aplicación también funciona al abrir el archivo directamente (`file://`).
@@ -41,4 +50,4 @@ node --check app.js
 node check_ids.js
 ```
 
-El verificador comprueba las referencias de IDs, la estructura de las preguntas y que `data.js` coincida con los bancos JSON.
+El verificador comprueba referencias de IDs, estructura y duplicados exactos de opciones, paridad entre `data.js` y los JSON, y casos de búsqueda, ponderación y persistencia.

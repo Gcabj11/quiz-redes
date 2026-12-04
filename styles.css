@@ -1398,6 +1398,7 @@ body {
   font-size: 0.94rem;
   color: var(--text-main);
   line-height: 1.55;
+  white-space: pre-line;
 }
 
 /* ==========================================================================
@@ -2928,11 +2929,13 @@ body.zen-active .btn-zen-floating-exit {
   .jump-control {
     order: 3;
     width: 100%;
+    min-width: 0;
   }
 
   .jump-select {
     flex: 1;
     max-width: none;
+    min-width: 0;
     min-height: 38px;
   }
 
@@ -3361,6 +3364,8 @@ body.zen-active .btn-zen-floating-exit {
 /* Buscador accionable */
 .search-result-top {
   justify-content: space-between;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .search-result-actions {
@@ -3401,5 +3406,45 @@ body.zen-active .btn-zen-floating-exit {
   .resume-banner-actions {
     width: 100%;
     justify-content: flex-end;
+  }
+}
+
+.topic-card-title,
+.topic-card-meta,
+.question-text,
+.option-text,
+.feedback-content,
+.search-result-q,
+.search-result-info,
+.quiz-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .header-actions {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .search-result-actions {
+    flex-wrap: wrap;
+  }
+
+  .topic-filter-row > label {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -48,42 +48,42 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'unidad1': {
       id: 'unidad1',
-      title: 'Unidad 1',
+      title: 'Fundamentos de redes',
       file: 'redes_de_datos_unidad_1_editado.json',
       expectedCount: 40,
-      summary: 'Conceptos y Fundamentos',
+      summary: 'Arquitectura, modelos y conceptos',
       parcial: 1
     },
     'unidad2': {
       id: 'unidad2',
-      title: 'Unidad 2',
+      title: 'Enlace de datos y conmutación',
       file: 'redes_de_datos_unidad_2_editado.json',
       expectedCount: 135,
-      summary: 'Capa Enlace y Conmutación',
+      summary: 'Tramas, Ethernet y switching',
       parcial: 1
     },
     'unidad3': {
       id: 'unidad3',
-      title: 'Unidad 3',
+      title: 'Capa de Red y enrutamiento',
       file: 'redes_de_datos_unidad_3_editado.json',
       expectedCount: 60,
-      summary: 'Capa de Red y Ruteo',
+      summary: 'Direccionamiento IPv4 y protocolos de ruteo',
       parcial: 1
     },
     'p2-unidad3': {
       id: 'p2-unidad3',
-      title: 'Unidad 3 · Parcial 2',
+      title: 'Enrutamiento y MPLS',
       file: 'redes_de_datos_unidad_3_p2.json',
       expectedCount: 49,
-      summary: 'Encaminamiento y MPLS',
+      summary: 'Rutas, protocolos y etiquetas MPLS',
       parcial: 2
     },
     'p2-unidad4': {
       id: 'p2-unidad4',
-      title: 'Unidad 4 · Parcial 2',
+      title: 'Direccionamiento IP y DHCP',
       file: 'redes_de_datos_unidad_4_p2.json',
       expectedCount: 58,
-      summary: 'IPv4, IPv6 y DHCP',
+      summary: 'IPv4, IPv6, ARP y configuración dinámica',
       parcial: 2
     },
     'p3-aplicacion': {
@@ -96,10 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'p3-integradoras': {
       id: 'p3-integradoras',
-      title: 'Integradoras',
+      title: 'Repaso integrador de redes',
       file: 'redes_de_datos_integradoras_editado.json',
       expectedCount: 108,
-      summary: 'Conceptos de varias unidades',
+      summary: 'Preguntas que combinan varias unidades',
       parcial: 3
     },
     'p3-nat-pat': {
@@ -112,10 +112,10 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'p3-pregunteros': {
       id: 'p3-pregunteros',
-      title: 'Pregunteros',
+      title: 'Banco de preguntas de repaso',
       file: 'redes_de_datos_pregunteros_editado.json',
       expectedCount: 90,
-      summary: 'Preguntas de repaso',
+      summary: 'Repaso general de los contenidos',
       parcial: 3
     },
     'p3-seguridad': {
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // ESTADO MODO ZEN
   // ==========================================
-  let isZenMode = (localStorage.getItem(STORAGE_KEY_ZEN) === 'true');
+  let isZenMode = (QuizStorage.get(STORAGE_KEY_ZEN) === 'true');
 
   // ==========================================
   // ELEMENTOS DEL DOM
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // MOTOR 2: SINTETIZADOR DE AUDIO (WEB AUDIO API)
   // ==========================================
   let audioCtx = null;
-  let isSoundEnabled = (localStorage.getItem(STORAGE_KEY_SOUND) !== 'false');
+  let isSoundEnabled = (QuizStorage.get(STORAGE_KEY_SOUND) !== 'false');
 
   function getAudioContext() {
     if (!audioCtx) {
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function toggleSoundSetting() {
     isSoundEnabled = !isSoundEnabled;
-    localStorage.setItem(STORAGE_KEY_SOUND, isSoundEnabled ? 'true' : 'false');
+    QuizStorage.set(STORAGE_KEY_SOUND, isSoundEnabled ? 'true' : 'false');
     updateSoundButtonUI();
     if (isSoundEnabled) {
       playClickSound();
@@ -602,11 +602,13 @@ document.addEventListener('DOMContentLoaded', () => {
       soundIconOff.style.display = 'none';
       btnSoundToggle.classList.remove('is-muted');
       btnSoundToggle.title = 'Sonido activado (Atajo: U)';
+      btnSoundToggle.setAttribute('aria-label', 'Activar o silenciar sonido. Sonido activado.');
     } else {
       soundIconOn.style.display = 'none';
       soundIconOff.style.display = 'block';
       btnSoundToggle.classList.add('is-muted');
       btnSoundToggle.title = 'Sonido silenciado (Atajo: U)';
+      btnSoundToggle.setAttribute('aria-label', 'Activar o silenciar sonido. Sonido silenciado.');
     }
   }
 
@@ -982,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
         danger: true
       });
       if (ok) {
-        localStorage.removeItem(STORAGE_KEY_HISTORY);
+        QuizStorage.remove(STORAGE_KEY_HISTORY);
         updateHistoryBadge();
         renderHistoryList();
         showToast('Historial borrado');
@@ -1207,18 +1209,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
 
   function getStoredItems(key) {
-    try {
-      const data = localStorage.getItem(key);
-      return data ? JSON.parse(data) : [];
-    } catch (e) {
-      return [];
-    }
+    return QuizStorage.getJSON(key, [], Array.isArray);
   }
 
   function setStoredItems(key, items) {
-    try {
-      localStorage.setItem(key, JSON.stringify(items));
-    } catch (e) {}
+    QuizStorage.setJSON(key, items);
   }
 
   function getQuestionKey(q) {
@@ -1293,6 +1288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateStarButtonUI() {
     const isStarred = isCurrentQuestionStarred();
+    btnStarQuestion.setAttribute('aria-pressed', String(isStarred));
     if (isStarred) {
       btnStarQuestion.classList.add('is-starred');
       starBtnLabel.textContent = 'Marcada';
@@ -1310,7 +1306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateSurvivalBestBadge() {
-    const best = parseInt(localStorage.getItem(STORAGE_KEY_SURVIVAL) || '0', 10);
+    const best = Math.max(0, parseInt(QuizStorage.get(STORAGE_KEY_SURVIVAL) || '0', 10) || 0);
     survivalBestStreak = best;
     if (badgeSurvivalStreak) {
       badgeSurvivalStreak.textContent = `Récord: ${best}`;
@@ -1419,60 +1415,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveBestScoreForTopic(topicId, percentage) {
     if (!topicId || ['simulacro', 'errors', 'starred', 'survival', 'global'].includes(topicId)) return;
-    try {
-      const scores = JSON.parse(localStorage.getItem(STORAGE_KEY_SCORES) || '{}');
-      const prev = scores[topicId] || 0;
-      if (percentage > prev) {
-        scores[topicId] = percentage;
-        localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(scores));
-        updateTopicBestScoresUI();
-      }
-    } catch (e) {}
+    const scores = QuizStorage.getJSON(
+      STORAGE_KEY_SCORES,
+      {},
+      value => value !== null && typeof value === 'object' && !Array.isArray(value)
+    );
+    const prev = scores[topicId] || 0;
+    if (percentage > prev) {
+      scores[topicId] = percentage;
+      QuizStorage.setJSON(STORAGE_KEY_SCORES, scores);
+      updateTopicBestScoresUI();
+    }
   }
 
   function updateTopicBestScoresUI() {
-    try {
-      const scores = JSON.parse(localStorage.getItem(STORAGE_KEY_SCORES) || '{}');
-      const topicIds = Object.keys(TOPICS);
-      let practicedCount = 0;
-      let scoreSum = 0;
+    const scores = QuizStorage.getJSON(
+      STORAGE_KEY_SCORES,
+      {},
+      value => value !== null && typeof value === 'object' && !Array.isArray(value)
+    );
+    const topicIds = Object.keys(TOPICS);
+    let practicedCount = 0;
+    let scoreSum = 0;
 
-      for (const topicId of topicIds) {
-        const badge = document.getElementById(`score-badge-${topicId}`);
-        const progressEl = document.getElementById(`topic-progress-${topicId}`);
-        const val = scores[topicId];
+    for (const topicId of topicIds) {
+      const badge = document.getElementById(`score-badge-${topicId}`);
+      const progressEl = document.getElementById(`topic-progress-${topicId}`);
+      const val = scores[topicId];
 
-        if (val !== undefined) {
-          practicedCount++;
-          scoreSum += val;
-          if (badge) {
-            badge.textContent = `Mejor: ${val}%`;
-            badge.classList.add('has-score');
-          }
-          if (progressEl) {
-            progressEl.style.width = `${Math.max(4, Math.min(100, val))}%`;
-            progressEl.classList.remove('tier-high', 'tier-mid', 'tier-low');
-            progressEl.classList.add(val >= 80 ? 'tier-high' : val >= 60 ? 'tier-mid' : 'tier-low');
-          }
-        } else {
-          if (badge) {
-            badge.textContent = 'Sin intentos';
-            badge.classList.remove('has-score');
-          }
-          if (progressEl) {
-            progressEl.style.width = '0%';
-            progressEl.classList.remove('tier-high', 'tier-mid', 'tier-low');
-          }
+      if (Number.isFinite(val) && val >= 0 && val <= 100) {
+        practicedCount++;
+        scoreSum += val;
+        if (badge) {
+          badge.textContent = `Mejor: ${val}%`;
+          badge.classList.add('has-score');
+        }
+        if (progressEl) {
+          progressEl.style.width = `${Math.max(4, Math.min(100, val))}%`;
+          progressEl.classList.remove('tier-high', 'tier-mid', 'tier-low');
+          progressEl.classList.add(val >= 80 ? 'tier-high' : val >= 60 ? 'tier-mid' : 'tier-low');
+        }
+      } else {
+        if (badge) {
+          badge.textContent = 'Sin intentos';
+          badge.classList.remove('has-score');
+        }
+        if (progressEl) {
+          progressEl.style.width = '0%';
+          progressEl.classList.remove('tier-high', 'tier-mid', 'tier-low');
         }
       }
+    }
 
-      if (kpiTopicsPracticed) {
-        kpiTopicsPracticed.textContent = `${practicedCount} / ${topicIds.length}`;
-      }
-      if (kpiAvgScore) {
-        kpiAvgScore.textContent = practicedCount > 0 ? `${Math.round(scoreSum / practicedCount)}%` : '—';
-      }
-    } catch (e) {}
+    if (kpiTopicsPracticed) {
+      kpiTopicsPracticed.textContent = `${practicedCount} / ${topicIds.length}`;
+    }
+    if (kpiAvgScore) {
+      kpiAvgScore.textContent = practicedCount > 0 ? `${Math.round(scoreSum / practicedCount)}%` : '—';
+    }
   }
 
   async function preloadAllTopics() {
@@ -1509,40 +1509,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btnClearSearch.style.display = 'block';
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = [];
-
-    for (const topicKey in TOPICS) {
-      const topic = TOPICS[topicKey];
-      const list = masterQuestionsByTopic[topicKey] || [];
-
-      list.forEach((item) => {
-        const qLower = item.q.toLowerCase();
-        const infoLower = (item.info || '').toLowerCase();
-        const correctOpt = item.options[item.a] || '';
-        const optLower = correctOpt.toLowerCase();
-        const matchAll = terms.every(t => qLower.includes(t) || infoLower.includes(t) || optLower.includes(t));
-        if (matchAll) {
-          matches.push({
-            topicId: topicKey,
-            topicTitle: topic.title,
-            parcial: topic.parcial,
-            q: item.q,
-            options: item.options,
-            a: item.a,
-            info: item.info || 'Sin explicación adicional.',
-            correctText: correctOpt
-          });
-        }
-      });
-    }
-
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matches = QuizCore.searchQuestions(query, TOPICS, masterQuestionsByTopic);
     renderSearchResults(matches, terms);
   }
 
   function renderSearchResults(matches, terms) {
     searchResultsPanel.style.display = 'flex';
-    searchResultsCount.textContent = `${matches.length} concepto${matches.length === 1 ? '' : 's'} encontrado${matches.length === 1 ? '' : 's'}`;
+    searchResultsCount.textContent = `${matches.length} pregunta${matches.length === 1 ? '' : 's'} encontrada${matches.length === 1 ? '' : 's'}`;
 
     if (matches.length === 0) {
       lastSearchMatches = [];
@@ -1564,11 +1538,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const highlightedOpt  = highlightMatch(item.correctText, terms);
       const isStarred = starredSet.has(getQuestionKey(item));
       return `
-        <div class="search-result-card">
+        <div class="search-result-card" role="listitem">
           <div class="search-result-top">
             <span class="search-result-topic">${escapeHtml(item.topicTitle)} · Parcial ${escapeHtml(String(item.parcial))}</span>
             <div class="search-result-actions">
-              <button type="button" class="search-action-btn ${isStarred ? 'is-starred' : ''}" data-action="star-search" data-match-idx="${idx}">
+              <button type="button" class="search-action-btn ${isStarred ? 'is-starred' : ''}" data-action="star-search" data-match-idx="${idx}" aria-pressed="${isStarred}">
                 ${isStarred ? '★ Marcada' : '☆ Marcar'}
               </button>
               <button type="button" class="search-action-btn" data-action="practice-search" data-topic-id="${escapeHtml(item.topicId)}">
@@ -1617,6 +1591,7 @@ document.addEventListener('DOMContentLoaded', () => {
         starredList.splice(existing, 1);
         btn.classList.remove('is-starred');
         btn.textContent = '☆ Marcar';
+        btn.setAttribute('aria-pressed', 'false');
         showToast('Pregunta desmarcada de favoritas');
       } else {
         starredList.push({
@@ -1629,6 +1604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         btn.classList.add('is-starred');
         btn.textContent = '★ Marcada';
+        btn.setAttribute('aria-pressed', 'true');
         showToast('Pregunta guardada en Marcadas');
       }
       setStoredItems(STORAGE_KEY_STARRED, starredList);
@@ -1648,7 +1624,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let escaped = escapeHtml(text);
     terms.forEach(term => {
       if (term.length < 2) return;
-      const regex = new RegExp(`(${escapeRegex(term)})`, 'gi');
+      const accentClasses = { a: '[aáàäâãå]', e: '[eéèëê]', i: '[iíìïî]', o: '[oóòöôõ]', u: '[uúùüû]', n: '[nñ]' };
+      const pattern = Array.from(term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
+        .map(char => accentClasses[char] || escapeRegex(char))
+        .join('');
+      const regex = new RegExp(`(${pattern})`, 'gi');
       escaped = escaped.replace(regex, '<mark>$1</mark>');
     });
     return escaped;
@@ -1788,31 +1768,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
 
   function computeWeightedCounts(loadedKeys, targetCount) {
-    const totalAvailable = loadedKeys.reduce((acc, k) => acc + masterQuestionsByTopic[k].length, 0);
-    const counts = {};
-    const remainders = [];
-    let assigned = 0;
-
-    loadedKeys.forEach((k) => {
-      const exact = (masterQuestionsByTopic[k].length / totalAvailable) * targetCount;
-      const base = Math.max(1, Math.floor(exact));
-      counts[k] = Math.min(base, masterQuestionsByTopic[k].length);
-      assigned += counts[k];
-      remainders.push({ key: k, frac: exact - Math.floor(exact) });
-    });
-
-    remainders.sort((a, b) => b.frac - a.frac);
-    let idx = 0;
-    while (assigned < targetCount && remainders.length > 0) {
-      const k = remainders[idx % remainders.length].key;
-      if (counts[k] < masterQuestionsByTopic[k].length) {
-        counts[k]++;
-        assigned++;
-      }
-      idx++;
-      if (idx > targetCount * 3) break;
-    }
-    return counts;
+    return QuizCore.computeWeightedCounts(loadedKeys, masterQuestionsByTopic, targetCount);
   }
 
   async function startSimulacroExam(preset = 'standard', parcial = 'all') {
@@ -2011,7 +1967,7 @@ document.addEventListener('DOMContentLoaded', () => {
     survivalLastKillerQ = null;
     survivalKilledByTimeout = false;
 
-    const best = parseInt(localStorage.getItem(STORAGE_KEY_SURVIVAL) || '0', 10);
+    const best = Math.max(0, parseInt(QuizStorage.get(STORAGE_KEY_SURVIVAL) || '0', 10) || 0);
     survivalBestStreak = best;
 
     quizMode = 'survival';
@@ -2274,7 +2230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isNewRecord = survivalStreak > survivalBestStreak;
     if (isNewRecord) {
       survivalBestStreak = survivalStreak;
-      localStorage.setItem(STORAGE_KEY_SURVIVAL, String(survivalStreak));
+      QuizStorage.set(STORAGE_KEY_SURVIVAL, survivalStreak);
       updateSurvivalBestBadge();
     }
 
@@ -2610,7 +2566,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnZenToggle.classList.remove('btn-zen-active');
       if (withToast) showToast('Modo normal restaurado.');
     }
-    localStorage.setItem(STORAGE_KEY_ZEN, active ? 'true' : 'false');
+    QuizStorage.set(STORAGE_KEY_ZEN, active ? 'true' : 'false');
   }
 
   function toggleZenMode() {
@@ -2758,7 +2714,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (!qData.isAnswered && quizMode === 'review') {
         questionStatusBadge.className = 'question-status-badge pending';
         questionStatusBadge.textContent = 'Sin responder';
-        renderFeedback(false, qData.info);
+        renderFeedback(false, qData.info, true);
       } else if (qData.isCorrect) {
         questionStatusBadge.className = 'question-status-badge correct';
         questionStatusBadge.textContent = '✓ Correcta';
@@ -2863,9 +2819,13 @@ document.addEventListener('DOMContentLoaded', () => {
     saveActiveSession();
   }
 
-  function renderFeedback(isCorrect, infoText) {
+  function renderFeedback(isCorrect, infoText, isUnanswered = false) {
     feedbackBox.style.display = 'flex';
-    if (isCorrect) {
+    if (isUnanswered) {
+      feedbackBox.className = 'feedback-box is-correct';
+      feedbackIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      feedbackTitle.textContent = 'Respuesta para repasar';
+    } else if (isCorrect) {
       feedbackBox.className = 'feedback-box is-correct';
       feedbackIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
       feedbackTitle.textContent = '¡Correcto!';
@@ -2874,7 +2834,11 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
       feedbackTitle.textContent = 'Respuesta Incorrecta';
     }
-    feedbackContent.innerHTML = formatTechText(infoText);
+    const question = activeQuestions[currentIndex];
+    const correctAnswer = !isCorrect && question
+      ? `Respuesta correcta: ${question.options[question.a]}\n`
+      : '';
+    feedbackContent.innerHTML = formatTechText(`${correctAnswer}${infoText}`);
   }
 
   function updateStats() {
@@ -2916,24 +2880,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     progressBarFill.style.width = `${pct}%`;
+    progressBarFill.setAttribute('aria-valuemax', String(total));
+    progressBarFill.setAttribute('aria-valuenow', String(answered));
+    progressBarFill.setAttribute('aria-valuetext', `${answered} de ${total} preguntas respondidas`);
   }
 
   function buildJumpOptions() {
     jumpSelect.innerHTML = '';
-    activeQuestions.forEach((q, idx) => {
+    activeQuestions.forEach((_, idx) => {
       const opt = document.createElement('option');
       opt.value = idx;
-      let mark = '⏳';
-
-      if (quizMode === 'simulacro') {
-        mark = (q.userAnswer !== null) ? '📝' : '⏳';
-      } else if (quizMode === 'flashcards') {
-        mark = q.fcRating ? (q.fcRating === 'easy' ? '🟢' : q.fcRating === 'medium' ? '🟡' : '🔴') : '⏳';
-      } else if (q.isAnswered) {
-        mark = q.isCorrect ? '✓' : '✗';
-      }
-
-      opt.textContent = `${idx + 1}. [${mark}] ${q.q.substring(0, 36)}...`;
+      opt.textContent = `Pregunta ${idx + 1}`;
       jumpSelect.appendChild(opt);
     });
     jumpSelect.value = currentIndex;
@@ -3566,27 +3523,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!['practice', 'simulacro', 'flashcards'].includes(quizMode)) return;
     if (!activeQuestions || activeQuestions.length === 0) return;
     if (!viewQuiz.classList.contains('active')) return;
-    try {
-      const payload = {
-        quizMode,
-        currentTopicId,
-        currentTopicTitle,
-        currentIndex,
-        remainingSeconds,
-        simulacroDurationSeconds,
-        isFlashcardMode,
-        sessionStartTime,
-        activeQuestions,
-        savedAt: Date.now()
-      };
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(payload));
-    } catch (e) {}
+    const payload = {
+      quizMode,
+      currentTopicId,
+      currentTopicTitle,
+      currentIndex,
+      remainingSeconds,
+      simulacroDurationSeconds,
+      isFlashcardMode,
+      sessionStartTime,
+      activeQuestions,
+      savedAt: Date.now()
+    };
+    QuizStorage.setJSON(STORAGE_KEY_SESSION, payload);
   }
 
   function clearActiveSession() {
-    try {
-      localStorage.removeItem(STORAGE_KEY_SESSION);
-    } catch (e) {}
+    QuizStorage.remove(STORAGE_KEY_SESSION);
     renderResumeBanner();
   }
 
@@ -3604,13 +3557,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderResumeBanner() {
     if (!resumeSessionBanner) return;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_SESSION);
-      if (!raw) {
-        resumeSessionBanner.style.display = 'none';
-        return;
-      }
-      const data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.activeQuestions) || data.activeQuestions.length === 0) {
+      const data = QuizStorage.getJSON(
+        STORAGE_KEY_SESSION,
+        null,
+        value => value && typeof value === 'object' && Array.isArray(value.activeQuestions)
+      );
+      if (!data || data.activeQuestions.length === 0) {
         resumeSessionBanner.style.display = 'none';
         return;
       }
@@ -3626,10 +3578,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function resumeSavedSession() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_SESSION);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.activeQuestions) || data.activeQuestions.length === 0) return;
+      const data = QuizStorage.getJSON(
+        STORAGE_KEY_SESSION,
+        null,
+        value => value && typeof value === 'object' && Array.isArray(value.activeQuestions)
+      );
+      if (!data || data.activeQuestions.length === 0) return;
 
       quizMode = data.quizMode || 'practice';
       currentTopicId = data.currentTopicId || 'general';

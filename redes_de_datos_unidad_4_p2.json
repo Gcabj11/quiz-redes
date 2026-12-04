@@ -636,5 +636,93 @@
     ],
     "a": 1,
     "info": "En IPv4, el bloque 169.254.0.0/16 (APIPA) se usa para direcciones de enlace local cuando no hay respuesta DHCP ni configuración manual."
+  },
+  {
+    "q": "¿Cuál es el puerto origen que utiliza un cliente al enviar un mensaje DHCP DISCOVER?",
+    "options": [
+      "Puerto 67",
+      "Puerto 68",
+      "Puerto 69",
+      "Puerto 520"
+    ],
+    "a": 1,
+    "info": "En DHCP/BOOTP, el cliente envía desde el puerto UDP 68 y el servidor recibe/responde hacia el puerto UDP 67."
+  },
+  {
+    "q": "¿Cuántos bits tiene el campo de identificador de subred (subnet ID) en una dirección IPv6 unicast global estándar con prefijo /48?",
+    "options": [
+      "8 bits",
+      "16 bits",
+      "32 bits",
+      "64 bits"
+    ],
+    "a": 1,
+    "info": "En la estructura estándar de IPv6 (Global Routing Prefix de 48 bits + Subnet ID de 16 bits + Interface ID de 64 bits), el ID de subred ocupa 16 bits."
+  },
+  {
+    "q": "¿En qué capa del modelo TCP/IP opera el protocolo ICMP?",
+    "options": [
+      "Acceso a la red",
+      "Interred",
+      "Transporte",
+      "Aplicación"
+    ],
+    "a": 1,
+    "info": "ICMP pertenece a la capa de Interred y se encapsula dentro de paquetes IP para reportar errores y diagnósticos."
+  },
+  {
+    "q": "¿Qué dirección IP de destino lleva un paquete ARP Request en una red local?",
+    "options": [
+      "La dirección IP de broadcast 255.255.255.255",
+      "La dirección IP de destino cuya dirección MAC se quiere resolver",
+      "La dirección IP del gateway predeterminado",
+      "La dirección IP 0.0.0.0"
+    ],
+    "a": 0,
+    "info": "En una solicitud ARP dentro de la LAN, la trama Ethernet va a broadcast (FF:FF:FF:FF:FF:FF) y el paquete solicita resolver la IP destino."
+  },
+  {
+    "q": "Cuando una PC envía un mensaje ARP Reply en respuesta a una consulta ARP, ¿cómo se envía esa trama?",
+    "options": [
+      "Por broadcast a toda la subred",
+      "Por unicast hacia la dirección MAC del host que hizo la consulta",
+      "Por multicast a la dirección 224.0.0.2",
+      "Encapsulada en un segmento TCP hacia el puerto 67"
+    ],
+    "a": 1,
+    "info": "La respuesta ARP se envía en unicast porque el emisor ya conoce la dirección MAC del host solicitante a partir del ARP Request."
+  },
+  {
+    "q": "¿Cuál es el tamaño mínimo de la cabecera de un paquete IPv4 sin campos de opciones?",
+    "options": [
+      "16 bytes",
+      "20 bytes",
+      "32 bytes",
+      "40 bytes"
+    ],
+    "a": 1,
+    "info": "La cabecera mínima de IPv4 es de 20 bytes (IHL = 5 palabras de 32 bits), a diferencia de los 40 bytes fijos de IPv6."
+  },
+  {
+    "q": "Si una PC tiene asignada su dirección IPv4 mediante BOOTP y se traslada a otra red LAN de la empresa, ¿qué se requiere para que tenga conectividad?",
+    "options": [
+      "No hacer nada, porque BOOTP actualiza la IP automáticamente al cambiar de red",
+      "Actualizar la configuración de IP correspondiente a la nueva subred en el servidor BOOTP",
+      "Cambiar la dirección MAC física de la placa de red",
+      "Deshabilitar el protocolo IPv4 y usar solo APIPA"
+    ],
+    "a": 1,
+    "info": "BOOTP utiliza asignaciones estáticas vinculadas a la dirección MAC/interfaz, por lo que al mover el equipo a otra subred hay que ajustar la IP asignada para esa red."
+  },
+  {
+    "q": "Al configurar un servidor con la dirección IPv6 2001::2460:34:0:980, ¿cómo se escribe expandida en grupos de 16 bits sin ceros a la izquierda?",
+    "options": [
+      "2001:0000:0000:0000:2460:0034:0000:0980",
+      "2001:0000:0000:2460:0034:0000:0000:0980",
+      "2001:0000:0000:0000:2460:3400:0000:0980",
+      "2001:0000:0000:0000:0000:2460:0034:0980"
+    ],
+    "a": 0,
+    "info": "Entre 2001 y 2460 hay 8 grupos en total: 2001, tres grupos de 0000 (comprimidos con ::), 2460, 0034, 0000 y 0980."
   }
 ]

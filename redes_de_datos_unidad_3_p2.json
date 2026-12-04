@@ -537,5 +537,93 @@
     ],
     "a": 1,
     "info": "DHCP centraliza la configuración, reutiliza direcciones mediante concesiones y simplifica cambios y traslados de equipos."
+  },
+  {
+    "q": "¿Cómo se denomina la técnica de encaminamiento en la que cada router toma decisiones a partir de su conocimiento local y reenvía cada paquete entrante por todas las líneas de salida excepto por la que llegó?",
+    "options": [
+      "Encaminamiento jerárquico",
+      "Inundación (flooding)",
+      "Vector distancia con horizonte dividido",
+      "Ruta más corta con Dijkstra"
+    ],
+    "a": 1,
+    "info": "En la inundación, cada router decide con información local y retransmite el paquete por todas sus interfaces de salida menos por la de ingreso."
+  },
+  {
+    "q": "¿Cuál es el algoritmo de cálculo de rutas más habitual en los protocolos de encaminamiento por vector distancia?",
+    "options": [
+      "Algoritmo de Dijkstra",
+      "Algoritmo de Bellman-Ford",
+      "Algoritmo de inundación controlada",
+      "Algoritmo de planificación WFQ"
+    ],
+    "a": 1,
+    "info": "Los protocolos de vector distancia se basan en el algoritmo de Bellman-Ford para calcular distancias y siguientes saltos."
+  },
+  {
+    "q": "En el control de congestión de ciclo abierto, ¿cuál es el comportamiento característico del mecanismo?",
+    "options": [
+      "Monitorea la longitud de las colas y envía mensajes ICMP cuando se saturan",
+      "Limita la cantidad de paquetes que ingresan a la red independientemente de si ya existe congestión o no",
+      "Descarta paquetes de forma aleatoria solo cuando el enlace supera el 80% de uso",
+      "Notifica al receptor para que reduzca la ventana en la capa de transporte"
+    ],
+    "a": 1,
+    "info": "Los métodos de ciclo abierto previenen la congestión regulando o limitando el tráfico que entra a la red sin esperar realimentación de congestión."
+  },
+  {
+    "q": "En el control de congestión de ciclo cerrado, ¿qué señales utilizan los routers para detectar que está ocurriendo congestión?",
+    "options": [
+      "La dirección MAC de origen y el número de VLAN",
+      "La longitud promedio de las colas de paquetes y la cantidad de paquetes descartados",
+      "El valor del campo Flow Label y el puerto UDP de destino",
+      "La cantidad de rutas estáticas configuradas en el router"
+    ],
+    "a": 1,
+    "info": "En métodos de ciclo cerrado, la congestión suele detectarse observando el crecimiento de las colas, el descarte de paquetes o el aumento de retardos."
+  },
+  {
+    "q": "En el método de control de congestión mediante paquete regulador ('choke packet'), ¿a quién envía el router el paquete de advertencia cuando detecta congestión?",
+    "options": [
+      "Al host destino de la comunicación",
+      "Al host origen para que reduzca su tasa de transmisión",
+      "A todos los switches de la LAN local mediante broadcast",
+      "Únicamente al router ABR del área troncal"
+    ],
+    "a": 1,
+    "info": "El paquete regulador se dirige al emisor (origen) para indicarle que disminuya el ritmo de envío hacia la red."
+  },
+  {
+    "q": "En la planificación de colas Fair Queueing (FQ), ¿cómo se atienden los paquetes?",
+    "options": [
+      "En orden estricto de llegada sin separar flujos",
+      "Clasificando los paquetes en varias colas y procesando un paquete de cada cola de forma equitativa",
+      "Atendiendo primero toda la cola de mayor prioridad hasta vaciarla por completo",
+      "Descartando siempre los paquetes más antiguos de cada cola"
+    ],
+    "a": 1,
+    "info": "Fair Queueing separa el tráfico en colas y va extrayendo paquetes de manera justa entre ellas para evitar que un flujo acapare la salida."
+  },
+  {
+    "q": "Al aplicar desprendimiento de carga (load shedding / descarte de paquetes) ante congestión en una transmisión multimedia, ¿qué suele convenir descartar?",
+    "options": [
+      "Un paquete viejo de una transmisión multimedia",
+      "El paquete con menor valor de TTL de una sesión TCP",
+      "Un paquete de control ARP de la subred local",
+      "Siempre los paquetes más recientes sin importar el tipo de tráfico"
+    ],
+    "a": 0,
+    "info": "En flujos multimedia en tiempo real, un paquete atrasado pierde utilidad frente a datos más recientes."
+  },
+  {
+    "q": "En MPLS, ¿qué dispositivo es el encargado de agregar (empujar) la etiqueta a los paquetes que ingresan al dominio MPLS?",
+    "options": [
+      "El router LSR (Label Switch Router) interno",
+      "El router LER (Label Edge Router) de borde",
+      "El servidor DHCP de la red de acceso",
+      "El switch de capa 2 con puertos de acceso"
+    ],
+    "a": 1,
+    "info": "El router LER (borde de ingreso) clasifica el paquete, le asigna y agrega la etiqueta MPLS, y lo envía hacia el LSP."
   }
 ]

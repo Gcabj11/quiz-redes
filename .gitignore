@@ -1,0 +1,15 @@
+# Dependencias y salidas locales
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+
+# Archivos de entorno y datos locales
+.env
+.env.*
+
+# Archivos generados por el sistema operativo o editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,332 @@
+[
+  {
+    "q": "El concepto de Confidencialidad en la comunicación segura se enfoca en que:",
+    "options": [
+      "Los elementos puedan ser modificados solo por partes autorizadas (Integridad).",
+      "Los elementos deben estar disponibles para las partes autorizadas (Disponibilidad).",
+      "El emisor no pueda repudiar el contenido (No Repudio).",
+      "La información debe ser accedida solamente por partes autorizadas, protegiéndola de ataques pasivos como la interceptación."
+    ],
+    "a": 3,
+    "info": "La confidencialidad garantiza que solo usuarios o procesos autorizados puedan acceder al contenido del mensaje."
+  },
+  {
+    "q": "En el contexto de las amenazas a la seguridad, un ataque de Modificación se dirige a comprometer qué requisito de una comunicación segura?",
+    "options": [
+      "Disponibilidad (Interrupción).",
+      "Confidencialidad (Interceptación).",
+      "Integridad.",
+      "Autenticación (Invención)."
+    ],
+    "a": 2,
+    "info": "Alterar o modificar un mensaje en tránsito ataca directamente la integridad de la información."
+  },
+  {
+    "q": "¿Qué requisito de una comunicación segura se ataca mediante una Invención (cuando un atacante introduce mensajes y se hace pasar por otro)?",
+    "options": [
+      "Integridad.",
+      "Confidencialidad.",
+      "Disponibilidad.",
+      "Autenticación."
+    ],
+    "a": 3,
+    "info": "Suplantar identidad o inyectar mensajes falsos compromete la autenticación del origen."
+  },
+  {
+    "q": "La encriptación se implementa a través de un algoritmo que depende principalmente de un parámetro clave. ¿Qué método criptográfico requiere que el emisor y el receptor utilicen la misma clave?",
+    "options": [
+      "Asimétrico o de clave pública.",
+      "Cifrado de corrientes de datos.",
+      "Simétrico o de clave privada.",
+      "Técnicas de transposición."
+    ],
+    "a": 2,
+    "info": "La criptografía simétrica emplea una misma clave secreta compartida para cifrar y descifrar."
+  },
+  {
+    "q": "En el proceso de encriptación asimétrica (clave pública), si Ana cifra un mensaje con su propia clave privada y luego lo cifra con la clave pública de Juan, ¿cuál es el objetivo de usar la clave privada de Ana en este orden?",
+    "options": [
+      "Garantizar la Confidencialidad.",
+      "Garantizar la Disponibilidad.",
+      "Garantizar la Autenticación (verificar la identidad del transmisor).",
+      "Garantizar la Integridad."
+    ],
+    "a": 2,
+    "info": "Cifrar con la clave privada del emisor permite verificar que el mensaje proviene de Ana (autenticación)."
+  },
+  {
+    "q": "La Auditoría forma parte del concepto AAA (Autenticación, Autorización y Auditoría). ¿Cuál es su función?",
+    "options": [
+      "Verificar la identidad del remitente (Autenticación).",
+      "Autorizar al usuario a acceder a determinados recursos (Autorización).",
+      "Registrar todos los accesos a los recursos que realiza el usuario previamente autorizado.",
+      "Garantizar el no repudio."
+    ],
+    "a": 2,
+    "info": "La auditoría (accounting) registra las actividades y accesos realizados por los usuarios en el sistema."
+  },
+  {
+    "q": "Los Hash Criptográficos se utilizan como solución a la Integridad. ¿Qué característica fundamental tiene una función de hash?",
+    "options": [
+      "Produce un mensaje de longitud variable.",
+      "Permite recuperar el texto plano (es doble vía).",
+      "Produce una representación del mensaje de longitud fija (digesto de mensaje) y es una función de único sentido.",
+      "Es un sistema simétrico de clave privada."
+    ],
+    "a": 2,
+    "info": "Una función hash genera un resumen de longitud fija y opera en un solo sentido, sirviendo para verificar integridad."
+  },
+  {
+    "q": "Un ataque de Repetición (Replay Attack) puede ser mitigado en sistemas de firmas de clave simétrica mediante el uso de:",
+    "options": [
+      "Algoritmos de cifrado de bloques (DES, AES).",
+      "Claves públicas.",
+      "Timestamps (fecha y hora) en cada mensaje.",
+      "El protocolo PAP."
+    ],
+    "a": 2,
+    "info": "Incluir marcas de tiempo (timestamps) o nonces ayuda a detectar y rechazar retransmisiones antiguas o fraudulentas."
+  },
+  {
+    "q": "El protocolo de autenticación CHAP (Challenge Handshake Authentication Protocol) es más seguro que PAP. ¿Cuál es su mecanismo de seguridad principal?",
+    "options": [
+      "Envía la contraseña en texto plano.",
+      "Utiliza un desafío (challenge) que es cifrado por el cliente y verificado por el servidor.",
+      "Utiliza una única clave de sesión.",
+      "Depende de la clave pública del servidor."
+    ],
+    "a": 1,
+    "info": "CHAP valida al cliente mediante un desafío/respuesta sin enviar la contraseña en texto claro por la red."
+  },
+  {
+    "q": "¿Cuál es la función del Centro de Distribución de Claves (KDC) en la implementación de Firmas de clave simétrica?",
+    "options": [
+      "Emitir certificados digitales (CA).",
+      "Aplicar un algoritmo de hash al mensaje (MD5).",
+      "Generar una clave simétrica de sesión que se utiliza solo una vez entre dos partes que desean comunicarse de forma confidencial.",
+      "Almacenar las claves públicas de todos los usuarios."
+    ],
+    "a": 2,
+    "info": "El KDC administra y distribuye claves simétricas de sesión para comunicaciones entre partes confiables."
+  },
+  {
+    "q": "Las Firmas Digitales (cualquier tipo) deben cumplir con la condición de No Repudio. Esto significa que:",
+    "options": [
+      "El mensaje no se ha alterado (Integridad).",
+      "La información viaja cifrada (Confidencialidad).",
+      "El emisor no pueda repudiar después el contenido del mensaje que envió.",
+      "El receptor no ha podido confeccionar el mensaje él mismo."
+    ],
+    "a": 2,
+    "info": "El no repudio impide que el emisor niegue haber generado y enviado el mensaje."
+  },
+  {
+    "q": "Según el proceso de cifrado de clave pública para autenticación y confidencialidad, si el mensaje enviado es C_J(C_A(P)) (donde P es el texto plano, C_A es la clave privada de Ana, y C_J es la clave pública de Juan), ¿qué clave se utilizó para garantizar la Confidencialidad (secreto)?",
+    "options": [
+      "La clave privada de Ana (C_A).",
+      "La clave pública de Juan (C_J).",
+      "La clave de sesión (R1).",
+      "El hash criptográfico."
+    ],
+    "a": 1,
+    "info": "Cifrar con la clave pública del receptor (C_J) protege la confidencialidad porque solo Juan puede descifrarlo con su clave privada."
+  },
+  {
+    "q": "El Firewall se define como una combinación de hardware y software que aísla la red interna de Internet. ¿Cuál es su rol principal?",
+    "options": [
+      "Garantizar que todos los paquetes TCP estén en estado ESTABLISHED.",
+      "Realizar la traducción de direcciones de red (NAT/PAT).",
+      "Controlar el flujo de tráfico hacia y desde la empresa, permitiendo algunos paquetes y bloqueando otros.",
+      "Reemplazar la funcionalidad de los switches y routers."
+    ],
+    "a": 2,
+    "info": "El firewall aplica políticas de seguridad controlando y filtrando el tráfico entre redes según reglas definidas."
+  },
+  {
+    "q": "El tipo de Firewall Filtrado de Paquetes toma decisiones basándose en la información de la capa de red y de transporte. ¿Cuál es una desventaja de este método?",
+    "options": [
+      "Permite filtrar según perfiles de usuario (Pasarelas de Aplicación).",
+      "Cada paquete se analiza de manera independiente a los demás, lo que lo hace lento.",
+      "Mantiene un registro de las conexiones a través de tablas dinámicas (Firewall con Estado).",
+      "Las decisiones se basan en datos de aplicación."
+    ],
+    "a": 1,
+    "info": "El filtrado de paquetes sin estado evalúa cada paquete por separado sin contexto de sesión."
+  },
+  {
+    "q": "Una de las características de un Firewall con Estado (Stateful) es que:",
+    "options": [
+      "Se basa en datos de aplicación para filtrar.",
+      "Solo filtra las direcciones IP y no los puertos.",
+      "Utiliza tablas dinámicas para seguir el estado en tiempo real de las sesiones (end-to-end) y permite paquetes desde el exterior solo si la conexión se inició en el interior.",
+      "Filtra solo mediante políticas permisivas."
+    ],
+    "a": 2,
+    "info": "Un firewall con estado rastrea las conexiones activas y permite el tráfico de retorno asociado a sesiones legítimas."
+  },
+  {
+    "q": "En un Firewall de Pasarelas de Aplicación, ¿en qué capa se basan las decisiones de filtrado?",
+    "options": [
+      "Capa de Transporte (puertos TCP/UDP).",
+      "Capa de Red (direcciones IP).",
+      "Capa de Enlace (direcciones MAC).",
+      "Capa de Aplicación (datos de aplicación)."
+    ],
+    "a": 3,
+    "info": "Las pasarelas de aplicación (proxy) inspeccionan el tráfico a nivel de capa de aplicación."
+  },
+  {
+    "q": "Una desventaja clave de utilizar un Firewall de Pasarelas de Aplicación es que:",
+    "options": [
+      "Solo se requiere una pasarela para todas las aplicaciones.",
+      "Las decisiones son muy rápidas y solo se basan en IP/Puerto.",
+      "Se requiere una pasarela de aplicación para cada aplicación que se necesite controlar (ej. una para Telnet, otra para HTTP, etc.).",
+      "No permite filtrar según perfiles de usuarios."
+    ],
+    "a": 2,
+    "info": "Cada servicio o protocolo suele requerir su propio proxy de aplicación, aumentando complejidad y sobrecarga."
+  },
+  {
+    "q": "Las Políticas de Seguridad son un documento formal. ¿Cuál es un requisito fundamental de este documento en relación con su mantenimiento?",
+    "options": [
+      "Solo se crea una vez y nunca se modifica.",
+      "Solo debe tratar temas de criptografía.",
+      "Es un documento vivo, se actualiza constantemente.",
+      "Se utiliza para asistir en el diseño de hardware, no de software."
+    ],
+    "a": 2,
+    "info": "Una política de seguridad debe revisarse y actualizarse de forma continua frente a nuevas amenazas y cambios operativos."
+  },
+  {
+    "q": "En el desarrollo de Políticas de Seguridad, el requisito de establecer una jerarquía de permisos de acceso se traduce en dar a los empleados:",
+    "options": [
+      "Acceso ilimitado a todos los recursos.",
+      "Acceso basado únicamente en su dirección IP.",
+      "Solo el acceso mínimo necesario para cumplir con sus funciones.",
+      "Acceso a la web y a los adjuntos de correo electrónico."
+    ],
+    "a": 2,
+    "info": "El principio de mínimo privilegio otorga a cada usuario únicamente los permisos indispensables para su tarea."
+  },
+  {
+    "q": "El protocolo IPsec (IP security) se implementa como un estándar de seguridad en la capa de red. ¿Cuál es uno de sus servicios principales?",
+    "options": [
+      "Control de congestión.",
+      "Servicio de DHCP.",
+      "Protección contra ataques de repetición.",
+      "Traducción de direcciones de red."
+    ],
+    "a": 2,
+    "info": "IPsec brinda confidencialidad, integridad, autenticación de origen y protección contra repetición a nivel IP."
+  },
+  {
+    "q": "Si se requiere tráfico seguro en ambas direcciones entre dos puntos finales que utilizan IPsec, ¿cuántas Asociaciones de Seguridad (SA) son necesarias?",
+    "options": [
+      "Solo una.",
+      "Dos, ya que una SA es una conexión simplex entre dos puntos finales.",
+      "Una por cada capa de protocolo.",
+      "Tantas como paquetes TCP se envíen."
+    ],
+    "a": 1,
+    "info": "Cada SA es unidireccional (simplex), por lo que se requieren dos SAs para proteger el tráfico bidireccional."
+  },
+  {
+    "q": "¿Qué protocolo de IPsec proporciona Integridad y Autenticación, pero no Cifrado (Confidencialidad)?",
+    "options": [
+      "ESP (Encapsulating Security Payload).",
+      "AH (Authentication Header).",
+      "3DES.",
+      "SSL."
+    ],
+    "a": 1,
+    "info": "AH ofrece autenticación e integridad sin cifrado, mientras que ESP puede cifrar además de autenticar y verificar integridad."
+  },
+  {
+    "q": "En el Modo Túnel de IPsec, ¿qué se encapsula en un nuevo paquete IP con un nuevo encabezado, y dónde se utiliza comúnmente este modo?",
+    "options": [
+      "Solo el encabezado TCP; utilizado para comunicaciones PC a PC.",
+      "Solo la carga útil del paquete IP; utilizado para VPN de acceso remoto.",
+      "Todo el paquete IP original; utilizado cuando el paquete termina en un firewall de una empresa.",
+      "Solo el encabezado IP; utilizado para evitar el cuello de botella."
+    ],
+    "a": 2,
+    "info": "El modo túnel encapsula todo el paquete IP original dentro de uno nuevo y es habitual en gateways o VPNs sitio a sitio."
+  },
+  {
+    "q": "El Modo de Transporte de IPsec se diferencia del Modo Túnel en que:",
+    "options": [
+      "El Modo de Transporte encapsula todo el paquete IP.",
+      "El Modo de Transporte solo autentica o cifra la carga útil del paquete IP.",
+      "El Modo de Transporte agrega un encabezado IP extra.",
+      "El Modo de Transporte se utiliza cuando el paquete termina en un firewall."
+    ],
+    "a": 1,
+    "info": "En modo transporte se protege la carga útil del paquete IP conservando la cabecera IP original."
+  },
+  {
+    "q": "Una VPN (Red Privada Virtual) se define como una red privada creada mediante el uso de túneles sobre una red pública (Internet). ¿Cuál es una de sus principales ventajas en comparación con las redes privadas formadas por líneas alquiladas?",
+    "options": [
+      "Alto costo de implementación.",
+      "No utiliza protocolos de cifrado.",
+      "Costo reducido, ya que permite utilizar la infraestructura de Internet.",
+      "No es escalable."
+    ],
+    "a": 2,
+    "info": "Las VPN aprovechan la infraestructura pública existente con cifrado, reduciendo costos frente a enlaces dedicados."
+  },
+  {
+    "q": "Una VPN de Acceso Remoto (utilizada para teletrabajo) soporta una arquitectura cliente-servidor. ¿Cuál de las siguientes es una opción para la creación de esta VPN?",
+    "options": [
+      "VPN Frame Relay.",
+      "VPN ATM.",
+      "VPN SSL (a través de un navegador web y cifrado nativo SSL).",
+      "VPN MPLS."
+    ],
+    "a": 2,
+    "info": "Las VPN de acceso remoto suelen implementarse mediante SSL/TLS o IPsec."
+  },
+  {
+    "q": "El protocolo SSL/TLS se sitúa entre la capa de aplicación y la de transporte. ¿Cuál es el rol de SSL en el lado emisor?",
+    "options": [
+      "Leer del socket TCP y desencriptar los datos.",
+      "Recibir datos, encriptarlos y dirigirlos a un socket TCP.",
+      "Comprobar la lista de CA de confianza.",
+      "Generar la clave pública RSA del servidor."
+    ],
+    "a": 1,
+    "info": "En el emisor, SSL/TLS toma los datos de aplicación, los cifra y los envía a través del socket TCP."
+  },
+  {
+    "q": "Durante el Protocolo de Acuerdo SSL, ¿qué elemento clave envía el servidor al navegador para que este pueda verificar la identidad del servidor?",
+    "options": [
+      "La clave simétrica de sesión.",
+      "La versión del SSL del navegador.",
+      "Su certificado (que contiene la clave pública RSA del servidor).",
+      "El hash criptográfico."
+    ],
+    "a": 2,
+    "info": "El servidor envía su certificado digital con su clave pública para que el cliente valide su identidad."
+  },
+  {
+    "q": "Una vez que el navegador comprueba la validez del certificado del servidor, ¿qué paso se realiza para generar la clave que se utilizará para cifrar los mensajes durante toda la sesión SSL?",
+    "options": [
+      "El servidor genera un hash MD5 y lo envía.",
+      "El servidor utiliza su clave privada para el cifrado.",
+      "El navegador genera una clave simétrica de sesión, la encripta con la clave pública del servidor y la envía.",
+      "Se utiliza la clave pública de la CA."
+    ],
+    "a": 2,
+    "info": "El cliente genera una clave simétrica de sesión, la cifra con la clave pública del servidor y la transmite para cifrar la sesión."
+  },
+  {
+    "q": "El Modo Túnel de IPsec tiene el inconveniente de que agrega un encabezado IP extra. ¿Cuál es el motivo de este encabezado adicional?",
+    "options": [
+      "Para cifrar la carga útil del paquete IP.",
+      "Para que las máquinas de la LAN sean conscientes de la existencia de IPsec.",
+      "Se requiere para encapsular todo el paquete IP original dentro de un nuevo paquete IP para el túnel.",
+      "Para proporcionar protección contra ataques de repetición."
+    ],
+    "a": 2,
+    "info": "El encabezado IP externo permite encaminar el paquete encapsulado a través del túnel entre extremos."
+  }
+]

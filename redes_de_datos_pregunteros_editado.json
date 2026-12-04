@@ -1,0 +1,994 @@
+[
+  {
+    "q": "¿Cuál de los siguientes es un parámetro que permite medir la Calidad de Servicio (QoS) de un flujo de datos?",
+    "options": [
+      "Cantidad de saltos",
+      "Distancia administrativa",
+      "Métrica",
+      "Confiabilidad (Pérdida de paquetes)",
+      "Cifrado"
+    ],
+    "a": 3,
+    "info": "Los parámetros clásicos de QoS son ancho de banda, retardo, variación del retardo (jitter) y pérdida/confiabilidad."
+  },
+  {
+    "q": "¿Cuál de los siguientes parámetros de Calidad de Servicio es importante en la transmisión de un correo electrónico?",
+    "options": [
+      "Métrica",
+      "Confidencialidad",
+      "Ancho de banda",
+      "Variabilidad del retardo (Jitter)",
+      "Pérdida o Confiabilidad"
+    ],
+    "a": 4,
+    "info": "El correo electrónico tolera retardos moderados, pero requiere confiabilidad para que no se pierdan datos."
+  },
+  {
+    "q": "El modelado de tráfico (Traffic Shaping) como técnica para brindar calidad de servicio consiste en:",
+    "options": [
+      "Establecer el ritmo con el cual los datos llegan al host receptor",
+      "Almacenar los datos en el buffer del cliente antes de su reproducción",
+      "Controlar y regular la tasa promedio y las ráfagas en el origen de una transmisión",
+      "Brindar suficientes recursos de red para evitar que se produzca congestión"
+    ],
+    "a": 2,
+    "info": "Traffic Shaping suaviza y regula el flujo de salida reteniendo ráfagas en un búfer según la tasa deseada."
+  },
+  {
+    "q": "En el algoritmo de cubeta con goteo (Leaky Bucket) como método para brindar Calidad de servicio:",
+    "options": [
+      "Los hosts pueden acumular fichas y luego enviar varios paquetes juntos",
+      "Es un algoritmo flexible, apto para ráfaga de datos",
+      "Un flujo de datos desigual (con ráfagas) se convierte en un flujo continuo y constante a la red",
+      "El flujo de salida tiene una tasa variable"
+    ],
+    "a": 2,
+    "info": "Leaky Bucket entrega el tráfico hacia la red a una tasa constante para amortiguar ráfagas."
+  },
+  {
+    "q": "Considerando que se implementa 'Token Bucket' (cubeta con fichas) y el host tiene acumuladas 20 fichas (generadas 1 por seg). Si se deben transmitir 25 paquetes, el host podrá:",
+    "options": [
+      "Transmitir los 25 paquetes juntos",
+      "Transmitir 5 paquetes juntos y luego un paquete cada 1 seg",
+      "Transmitir un paquete cada 1 seg",
+      "Transmitir 20 paquetes juntos y luego un paquete cada 1 seg"
+    ],
+    "a": 3,
+    "info": "Puede enviar 20 paquetes en ráfaga usando las fichas acumuladas y los 5 restantes a razón de 1 por segundo."
+  },
+  {
+    "q": "Si se está implementando el algoritmo de cubeta con fichas (Token Bucket) y el host tiene acumuladas 8 fichas (generadas 1 por seg). Si se tienen que transmitir 12 paquetes, el host podrá:",
+    "options": [
+      "Transmitir un paquete cada 1 seg",
+      "Transmitir 4 paquetes juntos y luego un paquete cada 1 seg",
+      "Transmitir los 12 paquetes juntos",
+      "Transmitir 8 paquetes juntos y luego un paquete cada 1 seg"
+    ],
+    "a": 3,
+    "info": "Envía 8 paquetes usando las fichas disponibles y los 4 restantes al ritmo de 1 por segundo."
+  },
+  {
+    "q": "En la planificación FQ (Fair Queueing) como método para brindar calidad de servicio:",
+    "options": [
+      "Los paquetes son clasificados en varias colas y se va procesando un paquete de cada una de las colas (Round Robin)",
+      "Los paquetes se atienden en estricto orden de llegada (FIFO)",
+      "Los paquetes se clasifican y se encaminan por pesos (ej: 5 de cola 1, 3 de cola 2)",
+      "Se atienden primero todos los de máxima prioridad estricta"
+    ],
+    "a": 0,
+    "info": "Fair Queueing reparte el servicio entre colas o flujos para evitar que un flujo monopolice el enlace."
+  },
+  {
+    "q": "¿Cuáles de las siguientes características corresponden a los Servicios Integrados (IntServ)? (Seleccione la más representativa)",
+    "options": [
+      "Es escalable en redes grandes como Internet",
+      "Se marcan los paquetes cerca del origen (TOS/DSCP)",
+      "Requiere el protocolo de reserva de recursos RSVP",
+      "No garantiza QoS extremo a extremo"
+    ],
+    "a": 2,
+    "info": "IntServ reserva recursos por flujo a lo largo de la ruta mediante protocolos como RSVP."
+  },
+  {
+    "q": "¿Cuáles de las siguientes características corresponden a los Servicios Diferenciados (DiffServ)?",
+    "options": [
+      "Se requiere el protocolo de reserva RSVP",
+      "Todos los datos viajan por el mismo camino físico garantizado",
+      "Se marcan los paquetes según su importancia en los campos TOS/clase de tráfico del encabezado IP",
+      "El router debe mantener el estado de cada flujo individual"
+    ],
+    "a": 2,
+    "info": "DiffServ clasifica y marca paquetes (DSCP) para aplicar tratamientos diferenciados por clase sin mantener estado por flujo."
+  },
+  {
+    "q": "¿Cuál de las siguientes características corresponde a la tecnología MPLS?",
+    "options": [
+      "Los routers conmutan según la dirección MAC",
+      "Los routers mantienen tablas y conmutan rápidamente en función de una etiqueta insertada entre capa 2 y 3",
+      "Los paquetes de un mismo flujo se encaminan de forma independiente",
+      "Se basa en el protocolo de 'mejor esfuerzo' de internet"
+    ],
+    "a": 1,
+    "info": "MPLS reenvía paquetes basándose en etiquetas (labels) insertadas entre capa 2 y capa 3."
+  },
+  {
+    "q": "En el protocolo TCP, ¿qué información identifica de manera única un socket (punto terminal de conexión)?",
+    "options": [
+      "Dirección MAC + Dirección IP",
+      "Dirección IP + Número de Puerto",
+      "Número de proceso + Dirección MAC",
+      "Dirección IP + Dirección de Red"
+    ],
+    "a": 1,
+    "info": "Un socket queda definido por la dirección IP y el número de puerto."
+  },
+  {
+    "q": "¿Cuántos bits conforman un puerto lógico en la capa de transporte?",
+    "options": [
+      "32 bits",
+      "8 bits",
+      "16 bits",
+      "48 bits"
+    ],
+    "a": 2,
+    "info": "Los números de puerto en TCP y UDP tienen 16 bits (valores de 0 a 65535)."
+  },
+  {
+    "q": "Para identificar de forma única una comunicación completa entre dos dispositivos A y B, ¿qué registro es necesario?",
+    "options": [
+      "Solo las direcciones IP de A y B",
+      "Solo los puertos de A y B",
+      "El par de sockets: (IP A, Puerto A) y (IP B, Puerto B)",
+      "Las direcciones MAC y las IP"
+    ],
+    "a": 2,
+    "info": "Una conexión se identifica unívocamente por el par de sockets: IP y puerto de origen junto con IP y puerto de destino."
+  },
+  {
+    "q": "¿Qué función realiza el protocolo TCP en el destino de una transmisión?",
+    "options": [
+      "Segmenta los datos y agrega cabeceras",
+      "Reensambla los segmentos provenientes de la capa de red, los ordena y los entrega a la aplicación",
+      "Conmuta los paquetes basándose en la IP",
+      "Cifra los datos para mayor seguridad"
+    ],
+    "a": 1,
+    "info": "TCP reordena y reensambla los segmentos recibidos para entregar un flujo continuo y ordenado a la aplicación."
+  },
+  {
+    "q": "¿Cuál de los siguientes campos del encabezado TCP es fundamental para garantizar la fiabilidad y el orden de los datos?",
+    "options": [
+      "Puerto de origen",
+      "Puntero urgente",
+      "Número de secuencia",
+      "Ventana de congestión"
+    ],
+    "a": 2,
+    "info": "El número de secuencia permite ordenar los datos y detectar segmentos faltantes."
+  },
+  {
+    "q": "Se está estableciendo una comunicación TCP. Si el emisor desea avisar al receptor que ya redujo su tasa de transferencia ante una congestión, ¿qué flag activa?",
+    "options": [
+      "SYN",
+      "URG",
+      "CWR (Congestion Window Reduced)",
+      "ECE (ECN Echo)"
+    ],
+    "a": 2,
+    "info": "El flag CWR indica que el emisor redujo su ventana de congestión."
+  },
+  {
+    "q": "En el campo 'número de reconocimiento' (ACK) de un segmento que A envía a B figura el valor 1800. Esto implica que:",
+    "options": [
+      "B recibió correctamente hasta el byte 1800",
+      "A recibió correctamente hasta el byte 1799 inclusive y espera el 1800",
+      "El próximo segmento que A envíe comenzará en 1800",
+      "A recibió hasta el 1800 inclusive"
+    ],
+    "a": 1,
+    "info": "El ACK confirma los bytes recibidos hasta el 1799 e indica que el próximo byte esperado es el 1800."
+  },
+  {
+    "q": "¿Cuál de los siguientes campos utiliza el protocolo TCP para implementar el control de flujo extremo a extremo?",
+    "options": [
+      "Ventana de congestión",
+      "Tamaño de ventana de recepción (Window Size)",
+      "Puntero urgente",
+      "Número de reconocimiento"
+    ],
+    "a": 1,
+    "info": "El tamaño de ventana de recepción informa cuánto espacio disponible tiene el búfer del receptor."
+  },
+  {
+    "q": "La función del parámetro MSS (Maximum Segment Size) que se negocia al inicio de una conexión TCP es:",
+    "options": [
+      "Determinar el tamaño máximo de la ventana",
+      "Determinar el tamaño máximo de la carga útil del segmento para evitar fragmentación IP",
+      "Definir la cantidad de sockets",
+      "Establecer la velocidad de transmisión"
+    ],
+    "a": 1,
+    "info": "El MSS fija el tamaño máximo de datos del segmento TCP para evitar fragmentar paquetes IP."
+  },
+  {
+    "q": "Si en una comunicación TCP, el receptor envía un segmento con 'Ventana de recepción = 0', ¿qué debe hacer el emisor?",
+    "options": [
+      "Cerrar la conexión inmediatamente",
+      "Continuar transmitiendo normalmente",
+      "Detener momentáneamente la transmisión de datos hasta que la ventana sea > 0",
+      "Retransmitir el último segmento"
+    ],
+    "a": 2,
+    "info": "Una ventana 0 indica que el búfer del receptor está lleno y el emisor debe pausar el envío."
+  },
+  {
+    "q": "En el saludo de tres vías (Three-way handshake) de TCP, ¿qué flags tiene activados el SEGUNDO segmento (respuesta del servidor al cliente)?",
+    "options": [
+      "Solo SYN",
+      "SYN y ACK",
+      "FIN y ACK",
+      "Solo ACK"
+    ],
+    "a": 1,
+    "info": "El segundo segmento del handshake lleva SYN y ACK."
+  },
+  {
+    "q": "¿Cuál de las siguientes aplicaciones utiliza típicamente el protocolo UDP?",
+    "options": [
+      "Transferencia de archivos (FTP)",
+      "Correo electrónico (SMTP)",
+      "Navegación Web (HTTP)",
+      "Resolución de nombres (DNS) y Streaming"
+    ],
+    "a": 3,
+    "info": "DNS y el tráfico multimedia en tiempo real suelen emplear UDP por su baja sobrecarga."
+  },
+  {
+    "q": "¿Qué campos forman parte de la cabecera del protocolo UDP?",
+    "options": [
+      "Puertos, Secuencia, ACK, Checksum",
+      "Puertos origen/destino, Longitud, Suma de verificación (Checksum)",
+      "Puertos, Ventana, Longitud, Checksum",
+      "Solo Puertos y Datos"
+    ],
+    "a": 1,
+    "info": "La cabecera UDP de 8 bytes incluye puerto origen, puerto destino, longitud y checksum."
+  },
+  {
+    "q": "La traducción de direcciones de red (NAT) tiene como objetivo principal:",
+    "options": [
+      "Configurar direcciones IPv6",
+      "Ahorrar direcciones IPv4 públicas y permitir acceso a internet a hosts privados",
+      "Facilitar la implementación de DHCP",
+      "Encriptar la comunicación"
+    ],
+    "a": 1,
+    "info": "NAT permite que redes privadas accedan a Internet conservando direcciones IPv4 públicas."
+  },
+  {
+    "q": "¿Cuál es una ventaja de la NAT Estática?",
+    "options": [
+      "Ahorra muchas direcciones IP públicas",
+      "Permite que servidores internos sean accesibles desde Internet (mapeo 1:1)",
+      "Utiliza puertos para diferenciar conexiones",
+      "Es dinámica y no requiere configuración manual"
+    ],
+    "a": 1,
+    "info": "La NAT estática asigna una IP pública fija a una IP privada interna (1:1)."
+  },
+  {
+    "q": "En una implementación de PAT (Port Address Translation), ¿qué utiliza el router para diferenciar las múltiples conexiones internas que comparten una sola IP pública?",
+    "options": [
+      "La dirección MAC de origen",
+      "El número de secuencia TCP",
+      "El número de puerto de origen",
+      "La dirección IP de destino"
+    ],
+    "a": 2,
+    "info": "PAT utiliza los números de puerto de origen para distinguir múltiples sesiones sobre una IP pública."
+  },
+  {
+    "q": "Si un administrador dispone de una sola IP pública para 600 empleados, ¿qué tipo de traducción debe configurar?",
+    "options": [
+      "NAT Estática",
+      "NAT Dinámica",
+      "PAT (Traducción a nivel de puerto)",
+      "No es posible con una sola IP"
+    ],
+    "a": 2,
+    "info": "PAT permite que muchos hosts salgan simultáneamente compartiendo una sola IP pública."
+  },
+  {
+    "q": "Si se ejecuta el comando 'nslookup' y se establece 'set type=AAAA', ¿qué información se obtendrá?",
+    "options": [
+      "El servidor de correo (MX)",
+      "La dirección IPv4 del dominio",
+      "La dirección IPv6 del dominio",
+      "El servidor de nombres (NS)"
+    ],
+    "a": 2,
+    "info": "El registro tipo AAAA corresponde a direcciones IPv6."
+  },
+  {
+    "q": "El servidor DNS que posee información sobre los dominios de nivel superior (TLD) como .com, .edu, .ar, se denomina:",
+    "options": [
+      "Servidor Local",
+      "Servidor Raíz (Root Server)",
+      "Servidor Autoritativo",
+      "Servidor Caché"
+    ],
+    "a": 1,
+    "info": "Los servidores raíz inician la resolución jerárquica y derivan hacia los servidores de dominios de nivel superior (TLD)."
+  },
+  {
+    "q": "¿Qué comando permite borrar o vaciar la memoria caché de resolución de DNS de una PC con Windows?",
+    "options": [
+      "ipconfig /all",
+      "ipconfig /renew",
+      "ipconfig /displaydns",
+      "ipconfig /flushdns"
+    ],
+    "a": 3,
+    "info": "'ipconfig /flushdns' borra las entradas almacenadas en la caché DNS local."
+  },
+  {
+    "q": "¿Cuáles de las siguientes aplicaciones corren sobre el protocolo UDP? (Seleccione las correctas)",
+    "options": [
+      "HTTP, FTP, SMTP",
+      "TFTP, DNS, SNMP",
+      "POP3, IMAP, Telnet",
+      "HTTPS, SSH, FTP"
+    ],
+    "a": 1,
+    "info": "TFTP, DNS y SNMP utilizan UDP como transporte habitual."
+  },
+  {
+    "q": "El objetivo principal de la Traducción de Direcciones de Red (NAT) es:",
+    "options": [
+      "Encriptar la información para hacerla segura",
+      "Ahorrar direcciones IPv4 públicas y permitir que hosts con IPs privadas accedan a Internet",
+      "Asignar direcciones IP dinámicamente a los hosts",
+      "Filtrar el tráfico malicioso"
+    ],
+    "a": 1,
+    "info": "NAT permite conectar hosts con direcciones privadas a Internet conservando direcciones IPv4 públicas."
+  },
+  {
+    "q": "¿Cuál es una ventaja principal de utilizar NAT Estática?",
+    "options": [
+      "Permite conectar múltiples usuarios con una sola IP",
+      "Asigna direcciones dinámicamente según demanda",
+      "Permite que servidores internos sean accesibles desde el exterior (mapeo 1:1)",
+      "No requiere configuración manual"
+    ],
+    "a": 2,
+    "info": "NAT estática establece un mapeo fijo 1:1 útil para servicios accesibles desde el exterior."
+  },
+  {
+    "q": "En un escenario de NAT Dinámica, si una PC interna envía un paquete a un servidor en Internet, ¿qué cambio sufre el paquete al atravesar el router de borde?",
+    "options": [
+      "Se cambia la IP de destino por una IP privada",
+      "Se cambia la IP de origen (privada) por la primera IP pública disponible en el pool",
+      "Se cambia el puerto de origen únicamente",
+      "No sufre cambios"
+    ],
+    "a": 1,
+    "info": "En NAT dinámica se reemplaza la IP privada de origen por una IP pública libre del pool."
+  },
+  {
+    "q": "Si un router implementa PAT (Port Address Translation), ¿qué información utiliza para diferenciar múltiples conexiones que comparten la misma IP pública?",
+    "options": [
+      "La dirección MAC",
+      "El número de secuencia TCP",
+      "El número de puerto de origen",
+      "La dirección IP de destino"
+    ],
+    "a": 2,
+    "info": "PAT utiliza los puertos de origen para identificar cada traducción activa sobre la misma IP pública."
+  },
+  {
+    "q": "En una tabla de traducción PAT, cuando un paquete regresa desde Internet hacia la red interna, el router busca una coincidencia basándose en:",
+    "options": [
+      "IP origen y Puerto origen",
+      "IP destino y Puerto destino (del paquete entrante)",
+      "Solo la IP destino",
+      "La dirección MAC de destino"
+    ],
+    "a": 1,
+    "info": "Al regresar, el router busca en su tabla NAT la IP pública de destino y el puerto de destino del paquete entrante."
+  },
+  {
+    "q": "Un administrador tiene 600 puestos de trabajo y una sola IP pública. ¿Qué tipo de traducción debe configurar para dar internet a todos?",
+    "options": [
+      "NAT Estática",
+      "NAT Dinámica",
+      "PAT (Traducción a nivel de puerto)",
+      "No es posible con una sola IP"
+    ],
+    "a": 2,
+    "info": "PAT permite múltiples conexiones salientes utilizando una única IP pública."
+  },
+  {
+    "q": "¿En qué consiste la NAT Dinámica?",
+    "options": [
+      "Mapeo fijo 1 a 1 entre privada y pública",
+      "Uso de puertos para compartir una IP",
+      "Se posee un pool de IPs públicas y se asignan a los equipos internos según demanda",
+      "No realiza traducción, solo enrutamiento"
+    ],
+    "a": 2,
+    "info": "La NAT dinámica asigna direcciones de un pool de IPs públicas a hosts internos según disponibilidad."
+  },
+  {
+    "q": "En una comunicación con PAT, si el paquete saliente tiene Origen 10.0.0.1:1025 y Destino 200.1.1.1:80, y la IP pública del router es 205.1.1.1, ¿cómo podría quedar el paquete tras la traducción?",
+    "options": [
+      "Origen 205.1.1.1:1025 (o un nuevo puerto asignado), Destino 200.1.1.1:80",
+      "Origen 10.0.0.1:1025, Destino 205.1.1.1:80",
+      "Origen 200.1.1.1:80, Destino 205.1.1.1:1025",
+      "Origen 205.1.1.1:80, Destino 200.1.1.1:1025"
+    ],
+    "a": 0,
+    "info": "El origen pasa a tener la IP pública del router (205.1.1.1) y el puerto correspondiente de la traducción."
+  },
+  {
+    "q": "Si ejecutamos 'nslookup -type=AAAA www.google.com', ¿qué información estamos solicitando?",
+    "options": [
+      "La dirección IPv4 del dominio",
+      "El servidor de correo",
+      "La dirección IPv6 del dominio",
+      "El servidor de nombres autoritativo"
+    ],
+    "a": 2,
+    "info": "AAAA consulta la dirección IPv6 asociada al nombre de dominio."
+  },
+  {
+    "q": "¿Qué función cumplen los Servidores Raíz (Root Servers) en el sistema DNS?",
+    "options": [
+      "Almacenan la caché de todos los usuarios",
+      "Contienen información sobre los dominios de nivel superior (TLD) como .com, .org, .ar",
+      "Resuelven las direcciones IP de las redes locales",
+      "Son los servidores de correo principales"
+    ],
+    "a": 1,
+    "info": "Los servidores raíz dirigen las consultas hacia los servidores autoritativos de los dominios de nivel superior (TLD)."
+  },
+  {
+    "q": "¿Qué comando permite borrar/vaciar la memoria caché DNS en un cliente Windows?",
+    "options": [
+      "ipconfig /all",
+      "ipconfig /release",
+      "ipconfig /displaydns",
+      "ipconfig /flushdns"
+    ],
+    "a": 3,
+    "info": "'ipconfig /flushdns' vacía la caché DNS local del equipo."
+  },
+  {
+    "q": "En una red con 400 PCs y un pool de 80 IPs públicas donde nunca se conectan más del 20% a la vez. ¿Qué tipo de NAT es el más adecuado si queremos mapear IP a IP sin usar puertos?",
+    "options": [
+      "PAT",
+      "NAT Estática",
+      "NAT Dinámica",
+      "No se puede implementar"
+    ],
+    "a": 2,
+    "info": "NAT dinámica asigna direcciones del pool de 80 IPs a los hosts activos (hasta 80 conexiones simultáneas, el 20% de 400)."
+  },
+  {
+    "q": "¿Qué tipo de consulta DNS realiza típicamente un servidor DNS local a los servidores raíz y TLD para resolver un nombre?",
+    "options": [
+      "Recursiva",
+      "Iterativa",
+      "Inversa",
+      "Directa"
+    ],
+    "a": 1,
+    "info": "El resolver local suele realizar consultas iterativas por la jerarquía DNS."
+  },
+  {
+    "q": "Si un servidor DNS local no tiene la respuesta en su caché, ¿cuál es el primer paso en la resolución?",
+    "options": [
+      "Preguntar al servidor TLD",
+      "Preguntar al servidor Raíz (Root Server)",
+      "Preguntar al servidor Autoritativo",
+      "Devolver error"
+    ],
+    "a": 1,
+    "info": "Sin entrada en caché, el recorrido jerárquico comienza en los servidores raíz."
+  },
+  {
+    "q": "¿Qué indica un registro DNS de tipo MX?",
+    "options": [
+      "El alias de un nombre canónico",
+      "La dirección IPv4 del host",
+      "El servidor de intercambio de correo para el dominio",
+      "El servidor de nombres del dominio"
+    ],
+    "a": 2,
+    "info": "El registro MX especifica los servidores de correo responsables de recibir mensajes del dominio."
+  },
+  {
+    "q": "¿Qué significa que una respuesta DNS sea 'No Autoritativa'?",
+    "options": [
+      "Que la respuesta es falsa",
+      "Que proviene de un servidor raíz",
+      "Que la respuesta fue obtenida de la memoria caché del servidor y no consultada directamente al origen",
+      "Que el dominio no existe"
+    ],
+    "a": 2,
+    "info": "Una respuesta no autoritativa proviene de la caché de un servidor DNS y no directamente del servidor autoritativo de la zona."
+  },
+  {
+    "q": "Si ejecuto 'nslookup -type=NS utn.edu.ar', ¿qué obtengo?",
+    "options": [
+      "La IP del servidor web",
+      "Los servidores de correo",
+      "Los servidores de nombres (Name Servers) delegados para ese dominio",
+      "La dirección IPv6"
+    ],
+    "a": 2,
+    "info": "Los registros NS indican los servidores de nombres autoritativos delegados para el dominio."
+  },
+  {
+    "q": "En una captura de tráfico, ves un paquete UDP con puerto origen 53 y puerto destino 52000. ¿A qué corresponde?",
+    "options": [
+      "Una solicitud DNS de un cliente a un servidor",
+      "Una respuesta DNS desde un servidor hacia un cliente",
+      "Una transferencia de zona",
+      "Un paquete de voz sobre IP"
+    ],
+    "a": 1,
+    "info": "Puerto origen 53 y puerto destino efímero (52000) corresponden a una respuesta DNS hacia el cliente."
+  },
+  {
+    "q": "¿Qué encabezado MIME se debe configurar para enviar una imagen GIF por correo electrónico?",
+    "options": [
+      "Content-Type: text/plain",
+      "Content-Type: image/gif",
+      "Content-Transfer-Encoding: base64",
+      "Subject: Imagen"
+    ],
+    "a": 1,
+    "info": "El tipo MIME estándar para una imagen GIF es 'image/gif'."
+  },
+  {
+    "q": "Ana envía un correo desde su PC usando Outlook. ¿Qué protocolo se utiliza para subir el correo de su PC al servidor de correo?",
+    "options": [
+      "POP3",
+      "IMAP",
+      "SMTP",
+      "HTTP"
+    ],
+    "a": 2,
+    "info": "SMTP se utiliza para enviar y transferir mensajes de correo."
+  },
+  {
+    "q": "¿Qué protocolo permite consultar correos desde múltiples dispositivos simultáneamente manteniendo el estado (leído, carpetas) sincronizado en el servidor?",
+    "options": [
+      "POP3",
+      "SMTP",
+      "IMAP",
+      "FTP"
+    ],
+    "a": 2,
+    "info": "IMAP mantiene los mensajes en el servidor y sincroniza carpetas y estados entre dispositivos."
+  },
+  {
+    "q": "¿Cuál es el orden correcto de consulta en una resolución DNS completa?",
+    "options": [
+      "Local -> Raíz -> TLD -> Autoritativo",
+      "Raíz -> Local -> TLD -> Autoritativo",
+      "Local -> Autoritativo -> Raíz -> TLD",
+      "TLD -> Raíz -> Local -> Autoritativo"
+    ],
+    "a": 0,
+    "info": "El flujo parte del DNS local hacia Raíz, luego TLD y finalmente el servidor autoritativo."
+  },
+  {
+    "q": "Si una consulta DNS devuelve una dirección IP (ej. 201.56.89.10), ¿qué tipo de registro se solicitó?",
+    "options": [
+      "MX",
+      "NS",
+      "A",
+      "CNAME"
+    ],
+    "a": 2,
+    "info": "El registro A asocia un nombre de dominio con una dirección IPv4."
+  },
+  {
+    "q": "¿Cuál de los siguientes campos es propio de la cabecera del protocolo MIME y no del SMTP clásico?",
+    "options": [
+      "To:",
+      "From:",
+      "Subject:",
+      "Content-Type:"
+    ],
+    "a": 3,
+    "info": "Content-Type es un encabezado introducido por MIME para especificar el formato del contenido."
+  },
+  {
+    "q": "El protocolo SMTP utiliza el puerto ____ sobre TCP.",
+    "options": [
+      "110",
+      "143",
+      "25",
+      "53"
+    ],
+    "a": 2,
+    "info": "El puerto clásico de SMTP sobre TCP es el 25."
+  },
+  {
+    "q": "¿Qué campos son agregados por los Agentes de Transferencia (MTA) en la cabecera del correo a medida que este viaja?",
+    "options": [
+      "Subject",
+      "Received",
+      "To",
+      "Date"
+    ],
+    "a": 1,
+    "info": "Cada MTA agrega una línea 'Received' registrando su paso en el recorrido del mensaje."
+  },
+  {
+    "q": "¿Cuál de los siguientes NO es un tipo de contenido principal en MIME?",
+    "options": [
+      "text",
+      "image",
+      "audio",
+      "presentation"
+    ],
+    "a": 3,
+    "info": "'presentation' no forma parte de los tipos MIME estándar principales."
+  },
+  {
+    "q": "¿Qué campo de cabecera MIME indica cómo se han codificado los datos binarios para viajar como texto (ej. Base64)?",
+    "options": [
+      "Content-Type",
+      "Content-ID",
+      "Content-Transfer-Encoding",
+      "MIME-Version"
+    ],
+    "a": 2,
+    "info": "Content-Transfer-Encoding indica la codificación utilizada (por ejemplo Base64)."
+  },
+  {
+    "q": "Características del protocolo POP3:",
+    "options": [
+      "Puerto 143, sincronización compleja",
+      "Puerto 110, modelo descarga y borrado, simple",
+      "Puerto 25, envío de correos",
+      "Puerto 80, acceso web"
+    ],
+    "a": 1,
+    "info": "POP3 utiliza el puerto TCP 110 y suele descargar y eliminar mensajes del servidor."
+  },
+  {
+    "q": "¿Qué se deberá configurar en el encabezado MIME si se desea enviar un archivo en formato PDF en un mensaje de correo electrónico?",
+    "options": [
+      "Content-type: application/pdf",
+      "Type: PDF",
+      "Format: PDF",
+      "Content-transfer-encoding: PDF"
+    ],
+    "a": 0,
+    "info": "Para archivos PDF se utiliza 'Content-Type: application/pdf'."
+  },
+  {
+    "q": "Desde una computadora se inician dos conexiones FTP diferentes a servidores distintos. ¿Cuántos sockets TCP intervienen en total en la PC cliente (suponiendo modo activo estándar)?",
+    "options": [
+      "Dos",
+      "Cuatro",
+      "Seis",
+      "Tres"
+    ],
+    "a": 1,
+    "info": "Cada sesión FTP utiliza canal de control y canal de datos, sumando 4 conexiones en dos sesiones."
+  },
+  {
+    "q": "¿Cuál de las siguientes es una característica distintiva del protocolo TFTP?",
+    "options": [
+      "Utiliza TCP para garantizar la entrega",
+      "Requiere autenticación de usuario y contraseña",
+      "No permite autenticación de usuario y corre sobre UDP",
+      "Es un protocolo complejo con cifrado integrado"
+    ],
+    "a": 2,
+    "info": "TFTP corre sobre UDP (puerto 69) y no implementa autenticación de usuario."
+  },
+  {
+    "q": "Si se captura un segmento con puerto origen 52000 y puerto destino 143, ¿a qué corresponde?",
+    "options": [
+      "Solicitud de una PC a un servidor FTP",
+      "Solicitud de una PC a un servidor de correo IMAP",
+      "Respuesta de un servidor DNS",
+      "Solicitud de una PC a un servidor POP3"
+    ],
+    "a": 1,
+    "info": "El puerto destino 143 corresponde a una petición hacia un servidor IMAP."
+  },
+  {
+    "q": "Un administrador desea centralizar la administración de imágenes de sistemas operativos y configuraciones de routers (backup). ¿Qué servicio debería configurar?",
+    "options": [
+      "Un servidor TFTP",
+      "Un servidor HTTP",
+      "Un servidor SMTP",
+      "Un servidor DNS"
+    ],
+    "a": 0,
+    "info": "TFTP es habitual para transferir imágenes y archivos de configuración de dispositivos de red."
+  },
+  {
+    "q": "¿Cuál de los siguientes NO es un área de la gestión de red definida por el modelo ISO?",
+    "options": [
+      "Gestión de Fallos",
+      "Gestión de Configuración",
+      "Gestión de Planificación",
+      "Gestión de Seguridad"
+    ],
+    "a": 2,
+    "info": "Las cinco áreas funcionales ISO son Fallos, Configuración, Contabilidad, Rendimiento y Seguridad."
+  },
+  {
+    "q": "¿Qué función cumple la MIB (Base de Información de Gestión) en SNMP?",
+    "options": [
+      "Almacena los correos electrónicos de los administradores",
+      "Define y almacena el conjunto de objetos (variables) que pueden ser administrados",
+      "Es el software que ejecuta el agente",
+      "Traduce direcciones IP a nombres"
+    ],
+    "a": 1,
+    "info": "La MIB define los objetos gestionables y su estructura en el árbol de administración."
+  },
+  {
+    "q": "¿Qué mensaje envía una estación administradora (NMS) para modificar el valor de una variable en un dispositivo gestionado?",
+    "options": [
+      "Get-Request",
+      "Set-Request",
+      "Trap",
+      "Get-Response"
+    ],
+    "a": 1,
+    "info": "Set-Request solicita modificar el valor de una variable gestionada."
+  },
+  {
+    "q": "¿Cuáles son campos típicos utilizados por el Agente de Usuario (UA) en el encabezado de un correo electrónico?",
+    "options": [
+      "Received, Return-Path",
+      "To, Subject, Date",
+      "HELO, MAIL FROM",
+      "SYN, ACK"
+    ],
+    "a": 1,
+    "info": "Campos como To, Subject y Date son propios del encabezado del mensaje para el usuario."
+  },
+  {
+    "q": "El mensaje `Get-Bulk-Request` de SNMP se utiliza para:",
+    "options": [
+      "Solicitar el valor de una sola variable",
+      "Informar de un error crítico (Trap)",
+      "Obtener una gran cantidad de datos (ej. una tabla completa) eficientemente",
+      "Escribir múltiples variables a la vez"
+    ],
+    "a": 2,
+    "info": "Get-Bulk-Request permite recuperar bloques amplios de datos en una sola consulta."
+  },
+  {
+    "q": "¿Cuál es una característica fundamental del protocolo HTTP?",
+    "options": [
+      "Es un protocolo con estado (stateful)",
+      "Utiliza UDP para la transferencia de páginas",
+      "Es un protocolo sin estado (stateless)",
+      "Solo permite la descarga de texto"
+    ],
+    "a": 2,
+    "info": "HTTP no mantiene estado de sesión entre peticiones sucesivas por sí mismo."
+  },
+  {
+    "q": "El comando HTTP utilizado para enviar datos a un servidor para que sean procesados (ej. un formulario) es:",
+    "options": [
+      "GET",
+      "HEAD",
+      "POST",
+      "DELETE"
+    ],
+    "a": 2,
+    "info": "POST envía datos en el cuerpo de la petición para su procesamiento en el servidor."
+  },
+  {
+    "q": "¿Qué elementos conforman el modelo AAA en seguridad de redes?",
+    "options": [
+      "Autenticación, Autorización, Auditoría (Accounting)",
+      "Acceso, Administración, Aleatoriedad",
+      "Algoritmo, Asignación, Autenticidad",
+      "Alta, Administración, Archivo"
+    ],
+    "a": 0,
+    "info": "AAA corresponde a Autenticación, Autorización y Auditoría (Accounting)."
+  },
+  {
+    "q": "Un firewall configurado con una política 'Restrictiva' implica que:",
+    "options": [
+      "Se permite todo el tráfico excepto el explícitamente denegado",
+      "Se deniega todo el tráfico por defecto y solo se permite lo explícitamente autorizado",
+      "Solo filtra tráfico de correo electrónico",
+      "No inspecciona el estado de las conexiones"
+    ],
+    "a": 1,
+    "info": "Una política restrictiva bloquea por defecto todo lo que no esté explícitamente permitido."
+  },
+  {
+    "q": "Para garantizar la confidencialidad de un mensaje utilizando criptografía asimétrica, el emisor debe cifrar el mensaje con:",
+    "options": [
+      "Su propia clave privada",
+      "Su propia clave pública",
+      "La clave pública del receptor",
+      "La clave privada del receptor"
+    ],
+    "a": 2,
+    "info": "Cifrar con la clave pública del receptor garantiza que solo él pueda descifrarlo."
+  },
+  {
+    "q": "El protocolo CHAP (Challenge Handshake Authentication Protocol) mejora la seguridad respecto a PAP porque:",
+    "options": [
+      "Envía la contraseña en texto plano",
+      "Utiliza un esquema de desafío/respuesta y no envía la contraseña por la red",
+      "Utiliza certificados digitales",
+      "No requiere contraseñas"
+    ],
+    "a": 1,
+    "info": "CHAP evita transmitir la contraseña en claro mediante un mecanismo de desafío y respuesta."
+  },
+  {
+    "q": "¿Qué define una Política de Seguridad en una organización?",
+    "options": [
+      "El software antivirus a utilizar",
+      "Un documento formal que establece reglas de acceso, responsabilidades y protección de activos",
+      "La configuración del firewall",
+      "El listado de empleados"
+    ],
+    "a": 1,
+    "info": "Una política de seguridad formaliza reglas, roles y criterios de protección de la organización."
+  },
+  {
+    "q": "La Zona Desmilitarizada (DMZ) se utiliza para:",
+    "options": [
+      "Proteger la red interna aislando los servidores de acceso público",
+      "Conectar directamente las PCs de los usuarios a Internet",
+      "Almacenar las bases de datos más críticas",
+      "Eliminar la necesidad de firewalls"
+    ],
+    "a": 0,
+    "info": "La DMZ aísla servidores accesibles desde el exterior respecto de la red interna."
+  },
+  {
+    "q": "¿Qué función cumple una Autoridad de Certificación (CA)?",
+    "options": [
+      "Encriptar el tráfico de red",
+      "Validar identidades y emitir certificados digitales firmados",
+      "Actuar como firewall",
+      "Distribuir claves privadas"
+    ],
+    "a": 1,
+    "info": "La CA verifica identidades y emite certificados firmados que vinculan identidad y clave pública."
+  },
+  {
+    "q": "Si en una captura Wireshark de TCP ves: 'Flags: SYN, ACK', ¿qué está ocurriendo?",
+    "options": [
+      "El cliente inicia la conexión",
+      "El servidor responde aceptando la conexión (segundo paso del handshake)",
+      "Se finaliza la conexión",
+      "Se envían datos urgentes"
+    ],
+    "a": 1,
+    "info": "SYN+ACK corresponde a la respuesta del servidor en el saludo de tres vías."
+  },
+  {
+    "q": "Si en una captura Wireshark de TCP ves: 'Flags: FIN, ACK', significa que:",
+    "options": [
+      "Se inicia la conexión",
+      "Un extremo solicita finalizar la conexión y confirma recepción previa",
+      "La ventana está llena",
+      "Es un paquete malformado"
+    ],
+    "a": 1,
+    "info": "FIN indica el cierre de transmisión en ese sentido junto con el acuse ACK."
+  },
+  {
+    "q": "¿Qué es una VPN (Virtual Private Network)?",
+    "options": [
+      "Una red física dedicada",
+      "Una red privada construida sobre una infraestructura pública (Internet) mediante túneles y cifrado",
+      "Un protocolo de correo",
+      "Un tipo de firewall"
+    ],
+    "a": 1,
+    "info": "Una VPN crea un canal seguro sobre redes públicas mediante cifrado y encapsulamiento."
+  },
+  {
+    "q": "El protocolo HTTPS utiliza el puerto TCP:",
+    "options": [
+      "80",
+      "21",
+      "443",
+      "8080"
+    ],
+    "a": 2,
+    "info": "HTTPS utiliza por defecto el puerto TCP 443."
+  },
+  {
+    "q": "¿Cuál es el propósito de la firma digital?",
+    "options": [
+      "Garantizar confidencialidad (secreto)",
+      "Garantizar autenticación, integridad y no repudio",
+      "Comprimir el mensaje",
+      "Evitar el spam"
+    ],
+    "a": 1,
+    "info": "La firma digital aporta autenticación, integridad y no repudio."
+  },
+  {
+    "q": "En el protocolo TCP, el mecanismo de 'Ventana Deslizante' permite:",
+    "options": [
+      "Encriptar los datos",
+      "Implementar control de flujo y enviar múltiples segmentos sin esperar ACK individual inmediato",
+      "Determinar la ruta de los paquetes",
+      "Fragmentar paquetes IP"
+    ],
+    "a": 1,
+    "info": "La ventana deslizante permite enviar múltiples segmentos según el espacio disponible y controlar el flujo."
+  },
+  {
+    "q": "¿Qué indica un valor de 'Window Size = 0' en un segmento TCP recibido?",
+    "options": [
+      "Que la conexión ha finalizado",
+      "Que el buffer del receptor está lleno y el emisor debe pausar",
+      "Que se pueden enviar datos libremente",
+      "Que hubo un error de checksum"
+    ],
+    "a": 1,
+    "info": "Window Size = 0 indica que el búfer del receptor no tiene espacio libre en ese momento."
+  },
+  {
+    "q": "En SNMP, un 'Objeto Gestionado' se identifica mediante:",
+    "options": [
+      "Su dirección IP",
+      "Su OID (Object Identifier) en el árbol MIB",
+      "Su dirección MAC",
+      "Su nombre de host"
+    ],
+    "a": 1,
+    "info": "Cada objeto de la MIB se identifica unívocamente por su OID."
+  },
+  {
+    "q": "¿Qué protocolo de la capa de aplicación se utiliza para la resolución de nombres de dominio a direcciones IP?",
+    "options": [
+      "DHCP",
+      "DNS",
+      "ARP",
+      "HTTP"
+    ],
+    "a": 1,
+    "info": "DNS resuelve nombres de dominio a direcciones IP."
+  },
+  {
+    "q": "Si se desea enviar un correo electrónico con una imagen adjunta, ¿qué protocolo permite encapsular este contenido multimedia?",
+    "options": [
+      "SMTP puro",
+      "MIME (Multipurpose Internet Mail Extensions)",
+      "FTP",
+      "SNMP"
+    ],
+    "a": 1,
+    "info": "MIME permite transportar adjuntos y contenido multimedia sobre correo."
+  },
+  {
+    "q": "¿Cuál es una característica del protocolo IMAP en comparación con POP3?",
+    "options": [
+      "Descarga y borra los mensajes del servidor",
+      "Mantiene los mensajes en el servidor y sincroniza carpetas/estado",
+      "Es más simple y antiguo",
+      "No permite ver el asunto antes de descargar"
+    ],
+    "a": 1,
+    "info": "IMAP conserva los mensajes en el servidor y sincroniza carpetas y estados."
+  }
+]

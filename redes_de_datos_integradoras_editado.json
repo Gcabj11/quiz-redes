@@ -1,0 +1,1190 @@
+[
+  {
+    "q": "¿Qué sucede si en una comunicación TCP el campo 'Ventana de Recepción' llega con valor 0?",
+    "options": [
+      "Se cierra la conexión inmediatamente.",
+      "El emisor detiene momentáneamente la transmisión de datos.",
+      "Se activa el algoritmo de inicio lento.",
+      "El receptor descarta los paquetes."
+    ],
+    "a": 1,
+    "info": "Una ventana de recepción igual a 0 indica que el búfer del receptor está lleno y el emisor debe detener el envío."
+  },
+  {
+    "q": "¿Qué protocolo de capa de transporte utiliza el DNS para consultas estándar de resolución de nombres?",
+    "options": [
+      "TCP puerto 80",
+      "TCP puerto 53",
+      "UDP puerto 53",
+      "UDP puerto 67"
+    ],
+    "a": 2,
+    "info": "DNS utiliza UDP puerto 53 para las consultas estándar."
+  },
+  {
+    "q": "Si capturas tráfico con Wireshark y ves paquetes TFTP, ¿sobre qué protocolo de transporte están corriendo?",
+    "options": [
+      "TCP",
+      "UDP",
+      "IP",
+      "ICMP"
+    ],
+    "a": 1,
+    "info": "TFTP opera sobre UDP (puerto 69)."
+  },
+  {
+    "q": "En gestión de red SNMP, ¿qué mensaje envía el Agente al Manager sin que este se lo haya pedido para reportar un evento?",
+    "options": [
+      "Get-Response",
+      "Set-Request",
+      "Trap",
+      "Get-Bulk"
+    ],
+    "a": 2,
+    "info": "El agente envía un Trap de forma asíncrona ante un evento o condición relevante."
+  },
+  {
+    "q": "¿Qué tipo de traducción NAT permite que múltiples hosts privados salgan a internet usando una sola IP pública diferenciándose por puertos?",
+    "options": [
+      "NAT Estática",
+      "NAT Dinámica",
+      "PAT (Port Address Translation)",
+      "DMZ"
+    ],
+    "a": 2,
+    "info": "PAT traduce IP y puerto de origen para compartir una dirección IP pública."
+  },
+  {
+    "q": "¿Qué garantiza el servicio de 'Integridad' en seguridad de redes?",
+    "options": [
+      "Que la información no sea leída por terceros.",
+      "Que la información no haya sido modificada o alterada en el tránsito.",
+      "Que el servicio esté siempre disponible.",
+      "Que el emisor es quien dice ser."
+    ],
+    "a": 1,
+    "info": "La integridad asegura que los datos no fueron alterados ni manipulados durante la transmisión."
+  },
+  {
+    "q": "En el correo electrónico, ¿qué protocolo se usa para ENVIAR correo entre servidores (MTA a MTA)?",
+    "options": [
+      "POP3",
+      "IMAP",
+      "SMTP",
+      "HTTP"
+    ],
+    "a": 2,
+    "info": "SMTP se utiliza para enviar y transferir mensajes entre servidores de correo."
+  },
+  {
+    "q": "¿Cuál de los siguientes NO es un componente de la gestión de red SNMP?",
+    "options": [
+      "Agente",
+      "MIB (Base de Información de Gestión)",
+      "Estación Administradora (NMS)",
+      "Servidor Autorizado de Nombres"
+    ],
+    "a": 3,
+    "info": "El servidor autoritativo de nombres pertenece a DNS, no a SNMP."
+  },
+  {
+    "q": "Si un router usa NAT Dinámico (sin PAT) y tiene un pool de 20 IPs públicas. ¿Cuántos hosts pueden salir a internet simultáneamente?",
+    "options": [
+      "Ilimitados",
+      "Solo 1",
+      "20",
+      "Depende de los puertos"
+    ],
+    "a": 2,
+    "info": "Con 20 IPs públicas en el pool y sin PAT, pueden traducirse hasta 20 sesiones simultáneas."
+  },
+  {
+    "q": "¿Qué se necesita configurar en la cabecera MIME para indicar el tipo de archivo adjunto?",
+    "options": [
+      "Content-type",
+      "Type-transfer",
+      "Subject-Encoding",
+      "File-Header"
+    ],
+    "a": 0,
+    "info": "Content-Type indica el tipo de contenido o adjunto en MIME."
+  },
+  {
+    "q": "¿Qué protocolo permite a un usuario ver sus correos y organizar carpetas en el servidor sin descargarlos y borrarlos obligatoriamente?",
+    "options": [
+      "POP3",
+      "SMTP",
+      "IMAP",
+      "SNMP"
+    ],
+    "a": 2,
+    "info": "IMAP mantiene los mensajes en el servidor y permite gestionar carpetas de forma remota."
+  },
+  {
+    "q": "En el saludo de tres vías (three-way handshake) de TCP, ¿qué flags tiene activados el segundo segmento (del Servidor al Cliente)?",
+    "options": [
+      "SYN",
+      "SYN y ACK",
+      "FIN y ACK",
+      "ACK"
+    ],
+    "a": 1,
+    "info": "El segundo segmento del handshake lleva SYN y ACK."
+  },
+  {
+    "q": "¿Cuál de las siguientes opciones describe mejor una DMZ (Zona Desmilitarizada)?",
+    "options": [
+      "Una red privada virtual cifrada.",
+      "Una subred lógica que expone servicios al exterior (como Web o Email) protegiendo la red interna.",
+      "Un protocolo de gestión de claves.",
+      "Un área de la memoria caché del router."
+    ],
+    "a": 1,
+    "info": "La DMZ aloja servicios accesibles desde el exterior separándolos de la red interna."
+  },
+  {
+    "q": "Para garantizar confidencialidad con criptografía asimétrica, si A quiere enviar un mensaje secreto a B, ¿con qué clave cifra A?",
+    "options": [
+      "Con la clave privada de A.",
+      "Con la clave pública de A.",
+      "Con la clave privada de B.",
+      "Con la clave pública de B."
+    ],
+    "a": 3,
+    "info": "Se cifra con la clave pública del receptor (B) para que solo B pueda descifrarlo."
+  },
+  {
+    "q": "¿Qué comando en Windows permite vaciar la caché local de resolución de DNS?",
+    "options": [
+      "ipconfig /all",
+      "ipconfig /flushdns",
+      "nslookup -clear",
+      "netstat -r"
+    ],
+    "a": 1,
+    "info": "'ipconfig /flushdns' limpia la caché DNS local de Windows."
+  },
+  {
+    "q": "¿Qué protocolo de la capa de aplicación se utiliza para la transferencia de archivos utilizando dos puertos (20 y 21)?",
+    "options": [
+      "TFTP",
+      "HTTP",
+      "FTP",
+      "SMTP"
+    ],
+    "a": 2,
+    "info": "FTP utiliza los puertos 21 (control) y 20 (datos en modo activo)."
+  },
+  {
+    "q": "¿Cuál es la función del campo 'Número de Secuencia' en la cabecera TCP?",
+    "options": [
+      "Identificar la aplicación destino.",
+      "Permitir reordenar los segmentos en el destino y detectar pérdidas.",
+      "Realizar el control de flujo.",
+      "Verificar la integridad de los datos (checksum)."
+    ],
+    "a": 1,
+    "info": "Los números de secuencia permiten ordenar segmentos y detectar datos faltantes."
+  },
+  {
+    "q": "En el protocolo H.323 de VoIP, ¿qué función cumple el Gatekeeper?",
+    "options": [
+      "Codificar la voz.",
+      "Controlar el ancho de banda y realizar la traducción de direcciones (alias a IP) en su zona.",
+      "Conectar la red IP con la red telefónica pública (PSTN).",
+      "Reproducir el audio en el terminal."
+    ],
+    "a": 1,
+    "info": "El Gatekeeper gestiona admisión, ancho de banda y resolución de alias en su zona."
+  },
+  {
+    "q": "¿Qué algoritmo de control utiliza TCP para evitar saturar la red (no solo al receptor)?",
+    "options": [
+      "Ventana de Recepción (Flow Control)",
+      "Ventana de Congestión (Congestion Control)",
+      "Algoritmo de Dijkstra",
+      "Mecanismo de Keepalive"
+    ],
+    "a": 1,
+    "info": "La ventana de congestión regula el envío según la capacidad de la red."
+  },
+  {
+    "q": "¿Cuál es una ventaja principal de usar UDP sobre TCP para aplicaciones de streaming de video o voz en tiempo real?",
+    "options": [
+      "Garantiza que no se pierdan paquetes.",
+      "Ordena los paquetes automáticamente.",
+      "Tiene menor sobrecarga (overhead) y latencia al no requerir acuse de recibo.",
+      "Cifra los datos por defecto."
+    ],
+    "a": 2,
+    "info": "UDP ofrece menor sobrecarga y latencia al no retransmitir ni mantener estado de conexión."
+  },
+  {
+    "q": "¿Qué registro de recurso DNS se utiliza para identificar el servidor de correo de un dominio?",
+    "options": [
+      "A",
+      "NS",
+      "CNAME",
+      "MX"
+    ],
+    "a": 3,
+    "info": "El registro MX indica los servidores de correo del dominio."
+  },
+  {
+    "q": "¿Qué característica define a una 'Firma Digital'?",
+    "options": [
+      "Garantiza confidencialidad pero no autenticidad.",
+      "Utiliza solo claves simétricas.",
+      "Garantiza autenticidad, integridad y no repudio.",
+      "Es un mecanismo para ocultar la dirección IP."
+    ],
+    "a": 2,
+    "info": "La firma digital garantiza autenticidad, integridad y no repudio."
+  },
+  {
+    "q": "En una conexión TCP, ¿qué flag se utiliza para solicitar el cierre de la conexión?",
+    "options": [
+      "SYN",
+      "RST",
+      "FIN",
+      "PSH"
+    ],
+    "a": 2,
+    "info": "FIN solicita finalizar el envío de datos en ese sentido."
+  },
+  {
+    "q": "¿Qué protocolo se utiliza comúnmente para asegurar las comunicaciones web (HTTP)?",
+    "options": [
+      "IPSec",
+      "SSL/TLS",
+      "SSH",
+      "Kerberos"
+    ],
+    "a": 1,
+    "info": "HTTPS cifra las comunicaciones web utilizando SSL/TLS."
+  },
+  {
+    "q": "¿Cuál es el propósito del campo 'TTL' (Time To Live) en un registro DNS?",
+    "options": [
+      "Indicar la prioridad del servidor.",
+      "Definir el tiempo que un servidor o cliente puede guardar el registro en su caché.",
+      "Contar cuántos saltos puede dar el paquete.",
+      "Identificar el tipo de sistema operativo."
+    ],
+    "a": 1,
+    "info": "El TTL fija el tiempo de permanencia del registro en caché."
+  },
+  {
+    "q": "Si configuras un Firewall para filtrar paquetes basándose solo en IP y puerto, ¿qué tipo de firewall es?",
+    "options": [
+      "Proxy de Aplicación",
+      "Filtrado de Paquetes (Stateless)",
+      "Firewall de Próxima Generación",
+      "IDS"
+    ],
+    "a": 1,
+    "info": "El filtrado de paquetes tradicional evalúa campos de red y transporte (IP/puertos) sin estado de sesión."
+  },
+  {
+    "q": "¿Qué puerto utiliza por defecto el protocolo POP3?",
+    "options": [
+      "25",
+      "143",
+      "110",
+      "80"
+    ],
+    "a": 2,
+    "info": "POP3 utiliza el puerto TCP 110."
+  },
+  {
+    "q": "En VoIP, ¿qué protocolo se encarga del transporte de los datos de audio/video en tiempo real?",
+    "options": [
+      "SIP",
+      "H.323",
+      "RTP",
+      "RTCP"
+    ],
+    "a": 2,
+    "info": "RTP transporta los flujos multimedia en tiempo real."
+  },
+  {
+    "q": "¿Cuál es una ventaja de NAT Estática?",
+    "options": [
+      "Ahorra muchas direcciones IP públicas.",
+      "Permite que servidores internos sean accesibles desde internet con una IP fija.",
+      "Es más seguro que NAT dinámico.",
+      "No requiere configuración en el router."
+    ],
+    "a": 1,
+    "info": "NAT estática asigna una IP pública fija a un host interno (1:1)."
+  },
+  {
+    "q": "¿Qué significa que HTTP sea un protocolo 'sin estado'?",
+    "options": [
+      "Que no usa conexión TCP.",
+      "Que el servidor no guarda información sobre las peticiones anteriores del cliente.",
+      "Que solo funciona en Estados Unidos.",
+      "Que no garantiza la entrega de datos."
+    ],
+    "a": 1,
+    "info": "HTTP trata cada solicitud de forma independiente sin conservar estado de sesión nativo."
+  },
+  {
+    "q": "¿Qué es un 'Socket' en el contexto de la capa de transporte?",
+    "options": [
+      "El puerto físico donde se conecta el cable.",
+      "La combinación de una Dirección IP y un Número de Puerto.",
+      "Un protocolo de seguridad.",
+      "Una sesión de capa de aplicación."
+    ],
+    "a": 1,
+    "info": "Un socket combina dirección IP y número de puerto."
+  },
+  {
+    "q": "¿Qué algoritmo de encriptación es un ejemplo de clave simétrica?",
+    "options": [
+      "RSA",
+      "DES",
+      "Diffie-Hellman",
+      "SHA-1"
+    ],
+    "a": 1,
+    "info": "DES (al igual que AES) es un algoritmo de cifrado simétrico."
+  },
+  {
+    "q": "En una captura Wireshark, ¿qué indica un paquete con el flag RST activado?",
+    "options": [
+      "Inicio de conexión.",
+      "Finalización normal de conexión.",
+      "Reinicio o rechazo abrupto de la conexión.",
+      "Datos urgentes."
+    ],
+    "a": 2,
+    "info": "RST reinicia o aborta abruptamente la conexión TCP."
+  },
+  {
+    "q": "¿Qué función cumple el protocolo ARP (aunque es de capa inferior, es vital para la entrega)?",
+    "options": [
+      "Traduce nombres de dominio a IP.",
+      "Traduce direcciones IP a direcciones MAC.",
+      "Asigna direcciones IP dinámicamente.",
+      "Encamina paquetes entre redes."
+    ],
+    "a": 1,
+    "info": "ARP resuelve la dirección MAC correspondiente a una dirección IP en la red local."
+  },
+  {
+    "q": "¿Qué es el 'Incremento Aditivo' en el control de congestión TCP?",
+    "options": [
+      "Duplicar la ventana de congestión por cada ACK.",
+      "Aumentar linealmente la ventana de congestión si se reciben ACKs correctamente.",
+      "Reducir la ventana a la mitad.",
+      "Sumar bits de paridad."
+    ],
+    "a": 1,
+    "info": "El incremento aditivo aumenta de forma lineal la ventana de congestión ante confirmaciones exitosas."
+  },
+  {
+    "q": "¿Qué tipo de VPN permite conectar dos redes completas (ej. sucursal con casa central) de forma permanente?",
+    "options": [
+      "VPN de Acceso Remoto",
+      "VPN SSL",
+      "VPN Site-to-Site (Punto a Punto)",
+      "VPN Host-to-Host"
+    ],
+    "a": 2,
+    "info": "Una VPN site-to-site interconecta redes completas mediante gateways."
+  },
+  {
+    "q": "¿Qué protocolo utiliza el comando 'ping'?",
+    "options": [
+      "TCP",
+      "UDP",
+      "ICMP",
+      "SNMP"
+    ],
+    "a": 2,
+    "info": "Ping utiliza mensajes ICMP Echo Request y Echo Reply."
+  },
+  {
+    "q": "En SNMP, ¿qué es la MIB?",
+    "options": [
+      "El software del agente.",
+      "El protocolo de transporte.",
+      "La base de datos jerárquica que define las variables gestionables.",
+      "El mensaje de alerta."
+    ],
+    "a": 2,
+    "info": "La MIB define los objetos gestionables y su jerarquía."
+  },
+  {
+    "q": "¿Qué es un ataque de 'Hombre en el medio' (Man-in-the-Middle)?",
+    "options": [
+      "Un ataque de denegación de servicio.",
+      "Interceptar y posiblemente alterar la comunicación entre dos partes sin que lo noten.",
+      "Adivinar contraseñas por fuerza bruta.",
+      "Infectar un servidor con un virus."
+    ],
+    "a": 1,
+    "info": "En MitM el atacante intercepta y puede modificar la comunicación entre dos extremos."
+  },
+  {
+    "q": "¿Qué puerto utiliza el protocolo HTTPS?",
+    "options": [
+      "80",
+      "8080",
+      "443",
+      "22"
+    ],
+    "a": 2,
+    "info": "HTTPS utiliza el puerto TCP 443."
+  },
+  {
+    "q": "En el contexto de DNS, ¿qué es una consulta 'Iterativa'?",
+    "options": [
+      "El servidor contactado asume la responsabilidad total de encontrar la respuesta.",
+      "El servidor responde con la mejor respuesta que tiene (ej. referencia a otro servidor) y el cliente debe seguir preguntando.",
+      "Una consulta interna en la caché.",
+      "Una transferencia de zona."
+    ],
+    "a": 1,
+    "info": "En una consulta iterativa el servidor devuelve una referencia o respuesta parcial para que el solicitante continúe."
+  },
+  {
+    "q": "¿Qué significa el acrónimo AAA en seguridad?",
+    "options": [
+      "Authentication, Authorization, Accounting",
+      "Access, Availability, Administration",
+      "Authentication, Administration, Area",
+      "Authorization, Access, Audit"
+    ],
+    "a": 0,
+    "info": "AAA significa Authentication, Authorization y Accounting."
+  },
+  {
+    "q": "¿Qué cabecera agrega IPsec en modo túnel para proteger el paquete?",
+    "options": [
+      "Solo una cabecera TCP.",
+      "Una nueva cabecera IP, encapsulando el paquete original completo.",
+      "Solo una firma digital al final.",
+      "No agrega cabeceras, solo cifra el payload."
+    ],
+    "a": 1,
+    "info": "El modo túnel encapsula el paquete IP original en un nuevo paquete IP."
+  },
+  {
+    "q": "¿Cuál de los siguientes es un protocolo de señalización utilizado en VoIP?",
+    "options": [
+      "RTP",
+      "SIP",
+      "UDP",
+      "PCM"
+    ],
+    "a": 1,
+    "info": "SIP es un protocolo de señalización para sesiones multimedia."
+  },
+  {
+    "q": "Si un mensaje de correo tiene múltiples destinatarios visibles, ¿en qué campo del encabezado van?",
+    "options": [
+      "To (o Cc)",
+      "Bcc",
+      "From",
+      "Return-Path"
+    ],
+    "a": 0,
+    "info": "To y Cc muestran destinatarios; Bcc (copia oculta) los oculta al resto."
+  },
+  {
+    "q": "¿Qué desventaja principal tiene NAT?",
+    "options": [
+      "Expone la topología interna.",
+      "Requiere más IPs públicas que privadas.",
+      "Rompe el principio de conectividad extremo a extremo y puede afectar el rendimiento.",
+      "No permite el uso de DHCP."
+    ],
+    "a": 2,
+    "info": "NAT altera direcciones/puertos, consume recursos y afecta la transparencia extremo a extremo."
+  },
+  {
+    "q": "¿Qué es un 'Hash'?",
+    "options": [
+      "Un algoritmo de compresión sin pérdida.",
+      "Una función unidireccional que genera una cadena de longitud fija a partir de datos de cualquier tamaño.",
+      "Una clave privada.",
+      "Un tipo de virus."
+    ],
+    "a": 1,
+    "info": "Una función hash produce un valor de longitud fija de forma unidireccional."
+  },
+  {
+    "q": "¿Qué mecanismo utiliza TCP para garantizar que no se sature al receptor lento?",
+    "options": [
+      "Ventana de congestión.",
+      "Control de flujo (Ventana deslizante).",
+      "Algoritmo de Nagle.",
+      "Keep-alive."
+    ],
+    "a": 1,
+    "info": "El control de flujo regula el envío según la capacidad de recepción."
+  },
+  {
+    "q": "En SNMP v1 y v2, ¿cómo se autentican los mensajes (generalmente)?",
+    "options": [
+      "Usuario y contraseña encriptados.",
+      "Certificados digitales.",
+      "Comunidad (Community String) en texto plano.",
+      "Kerberos."
+    ],
+    "a": 2,
+    "info": "SNMPv1 y SNMPv2 utilizan cadenas de comunidad transmitidas sin cifrar."
+  },
+  {
+    "q": "¿Qué protocolo de capa de aplicación se usa para asignar direcciones IP dinámicamente?",
+    "options": [
+      "DNS",
+      "ARP",
+      "DHCP",
+      "NAT"
+    ],
+    "a": 2,
+    "info": "DHCP asigna direcciones IP y parámetros de red de forma dinámica."
+  },
+  {
+    "q": "¿Cuál es el puerto estándar para el protocolo SSH?",
+    "options": [
+      "21",
+      "23",
+      "22",
+      "443"
+    ],
+    "a": 2,
+    "info": "SSH utiliza el puerto TCP 22."
+  },
+  {
+    "q": "¿Qué flag TCP se utiliza para indicar que hay datos urgentes?",
+    "options": [
+      "PSH",
+      "URG",
+      "RST",
+      "FIN"
+    ],
+    "a": 1,
+    "info": "El flag URG indica datos urgentes."
+  },
+  {
+    "q": "En criptografía, ¿qué es el 'No Repudio'?",
+    "options": [
+      "Que el mensaje llegue rápido.",
+      "Que el emisor no pueda negar haber enviado el mensaje.",
+      "Que el receptor no pueda leer el mensaje.",
+      "Que la clave no se pierda."
+    ],
+    "a": 1,
+    "info": "El no repudio impide que el autor niegue el envío del mensaje."
+  },
+  {
+    "q": "¿Qué tipo de registro DNS mapea un nombre de dominio a una dirección IPv6?",
+    "options": [
+      "A",
+      "AAAA",
+      "CNAME",
+      "PTR"
+    ],
+    "a": 1,
+    "info": "AAAA mapea un dominio a una dirección IPv6."
+  },
+  {
+    "q": "¿Qué hace un servidor Proxy?",
+    "options": [
+      "Solo filtra paquetes por IP.",
+      "Actúa como intermediario entre el cliente y el servidor destino, pudiendo realizar caché y filtrado.",
+      "Asigna direcciones IP.",
+      "Encripta todo el tráfico de la red."
+    ],
+    "a": 1,
+    "info": "Un proxy intermedia peticiones entre clientes y servidores, pudiendo cachear y filtrar."
+  },
+  {
+    "q": "En el contexto de NAT, ¿qué es 'Inside Local'?",
+    "options": [
+      "La IP pública del router.",
+      "La IP privada del host en la red interna.",
+      "La IP del servidor en internet.",
+      "La IP pública asignada al host."
+    ],
+    "a": 1,
+    "info": "Inside Local es la dirección IP asignada al host dentro de la red interna."
+  },
+  {
+    "q": "¿Qué protocolo es la base para la transferencia de hipertexto en la Web?",
+    "options": [
+      "HTML",
+      "HTTP",
+      "URL",
+      "DNS"
+    ],
+    "a": 1,
+    "info": "HTTP es el protocolo de transferencia de recursos hipertexto en la web."
+  },
+  {
+    "q": "¿Cuál de los siguientes es un algoritmo de Hashing?",
+    "options": [
+      "AES",
+      "RSA",
+      "SHA-256",
+      "Diffie-Hellman"
+    ],
+    "a": 2,
+    "info": "SHA-256 es una función hash criptográfica."
+  },
+  {
+    "q": "Si un paquete TCP tiene el flag PSH (Push) activado, ¿qué debe hacer el receptor?",
+    "options": [
+      "Descartar el paquete.",
+      "Pasar los datos a la capa de aplicación de inmediato sin esperar a llenar el búfer.",
+      "Cerrar la conexión.",
+      "Retransmitir el último ACK."
+    ],
+    "a": 1,
+    "info": "PSH indica entregar los datos a la aplicación de inmediato."
+  },
+  {
+    "q": "¿Qué es un 'Ataque de denegación de servicio' (DoS)?",
+    "options": [
+      "Robar contraseñas.",
+      "Saturar un sistema o red para que no pueda atender a usuarios legítimos.",
+      "Interceptar correos.",
+      "Inyectar código SQL."
+    ],
+    "a": 1,
+    "info": "Un ataque DoS busca saturar o interrumpir la disponibilidad de un servicio."
+  },
+  {
+    "q": "¿Qué protocolo de gestión de claves se utiliza comúnmente con IPsec?",
+    "options": [
+      "IKE (Internet Key Exchange)",
+      "DHCP",
+      "DNS",
+      "ARP"
+    ],
+    "a": 0,
+    "info": "IKE negocia y gestiona asociaciones de seguridad y claves para IPsec."
+  },
+  {
+    "q": "¿Qué campo del encabezado IP se modifica al pasar por un router (además del Checksum)?",
+    "options": [
+      "Dirección Origen",
+      "Dirección Destino",
+      "TTL (Time To Live)",
+      "Versión"
+    ],
+    "a": 2,
+    "info": "Cada router decrementa el TTL en 1 y actualiza el checksum."
+  },
+  {
+    "q": "¿Qué es el 'Window Scaling' en TCP?",
+    "options": [
+      "Una técnica para reducir el tamaño de la ventana.",
+      "Una opción para permitir tamaños de ventana mayores a 65,535 bytes.",
+      "Una forma de cerrar ventanas emergentes.",
+      "Un algoritmo de encriptación."
+    ],
+    "a": 1,
+    "info": "Window Scaling amplía el tamaño efectivo de la ventana más allá de 65.535 bytes."
+  },
+  {
+    "q": "En DNS, ¿qué es un servidor 'Raíz' (Root Server)?",
+    "options": [
+      "El servidor DNS de mi ISP.",
+      "Uno de los 13 conjuntos de servidores en la cima de la jerarquía DNS que conocen los TLDs.",
+      "Un servidor que almacena todas las IPs de internet.",
+      "El servidor de Windows."
+    ],
+    "a": 1,
+    "info": "Los servidores raíz encabezan la jerarquía DNS y derivan a los servidores TLD."
+  },
+  {
+    "q": "¿Qué protocolo se utiliza para convertir la voz analógica en paquetes digitales en VoIP?",
+    "options": [
+      "Codecs (como G.711, G.729)",
+      "SMTP",
+      "DNS",
+      "DHCP"
+    ],
+    "a": 0,
+    "info": "Los codecs codifican y comprimen la señal de voz para su transporte."
+  },
+  {
+    "q": "¿Qué es una 'Autoridad de Certificación' (CA)?",
+    "options": [
+      "Un servidor de correo.",
+      "Una entidad de confianza que emite y firma certificados digitales.",
+      "Un firewall.",
+      "Un administrador de red."
+    ],
+    "a": 1,
+    "info": "La CA valida identidades y firma certificados digitales."
+  },
+  {
+    "q": "¿Cuál es la principal diferencia entre FTP Activo y Pasivo?",
+    "options": [
+      "El cifrado.",
+      "Quién inicia la conexión de datos (el servidor en Activo, el cliente en Pasivo).",
+      "La velocidad.",
+      "El puerto de control."
+    ],
+    "a": 1,
+    "info": "En FTP pasivo el cliente inicia la conexión de datos; en FTP activo el servidor la inicia."
+  },
+  {
+    "q": "¿Qué es el 'Jitter' en VoIP?",
+    "options": [
+      "El retraso total.",
+      "La variación en el tiempo de llegada de los paquetes.",
+      "La pérdida de paquetes.",
+      "El eco."
+    ],
+    "a": 1,
+    "info": "El jitter es la variación en el retardo de llegada entre paquetes."
+  },
+  {
+    "q": "En una VPN SSL (como OpenVPN o Clientless), ¿qué protocolo de transporte se suele usar para el túnel?",
+    "options": [
+      "Solo TCP.",
+      "TCP o UDP (preferiblemente UDP para rendimiento).",
+      "ICMP.",
+      "IGMP."
+    ],
+    "a": 1,
+    "info": "Las VPN SSL pueden encapsular sobre TCP o UDP según el diseño."
+  },
+  {
+    "q": "¿Qué ataque mitiga el uso de 'Sequence Numbers' aleatorios iniciales en TCP?",
+    "options": [
+      "Phishing.",
+      "TCP Session Hijacking / Spoofing.",
+      "SQL Injection.",
+      "Sniffing pasivo."
+    ],
+    "a": 1,
+    "info": "Secuencias iniciales aleatorias dificultan la predicción y el secuestro o inyección de paquetes."
+  },
+  {
+    "q": "¿Qué es un 'Webmail'?",
+    "options": [
+      "Un servidor SMTP.",
+      "Un cliente de correo basado en interfaz web (HTTP/HTTPS) que actúa como MUA.",
+      "Un virus de correo.",
+      "Un tipo de spam."
+    ],
+    "a": 1,
+    "info": "Webmail brinda acceso al correo desde el navegador mediante HTTP/HTTPS."
+  },
+  {
+    "q": "Si un servidor web escucha en el puerto 8080 en lugar del 80, ¿cómo debe escribir la URL el usuario?",
+    "options": [
+      "http://servidor",
+      "http://servidor:8080",
+      "https://servidor",
+      "ftp://servidor"
+    ],
+    "a": 1,
+    "info": "Cuando se usa un puerto no estándar, se indica explícitamente tras dos puntos en la URL."
+  },
+  {
+    "q": "¿Qué comando muestra las conexiones de red activas y los puertos abiertos en una PC?",
+    "options": [
+      "ping",
+      "tracert",
+      "netstat",
+      "nslookup"
+    ],
+    "a": 2,
+    "info": "'netstat' muestra conexiones activas, puertos y estadísticas de red."
+  },
+  {
+    "q": "¿Qué es el 'Slow Start' en TCP?",
+    "options": [
+      "Arrancar la PC lentamente.",
+      "Un algoritmo de control de congestión que comienza enviando pocos datos y aumenta exponencialmente.",
+      "Un retraso en el DNS.",
+      "Una falla en el cable."
+    ],
+    "a": 1,
+    "info": "Slow Start incrementa la ventana de congestión al inicio hasta alcanzar el umbral o pérdida."
+  },
+  {
+    "q": "¿Qué protocolo de capa de aplicación utiliza el puerto TCP 23 y transmite datos sin cifrar?",
+    "options": [
+      "SSH",
+      "Telnet",
+      "FTP",
+      "HTTP"
+    ],
+    "a": 1,
+    "info": "Telnet opera en el puerto TCP 23 sin cifrado."
+  },
+  {
+    "q": "En criptografía, ¿qué es una 'Clave de Sesión'?",
+    "options": [
+      "Una clave asimétrica permanente.",
+      "Una clave simétrica temporal generada para una única comunicación.",
+      "La contraseña del usuario.",
+      "La clave pública de la CA."
+    ],
+    "a": 1,
+    "info": "Una clave de sesión es una clave simétrica temporal empleada durante una comunicación."
+  },
+  {
+    "q": "¿Qué significa que un firewall sea 'Stateful' (con estado)?",
+    "options": [
+      "Que solo mira cada paquete aisladamente.",
+      "Que recuerda el estado de las conexiones activas y permite el tráfico de retorno automáticamente.",
+      "Que está ubicado en Estados Unidos.",
+      "Que consume mucha memoria."
+    ],
+    "a": 1,
+    "info": "Un firewall con estado mantiene seguimiento de las sesiones activas."
+  },
+  {
+    "q": "¿Qué registro DNS se utiliza para crear un alias de un nombre a otro?",
+    "options": [
+      "A",
+      "MX",
+      "CNAME",
+      "NS"
+    ],
+    "a": 2,
+    "info": "El registro CNAME define un alias hacia otro nombre canónico."
+  },
+  {
+    "q": "¿Qué componente de H.323 conecta redes diferentes (ej. IP a PSTN)?",
+    "options": [
+      "Gatekeeper",
+      "Gateway",
+      "Terminal",
+      "MCU"
+    ],
+    "a": 1,
+    "info": "El Gateway interconecta redes distintas como IP y PSTN."
+  },
+  {
+    "q": "¿Cuál es el propósito de ARP Gratuito (Gratuitous ARP)?",
+    "options": [
+      "Ahorrar dinero.",
+      "Anunciar o actualizar la IP/MAC de un host a la red sin que nadie lo haya pedido (ej. detección de IP duplicada).",
+      "Borrar la caché ARP.",
+      "Encriptar la MAC."
+    ],
+    "a": 1,
+    "info": "El ARP gratuito anuncia la asociación IP-MAC del host para detectar conflictos o actualizar cachés."
+  },
+  {
+    "q": "¿Qué hace el bit ACK en una cabecera TCP?",
+    "options": [
+      "Inicia la conexión.",
+      "Indica que el campo 'Número de Confirmación' es válido.",
+      "Resetea la conexión.",
+      "Indica fin de datos."
+    ],
+    "a": 1,
+    "info": "ACK indica que el campo de confirmación de recepción es válido."
+  },
+  {
+    "q": "¿Qué es IPSec en 'Modo Transporte'?",
+    "options": [
+      "Cifra todo el paquete IP original y crea uno nuevo.",
+      "Cifra solo la carga útil (payload) del paquete IP, manteniendo la cabecera IP original.",
+      "Se usa para VPNs sitio a sitio.",
+      "No usa encriptación."
+    ],
+    "a": 1,
+    "info": "En modo transporte se protege la carga útil manteniendo la cabecera IP original."
+  },
+  {
+    "q": "Si un mensaje SMTP falla, ¿quién suele generar el mensaje de rebote (NDR)?",
+    "options": [
+      "El UA del emisor.",
+      "El MTA (Mail Transfer Agent).",
+      "El DNS.",
+      "El receptor."
+    ],
+    "a": 1,
+    "info": "El MTA que no logra entregar el mensaje genera la notificación de rebote."
+  },
+  {
+    "q": "¿Qué significa 'Confiabilidad' en el contexto de TCP?",
+    "options": [
+      "Que los datos están encriptados.",
+      "Que se garantiza la entrega, el orden y la integridad de los datos.",
+      "Que es muy rápido.",
+      "Que usa autenticación."
+    ],
+    "a": 1,
+    "info": "TCP garantiza entrega fiable, ordenada y verificada."
+  },
+  {
+    "q": "En una red con DHCP, ¿qué mensaje envía un cliente para buscar un servidor?",
+    "options": [
+      "DHCP OFFER",
+      "DHCP DISCOVER",
+      "DHCP REQUEST",
+      "DHCP ACK"
+    ],
+    "a": 1,
+    "info": "El cliente envía DHCPDISCOVER para localizar servidores DHCP."
+  },
+  {
+    "q": "¿Qué es un ataque de 'Phishing'?",
+    "options": [
+      "Un virus.",
+      "Un intento de engañar al usuario para que revele información confidencial (como contraseñas) haciéndose pasar por una entidad confiable.",
+      "Escanear puertos.",
+      "Interceptar WiFi."
+    ],
+    "a": 1,
+    "info": "El phishing engaña al usuario mediante suplantación para obtener datos sensibles."
+  },
+  {
+    "q": "¿Qué es 'Diffie-Hellman'?",
+    "options": [
+      "Un algoritmo de cifrado simétrico.",
+      "Un protocolo para el intercambio seguro de claves a través de un canal inseguro.",
+      "Una función hash.",
+      "Un tipo de firewall."
+    ],
+    "a": 1,
+    "info": "Diffie-Hellman permite acordar un secreto compartido sobre un canal inseguro."
+  },
+  {
+    "q": "¿Cuál es la función de RTCP (Real-time Transport Control Protocol)?",
+    "options": [
+      "Enviar los datos de voz.",
+      "Proporcionar estadísticas de calidad (pérdida, jitter) y control sobre la sesión RTP.",
+      "Hacer el setup de la llamada.",
+      "Traducir direcciones."
+    ],
+    "a": 1,
+    "info": "RTCP reporta métricas de calidad y control asociadas a la sesión RTP."
+  },
+  {
+    "q": "¿Qué es la 'Autorización' en AAA?",
+    "options": [
+      "Identificar al usuario.",
+      "Determinar qué recursos o comandos puede usar el usuario una vez identificado.",
+      "Registrar qué hizo el usuario.",
+      "Cifrar la contraseña."
+    ],
+    "a": 1,
+    "info": "La autorización define qué recursos o acciones tiene permitidos el usuario autenticado."
+  },
+  {
+    "q": "¿Qué es un 'Socket pair'?",
+    "options": [
+      "Dos enchufes.",
+      "La combinación de (IP origen, Puerto origen) y (IP destino, Puerto destino) que define una conexión única.",
+      "Un protocolo de capa 2.",
+      "Un cable cruzado."
+    ],
+    "a": 1,
+    "info": "El par de sockets identifica de forma única la conexión entre dos extremos."
+  },
+  {
+    "q": "¿Qué hace el comando 'tracert' (o traceroute)?",
+    "options": [
+      "Mide la velocidad de internet.",
+      "Muestra la ruta (saltos/routers) que toman los paquetes hacia un destino.",
+      "Configura la IP.",
+      "Limpia la caché DNS."
+    ],
+    "a": 1,
+    "info": "Traceroute/tracert descubre los saltos intermedios hacia el destino."
+  },
+  {
+    "q": "¿Qué es NAT 'Overloading'?",
+    "options": [
+      "Cuando el router se satura.",
+      "Lo mismo que PAT (Port Address Translation).",
+      "NAT Estática.",
+      "Un ataque de seguridad."
+    ],
+    "a": 1,
+    "info": "NAT overload equivale a PAT."
+  },
+  {
+    "q": "En seguridad, ¿qué es un 'Exploit'?",
+    "options": [
+      "Un parche de seguridad.",
+      "Un software o código que aprovecha una vulnerabilidad específica para comprometer un sistema.",
+      "Un antivirus.",
+      "Un firewall."
+    ],
+    "a": 1,
+    "info": "Un exploit aprovecha una vulnerabilidad para ejecutar una acción o compromiso."
+  },
+  {
+    "q": "¿Qué es la 'Latencia'?",
+    "options": [
+      "El ancho de banda.",
+      "El tiempo que tarda un paquete en viajar desde el origen al destino.",
+      "La pérdida de datos.",
+      "La variación del retardo."
+    ],
+    "a": 1,
+    "info": "La latencia es el tiempo de tránsito o retardo de una comunicación."
+  },
+  {
+    "q": "¿Qué cabecera es más grande, TCP o UDP?",
+    "options": [
+      "UDP",
+      "TCP",
+      "Son iguales",
+      "Depende de los datos"
+    ],
+    "a": 1,
+    "info": "La cabecera mínima de TCP (20 bytes) es mayor que la de UDP (8 bytes)."
+  },
+  {
+    "q": "Si usas 'nslookup' y obtienes 'Non-authoritative answer', ¿qué significa?",
+    "options": [
+      "Que la respuesta es falsa.",
+      "Que la respuesta proviene de la caché de un servidor DNS, no del servidor autoritativo del dominio.",
+      "Que el dominio no existe.",
+      "Que hubo un error de red."
+    ],
+    "a": 1,
+    "info": "Indica que el dato proviene de caché y no directamente del servidor autoritativo."
+  },
+  {
+    "q": "¿Qué es SNMP 'Get-Next'?",
+    "options": [
+      "Pedir el siguiente valor en la estructura de árbol MIB (útil para recorrer tablas).",
+      "Pedir el valor anterior.",
+      "Escribir un valor.",
+      "Recibir una alerta."
+    ],
+    "a": 0,
+    "info": "Get-Next solicita el siguiente objeto en el orden lexicográfico de la MIB."
+  },
+  {
+    "q": "¿Qué es el 'Checksum' en los protocolos de transporte?",
+    "options": [
+      "Un número de secuencia.",
+      "Un valor calculado para detectar errores en los datos del segmento.",
+      "Una dirección IP.",
+      "Un puerto."
+    ],
+    "a": 1,
+    "info": "El checksum permite detectar alteraciones en el segmento transmitido."
+  },
+  {
+    "q": "En VoIP, ¿qué es un 'Softphone'?",
+    "options": [
+      "Un teléfono físico suave.",
+      "Una aplicación de software que simula un teléfono en una PC o móvil.",
+      "Un router.",
+      "Un cable."
+    ],
+    "a": 1,
+    "info": "Un softphone es una aplicación de software para realizar llamadas VoIP."
+  },
+  {
+    "q": "¿Qué es una 'Botnet'?",
+    "options": [
+      "Una red de robots físicos.",
+      "Una red de computadoras infectadas (zombies) controladas remotamente por un atacante.",
+      "Una red rápida.",
+      "Un tipo de firewall."
+    ],
+    "a": 1,
+    "info": "Una botnet es un conjunto de equipos comprometidos controlados de forma remota."
+  },
+  {
+    "q": "¿Qué es el 'Multiplexing' en la capa de transporte?",
+    "options": [
+      "Usar múltiples cables.",
+      "Permitir que múltiples aplicaciones usen la red simultáneamente diferenciándolas por puertos.",
+      "Comprimir datos.",
+      "Encriptar datos."
+    ],
+    "a": 1,
+    "info": "La multiplexación combina flujos de distintas aplicaciones usando puertos."
+  },
+  {
+    "q": "¿Qué es un certificado 'Autofirmado'?",
+    "options": [
+      "Un certificado firmado por una CA confiable.",
+      "Un certificado firmado por el mismo creador, no validado por una autoridad externa.",
+      "Un certificado vencido.",
+      "Un certificado de papel."
+    ],
+    "a": 1,
+    "info": "Un certificado autofirmado está firmado por la misma entidad que lo genera, sin respaldo de una CA externa."
+  },
+  {
+    "q": "¿Qué protocolo se usa para sincronizar relojes en la red?",
+    "options": [
+      "SNMP",
+      "NTP (Network Time Protocol)",
+      "HTTP",
+      "SMTP"
+    ],
+    "a": 1,
+    "info": "NTP sincroniza los relojes de los sistemas en red."
+  },
+  {
+    "q": "En TCP, ¿qué significa el estado 'ESTABLISHED'?",
+    "options": [
+      "Que la conexión se está cerrando.",
+      "Que el handshake se completó y la conexión está activa y lista para transferir datos.",
+      "Que el servidor está escuchando.",
+      "Que hubo un error."
+    ],
+    "a": 1,
+    "info": "ESTABLISHED indica que la conexión TCP está abierta y operativa."
+  },
+  {
+    "q": "¿Qué es un ataque de 'Fuerza Bruta'?",
+    "options": [
+      "Golpear el servidor.",
+      "Probar todas las combinaciones posibles de contraseñas hasta encontrar la correcta.",
+      "Engañar al usuario.",
+      "Interceptar tráfico."
+    ],
+    "a": 1,
+    "info": "La fuerza bruta prueba combinaciones sistemáticamente hasta hallar una credencial o clave."
+  },
+  {
+    "q": "¿Qué es 'QoS' (Calidad de Servicio)?",
+    "options": [
+      "Un sistema operativo.",
+      "Mecanismos para priorizar cierto tipo de tráfico (ej. voz) sobre otro.",
+      "Un protocolo de correo.",
+      "Un tipo de cable."
+    ],
+    "a": 1,
+    "info": "QoS prioriza y gestiona recursos de red para distintos tipos de tráfico."
+  },
+  {
+    "q": "¿Qué es un 'Proxy Inverso'?",
+    "options": [
+      "Un proxy que protege a los clientes.",
+      "Un servidor que se sitúa frente a los servidores web para balancear carga y protegerlos, recibiendo las peticiones de internet.",
+      "Un servidor DNS.",
+      "Un router."
+    ],
+    "a": 1,
+    "info": "Un proxy inverso recibe solicitudes externas y las distribuye o filtra hacia servidores internos."
+  },
+  {
+    "q": "¿Qué es la 'Encapsulación'?",
+    "options": [
+      "Comprimir archivos.",
+      "El proceso de añadir cabeceras de protocolo a los datos a medida que bajan por las capas del modelo OSI/TCP-IP.",
+      "Enviar datos por túnel.",
+      "Borrar datos."
+    ],
+    "a": 1,
+    "info": "La encapsulación envuelve los datos con encabezados y control de cada capa al bajar por la pila."
+  }
+]

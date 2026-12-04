@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0e17">
+  <title>Redes de Datos | Parciales 1, 2 y 3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e17'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%2338bdf8'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%2306b6d4'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%2338bdf8'/%3E%3Cpath d='M11.5 11.5L14.5 20.5M20.5 11.5L17.5 20.5M12 10H20' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Fondo dinámico interactivo de topología de red -->
+  <canvas id="network-bg-canvas" class="network-bg-canvas"></canvas>
+
+  <!-- Canvas para confeti de celebraciones -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Encabezado Principal -->
+    <header class="main-header">
+      <div class="header-left">
+        <div class="header-bar"></div>
+        <div class="header-titles">
+          <h1 class="main-title">Redes de Datos</h1>
+          <span class="subtitle">Parciales 1, 2 y 3</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- Temporizador para modo Simulacro -->
+        <div id="simulacro-timer-container" class="timer-badge" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timer-display">45:00</span>
+        </div>
+
+        <!-- Botón de Historial de Intentos -->
+        <button id="btn-history-open" class="btn btn-ghost btn-sm history-header-btn" title="Ver historial de intentos y simulacros">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+          <span>Historial</span>
+          <span id="badge-history-count" class="history-count-pill">0</span>
+        </button>
+
+        <!-- Botón de Sonido (Mute/Unmute) -->
+        <button id="btn-sound-toggle" class="btn btn-ghost btn-sm sound-btn" title="Sonido activado (Atajo: U)">
+          <svg id="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <!-- Botón Volver al menú -->
+        <button id="btn-header-menu" class="btn btn-ghost" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Volver al menú
+        </button>
+      </div>
+    </header>
+
+    <!-- VISTA 1: MENÚ PRINCIPAL -->
+    <section id="view-menu" class="view-section active">
+
+      <!-- Banner de Sesión Guardada (Reanudar intento) -->
+      <div id="resume-session-banner" class="resume-banner" style="display: none;">
+        <div class="resume-banner-left">
+          <span class="resume-badge">Sesión en curso</span>
+          <div class="resume-texts">
+            <strong id="resume-session-title" class="resume-title">Simulacro en curso</strong>
+            <span id="resume-session-meta" class="resume-meta">Pregunta 12 de 40 &bull; Guardada hace unos momentos</span>
+          </div>
+        </div>
+        <div class="resume-banner-actions">
+          <button id="btn-resume-session" class="btn btn-primary btn-sm">Continuar</button>
+          <button id="btn-discard-session" class="btn btn-ghost btn-sm">Descartar</button>
+        </div>
+      </div>
+
+      <!-- Buscador Rápido en Tiempo Real -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="global-search-input" class="search-input" placeholder="Buscar en todos los parciales (ej: CSMA, CIDR, OSI, CRC)..." autocomplete="off">
+          <button id="btn-clear-search" class="btn-clear-search" style="display: none;" title="Limpiar búsqueda">&times;</button>
+        </div>
+        <!-- Panel de Resultados de Búsqueda -->
+        <div id="search-results-panel" class="search-results-panel" style="display: none;">
+          <div class="search-results-header">
+            <span id="search-results-count" class="search-results-count">0 conceptos encontrados</span>
+            <button id="btn-close-search" class="btn btn-ghost btn-sm">Cerrar búsqueda</button>
+          </div>
+          <div id="search-results-list" class="search-results-list">
+            <!-- Resultados inyectados dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUMEN RÁPIDO DE PROGRESO -->
+      <div class="menu-kpi-strip" aria-label="Resumen de progreso">
+        <div class="kpi-pill">
+          <span class="kpi-pill-label">Banco total</span>
+          <span class="kpi-pill-value"><span id="kpi-total-questions">826</span> preguntas</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-pill-label">Temas practicados</span>
+          <span id="kpi-topics-practiced" class="kpi-pill-value">0 / 15</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-pill-label">Promedio mejor nota</span>
+          <span id="kpi-avg-score" class="kpi-pill-value">—</span>
+        </div>
+      </div>
+
+      <!-- BANNER MODO SIMULACRO INTEGRADOR (40 preguntas mixtas) -->
+      <div class="simulacro-banner-card">
+        <div class="simulacro-banner-glow"></div>
+        <div class="simulacro-banner-left">
+          <div class="simulacro-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Modo Examen Real
+          </div>
+          <h2 class="simulacro-title">Simulacros por parcial o Global</h2>
+          <p class="simulacro-desc">
+            Elegí Parcial 1, 2, 3 o todo el banco &bull; 40 preguntas &bull; 45 minutos &bull; Nota sobre 10 y desglose por tema
+          </p>
+        </div>
+        <div class="simulacro-banner-right">
+          <button id="btn-start-simulacro" class="btn btn-simulacro">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Comenzar Simulacro
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTONES DE REPASO: ERRORES, FAVORITAS Y SUPERVIVENCIA -->
+      <div class="study-modes-bar">
+        <!-- Repasar Errores -->
+        <button id="btn-mode-errors" class="study-mode-btn mode-errors">
+          <div class="study-mode-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="study-mode-text">
+            <span class="study-mode-title">Repasar Errores</span>
+            <span class="study-mode-sub">Preguntas que respondiste mal</span>
+          </div>
+          <span id="badge-errors-count" class="study-counter-badge badge-red">0 falladas</span>
+        </button>
+
+        <!-- Preguntas Marcadas con Estrella -->
+        <button id="btn-mode-starred" class="study-mode-btn mode-starred">
+          <div class="study-mode-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="study-mode-text">
+            <span class="study-mode-title">Preguntas Marcadas</span>
+            <span class="study-mode-sub">Tus preguntas guardadas</span>
+          </div>
+          <span id="badge-starred-count" class="study-counter-badge badge-yellow">0 guardadas</span>
+        </button>
+
+        <!-- Modo Supervivencia (Sudden Death) -->
+        <button id="btn-mode-survival" class="study-mode-btn mode-survival">
+          <div class="study-mode-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="study-mode-text">
+            <span class="study-mode-title">Supervivencia</span>
+            <span class="study-mode-sub">30s &bull; +5s/acierto &bull; 1 fallo = Fin</span>
+          </div>
+          <span id="badge-survival-streak" class="study-counter-badge badge-flame">Récord: 0</span>
+        </button>
+      </div>
+
+      <!-- Encabezado de la cuadrícula -->
+      <div class="section-title-row">
+        <h3 class="section-heading">Práctica por Temas</h3>
+        <span class="section-subtext">Elegí un tema o parcial para practicar con retroalimentación inmediata</span>
+      </div>
+
+      <div class="topic-filter-row">
+        <label for="topic-partial-filter">Mostrar temas de:</label>
+        <select id="topic-partial-filter" class="topic-filter-select">
+          <option value="all">Todos los parciales</option>
+          <option value="1">Parcial 1</option>
+          <option value="2">Parcial 2</option>
+          <option value="3">Parcial 3</option>
+        </select>
+        <button id="btn-practice-visible-topics" class="btn btn-ghost btn-sm">Practicar todo lo visible</button>
+      </div>
+
+      <!-- Las tarjetas de Parcial 2 y 3 se agregan desde TOPICS; la base de Parcial 1 se conserva. -->
+      <div class="topics-grid">
+        <div class="topic-group-title" data-partial-heading="1">Parcial 1</div>
+        <button class="topic-card" data-topic-id="arquitectura" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <span id="score-badge-arquitectura" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">Arquitectura de Redes</h3>
+            <span id="card-meta-arquitectura" class="topic-card-meta">50 preguntas &bull; Modelos OSI / TCP/IP</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-arquitectura" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+
+        <button class="topic-card" data-topic-id="acceso-medio" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+            </div>
+            <span id="score-badge-acceso-medio" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">Capa de acceso al medio</h3>
+            <span id="card-meta-acceso-medio" class="topic-card-meta">47 preguntas &bull; CSMA/CD, Ethernet, MAC</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-acceso-medio" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+
+        <button class="topic-card" data-topic-id="ipv4" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m8 15 2 2 4-4"/></svg>
+            </div>
+            <span id="score-badge-ipv4" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">IPv4</h3>
+            <span id="card-meta-ipv4" class="topic-card-meta">39 preguntas &bull; Subnetting, VLSM, Clases</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-ipv4" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+
+        <button class="topic-card" data-topic-id="unidad1" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+            </div>
+            <span id="score-badge-unidad1" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">Unidad 1</h3>
+            <span id="card-meta-unidad1" class="topic-card-meta">40 preguntas &bull; Conceptos y Fundamentos</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-unidad1" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+
+        <button class="topic-card" data-topic-id="unidad2" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h10"/></svg>
+            </div>
+            <span id="score-badge-unidad2" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">Unidad 2</h3>
+            <span id="card-meta-unidad2" class="topic-card-meta">135 preguntas &bull; Capa Enlace y Conmutación</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-unidad2" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+
+        <button class="topic-card" data-topic-id="unidad3" data-parcial="1">
+          <div class="topic-card-top">
+            <div class="topic-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><circle cx="11" cy="11" r="3"/><path d="m13 13 3 3"/></svg>
+            </div>
+            <span id="score-badge-unidad3" class="topic-best-score">Sin intentos</span>
+          </div>
+          <div class="topic-card-content">
+            <h3 class="topic-card-title">Unidad 3</h3>
+            <span id="card-meta-unidad3" class="topic-card-meta">60 preguntas &bull; Capa de Red y Ruteo</span>
+          </div>
+          <div class="topic-card-progress">
+            <div id="topic-progress-unidad3" class="topic-card-progress-fill"></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Zona de Carga Manual (.json) -->
+      <div class="cors-notice-card">
+        <div class="cors-notice-left">
+          <div class="cors-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="cors-notice-text">
+            <h4>¿Cargar archivo .json personalizado?</h4>
+            <p>Podés importar directamente cualquier cuestionario en formato JSON:</p>
+          </div>
+        </div>
+        <div class="cors-notice-action">
+          <input type="file" id="manual-file-input" accept=".json" style="display: none;">
+          <button id="btn-manual-load" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            Cargar .json manualmente
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: CUESTIONARIO / SIMULACRO -->
+    <section id="view-quiz" class="view-section">
+      <!-- Barra Superior de Control del Quiz -->
+      <div class="quiz-topbar">
+        <div class="quiz-topic-info">
+          <button id="btn-back-menu" class="btn btn-ghost btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Volver al Menú
+          </button>
+          <div class="quiz-title-tag">
+            <span id="quiz-mode-label" class="quiz-category">Tema:</span>
+            <span id="quiz-topic-title" class="quiz-name">Arquitectura de Redes</span>
+          </div>
+        </div>
+
+        <div class="quiz-top-actions">
+          <!-- Alternar formato: Cuestionario vs Flashcards -->
+          <button id="btn-format-toggle" class="btn btn-outline btn-sm" title="Alternar entre Cuestionario y Flashcards (Atajo: F)">
+            <span id="format-toggle-icon" class="btn-svg-slot" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg>
+            </span>
+            <span id="format-toggle-label">Flashcards</span>
+          </button>
+
+          <!-- Botón Modo Zen -->
+          <button id="btn-zen-toggle" class="btn btn-outline btn-sm" title="Modo Zen: Oculta distracciones para foco total (Atajo: Z)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            <span id="zen-btn-label">Zen</span>
+          </button>
+
+          <!-- Botón de Marcar con Estrella en la pregunta actual -->
+          <button id="btn-star-question" class="btn btn-outline btn-sm btn-star" title="Marcar con estrella (Atajo: S o *)">
+            <svg class="star-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="star-btn-label">Marcar</span>
+          </button>
+
+          <!-- Botón Mezclar (solo visible en modo práctica) -->
+          <button id="btn-shuffle" class="btn btn-outline btn-sm" title="Mezclar orden de preguntas y opciones">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-5 5"/><path d="M4 20L21 3"/><path d="m21 16-5 5-5-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            Mezclar
+          </button>
+
+          <!-- Botón Reiniciar -->
+          <button id="btn-restart" class="btn btn-ghost btn-sm" title="Reiniciar cuestionario">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- HUD de Modo Supervivencia (Sudden Death) -->
+      <div id="survival-hud" class="survival-hud" style="display: none;">
+        <div class="survival-hud-top">
+          <div class="survival-streak-badge">
+            <span class="flame-icon">🔥</span>
+            <span class="streak-text">Racha: <strong id="survival-streak-val">0</strong></span>
+            <span id="survival-best-val" class="survival-best-tag">(Récord: 0)</span>
+          </div>
+          <div class="survival-bonus-badge" id="survival-bonus-badge" style="display: none;">+5s ⚡</div>
+          <div class="survival-timer-badge" id="survival-timer-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="survival-timer-display">30.0s</span>
+          </div>
+        </div>
+        <div class="survival-timer-track">
+          <div id="survival-timer-bar" class="survival-timer-bar"></div>
+        </div>
+      </div>
+
+      <!-- Barra de Estadísticas y Progreso -->
+      <div class="stats-panel">
+        <div class="stats-grid">
+          <div class="stat-box stat-progress">
+            <span class="stat-label">Pregunta</span>
+            <span class="stat-value"><span id="stat-current">1</span> / <span id="stat-total">50</span></span>
+          </div>
+
+          <!-- En modo simulacro se adaptan las estadísticas -->
+          <div id="stat-box-correct" class="stat-box stat-correct">
+            <span class="stat-label">Aciertos</span>
+            <span class="stat-value" id="stat-correct">0</span>
+          </div>
+          <div id="stat-box-errors" class="stat-box stat-errors">
+            <span class="stat-label">Errores</span>
+            <span class="stat-value" id="stat-errors">0</span>
+          </div>
+          <div id="stat-box-rate" class="stat-box stat-rate">
+            <span class="stat-label">Precisión</span>
+            <span class="stat-value" id="stat-precision">0%</span>
+          </div>
+
+          <!-- Caja alternativa para Simulacro -->
+          <div id="stat-box-answered" class="stat-box stat-rate" style="display: none;">
+            <span class="stat-label">Respondidas</span>
+            <span class="stat-value" id="stat-answered">0 / 40</span>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso Visual -->
+        <div class="progress-bar-container">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Principal de la Pregunta (con contenedor para animaciones slide) -->
+      <div id="question-card-wrapper" class="question-card-wrapper">
+        <div id="question-container" class="question-container">
+          <div class="question-header">
+            <div class="question-header-left">
+              <span id="question-badge" class="question-badge">Pregunta 1</span>
+              <span id="question-topic-pill" class="question-topic-pill" style="display: none;">IPv4</span>
+            </div>
+            <div class="question-header-right">
+              <span id="question-status-badge" class="question-status-badge pending">Pendiente</span>
+            </div>
+          </div>
+
+          <h2 id="question-text" class="question-text">
+            Cargando pregunta...
+          </h2>
+
+          <!-- Lista de Opciones -->
+          <div id="options-list" class="options-list">
+            <!-- Opciones inyectadas dinámicamente -->
+          </div>
+
+          <!-- Caja de Feedback Inmediato (Acierto/Error + info) - Se oculta en modo Simulacro -->
+          <div id="feedback-box" class="feedback-box" style="display: none;">
+            <div class="feedback-header">
+              <span id="feedback-icon" class="feedback-icon"></span>
+              <span id="feedback-title" class="feedback-title">Explicación</span>
+            </div>
+            <div id="feedback-content" class="feedback-content">
+              <!-- info cargada dinámicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Interactiva 3D Flip Flashcard (Modo Flashcards / Leitner) -->
+        <div id="flashcard-container" class="flashcard-container" style="display: none;">
+          <div class="flashcard-scene">
+            <div id="flashcard-card" class="flashcard-card">
+              <!-- FRENTE DE LA TARJETA -->
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-top">
+                  <div class="flashcard-badges">
+                    <span id="flashcard-badge" class="question-badge">Tarjeta 1 de 50</span>
+                    <span id="flashcard-topic-pill" class="question-topic-pill" style="display: none;">IPv4</span>
+                  </div>
+                  <span class="flashcard-turn-cue">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    Toca para voltear
+                  </span>
+                </div>
+                <div class="flashcard-body">
+                  <h2 id="flashcard-question-text" class="flashcard-question-text">Texto de la pregunta...</h2>
+                </div>
+                <div class="flashcard-footer-tip">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  <span>Toca la tarjeta o pulsa <kbd>Espacio</kbd> para revelar la respuesta</span>
+                </div>
+              </div>
+
+              <!-- DORSO DE LA TARJETA -->
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-top">
+                  <div class="flashcard-badges">
+                    <span class="flashcard-badge-back">✓ Respuesta Correcta</span>
+                    <span id="flashcard-back-topic-pill" class="question-topic-pill" style="display: none;">IPv4</span>
+                  </div>
+                  <span class="flashcard-turn-cue">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M2.66 15.57a10 10 0 1 0 .57-8.38L-2.44 1.52"/></svg>
+                    Volver a pregunta
+                  </span>
+                </div>
+                <div class="flashcard-body flashcard-back-body">
+                  <div class="flashcard-answer-box">
+                    <span class="fc-answer-badge">CORRECTA</span>
+                    <p id="flashcard-correct-text" class="flashcard-correct-text">Cargando respuesta...</p>
+                  </div>
+                  <div class="flashcard-info-box">
+                    <span class="fc-info-heading">Explicación Técnica</span>
+                    <p id="flashcard-info-text" class="flashcard-info-text">Cargando explicación...</p>
+                  </div>
+                </div>
+
+                <!-- Autoevaluación Leitner -->
+                <div class="flashcard-rating-bar" onclick="event.stopPropagation()">
+                  <span class="fc-rating-title">Autoevaluación (Repetición Espaciada):</span>
+                  <div class="fc-rating-grid">
+                    <button id="btn-fc-hard" class="btn-fc-rate rate-hard" title="Difícil (Atajo: 1)">
+                      <span class="fc-rate-dot dot-hard" aria-hidden="true"></span>
+                      <div class="fc-rate-desc">
+                        <strong class="fc-rate-name">Difícil</strong>
+                        <span class="fc-rate-detail">Guardar en Errores</span>
+                      </div>
+                      <kbd class="fc-kbd">1</kbd>
+                    </button>
+                    <button id="btn-fc-medium" class="btn-fc-rate rate-medium" title="Dudoso (Atajo: 2)">
+                      <span class="fc-rate-dot dot-medium" aria-hidden="true"></span>
+                      <div class="fc-rate-desc">
+                        <strong class="fc-rate-name">Dudoso</strong>
+                        <span class="fc-rate-detail">Repasar pronto</span>
+                      </div>
+                      <kbd class="fc-kbd">2</kbd>
+                    </button>
+                    <button id="btn-fc-easy" class="btn-fc-rate rate-easy" title="Fácil (Atajo: 3)">
+                      <span class="fc-rate-dot dot-easy" aria-hidden="true"></span>
+                      <div class="fc-rate-desc">
+                        <strong class="fc-rate-name">Fácil</strong>
+                        <span class="fc-rate-detail">Dominada</span>
+                      </div>
+                      <kbd class="fc-kbd">3</kbd>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Navegación Inferior -->
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-outline" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Anterior
+        </button>
+
+        <div class="jump-control">
+          <label for="jump-select">Ir a:</label>
+          <select id="jump-select" class="jump-select">
+            <!-- Opciones de salto inyectadas dinámicamente -->
+          </select>
+          <button id="btn-question-map" class="btn btn-outline btn-sm btn-map" title="Abrir mapa visual de preguntas (Atajo: G)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Mapa</span>
+          </button>
+        </div>
+
+        <div class="nav-right-actions">
+          <!-- Botón de finalizar simulacro -->
+          <button id="btn-finish-simulacro" class="btn btn-secondary" style="display: none;">
+            Finalizar Simulacro
+          </button>
+          <button id="btn-next" class="btn btn-primary">
+            Siguiente
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Atajos de teclado -->
+      <div class="keyboard-hints">
+        <span>Atajos: <kbd>1</kbd>-<kbd>4</kbd> o <kbd>A</kbd>-<kbd>D</kbd> responder &bull; <kbd>Espacio</kbd> voltear flashcard &bull; <kbd>Enter</kbd> / <kbd>&rarr;</kbd> siguiente &bull; <kbd>&larr;</kbd> anterior &bull; <kbd>G</kbd> mapa &bull; <kbd>S</kbd> marcar &bull; <kbd>F</kbd> flashcard &bull; <kbd>Z</kbd> Zen &bull; <kbd>U</kbd> sonido &bull; <kbd>Esc</kbd> menú</span>
+      </div>
+
+      <!-- Botón flotante para salir de Modo Zen -->
+      <button id="btn-zen-floating-exit" class="btn-zen-floating-exit" style="display: none;" title="Salir de Modo Zen (Atajo: Z o Esc)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Salir de Modo Zen (Z)
+      </button>
+    </section>
+
+    <!-- VISTA 3: RESULTADOS / FINAL DEL CUESTIONARIO -->
+    <section id="view-results" class="view-section">
+      <div class="results-card">
+        <div class="results-trophy">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h2 id="results-title" class="results-title">¡Cuestionario Completado!</h2>
+        <p id="results-subtitle" class="results-subtitle">Resumen de tu rendimiento en este tema</p>
+
+        <!-- Calificación / Nota -->
+        <div class="results-score-badge">
+          <span id="results-percentage">0%</span>
+          <span id="results-score-label" class="score-label">Efectividad</span>
+          <span id="results-grade-label" class="results-grade" style="display: none;">Nota: 0 / 10</span>
+        </div>
+
+        <div class="results-summary-grid">
+          <div class="summary-box">
+            <span class="summary-label">Total Preguntas</span>
+            <span id="results-total" class="summary-value">0</span>
+          </div>
+          <div class="summary-box summary-correct">
+            <span class="summary-label">Aciertos</span>
+            <span id="results-correct" class="summary-value">0</span>
+          </div>
+          <div class="summary-box summary-errors">
+            <span class="summary-label">Errores</span>
+            <span id="results-errors" class="summary-value">0</span>
+          </div>
+        </div>
+
+        <!-- Resumen de Flashcards Leitner (se activa al terminar en modo flashcards) -->
+        <div id="flashcard-results-summary" class="flashcard-results-summary" style="display: none;">
+          <h4 class="breakdown-title">Resumen de Autoevaluación Leitner:</h4>
+          <div class="fc-summary-grid">
+            <div class="fc-summary-box fc-box-easy">
+              <span class="fc-rate-dot dot-easy"></span>
+              <span class="fc-box-title">Fáciles</span>
+              <span id="fc-results-easy-count" class="fc-box-val">0</span>
+              <span class="fc-box-sub">Dominadas</span>
+            </div>
+            <div class="fc-summary-box fc-box-medium">
+              <span class="fc-rate-dot dot-medium"></span>
+              <span class="fc-box-title">Dudosas</span>
+              <span id="fc-results-medium-count" class="fc-box-val">0</span>
+              <span class="fc-box-sub">Por afianzar</span>
+            </div>
+            <div class="fc-summary-box fc-box-hard">
+              <span class="fc-rate-dot dot-hard"></span>
+              <span class="fc-box-title">Difíciles</span>
+              <span id="fc-results-hard-count" class="fc-box-val">0</span>
+              <span class="fc-box-sub">Guardadas en Errores</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desglose por tema en Modo Simulacro -->
+        <div id="simulacro-breakdown-container" class="simulacro-breakdown" style="display: none;">
+          <h4 class="breakdown-title">Desglose de Aciertos por Tema:</h4>
+          <div id="simulacro-breakdown-list" class="breakdown-grid">
+            <!-- Desglose inyectado dinámicamente -->
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-results-review" class="btn btn-outline" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Revisar Respuestas y Explicaciones
+          </button>
+          <button id="btn-results-retry-errors" class="btn btn-danger-outline" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <span id="btn-retry-errors-label">Repasar falladas</span>
+          </button>
+          <button id="btn-results-retry" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reintentar
+          </button>
+          <button id="btn-results-shuffle" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-5 5"/><path d="M4 20L21 3"/><path d="m21 16-5 5-5-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            Mezclar y reintentar
+          </button>
+          <button id="btn-results-menu" class="btn btn-secondary">
+            Volver al menú
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: GAME OVER (MODO SUPERVIVENCIA - SUDDEN DEATH) -->
+    <section id="view-gameover" class="view-section">
+      <div class="results-card gameover-card">
+        <div class="gameover-skull">
+          <div class="skull-fire-glow"></div>
+          <span class="skull-emoji">💀</span>
+        </div>
+        <h2 class="gameover-title">¡Fin de la Supervivencia!</h2>
+        <p id="gameover-reason-text" class="gameover-subtitle">Respuesta incorrecta. Tu racha se detuvo aquí.</p>
+
+        <div class="gameover-streak-box">
+          <span class="gameover-streak-label">Racha conseguida</span>
+          <div class="gameover-streak-val">
+            <span class="streak-flame">🔥</span>
+            <span id="gameover-streak-number">0</span>
+            <span class="streak-suffix">preguntas consecutivas</span>
+          </div>
+          <div id="gameover-new-record-badge" class="gameover-new-record" style="display: none;">
+            🎉 ¡NUEVO RÉCORD PERSONAL!
+          </div>
+          <div class="gameover-prev-record">
+            Récord histórico: <strong id="gameover-best-record-number">0</strong> 🔥
+          </div>
+        </div>
+
+        <!-- Pregunta que te eliminó -->
+        <div class="gameover-failed-question">
+          <div class="gameover-fq-header">
+            <span class="fq-tag">La pregunta que te eliminó:</span>
+            <span id="gameover-cause-badge" class="fq-cause-badge">Respuesta incorrecta</span>
+          </div>
+          <p id="gameover-question-text" class="fq-text">¿Pregunta?</p>
+          <div class="fq-answers">
+            <div id="gameover-user-ans-row" class="fq-ans-row fq-wrong">
+              <span class="fq-ans-tag">Tu respuesta:</span>
+              <span id="gameover-user-ans-text">-</span>
+            </div>
+            <div class="fq-ans-row fq-correct">
+              <span class="fq-ans-tag">Respuesta correcta:</span>
+              <span id="gameover-correct-ans-text">-</span>
+            </div>
+          </div>
+          <div class="fq-explanation">
+            <strong>💡 Explicación:</strong>
+            <p id="gameover-info-text">-</p>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-gameover-retry" class="btn btn-simulacro">
+            🔥 Reintentar Supervivencia
+          </button>
+          <button id="btn-gameover-menu" class="btn btn-secondary">
+            Volver al menú
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: SELECTOR DE LONGITUD Y FORMATO DE CUESTIONARIO -->
+    <div id="modal-length-config" class="modal-backdrop" style="display: none;">
+      <div class="modal-box modal-box-config">
+        <div class="config-header">
+          <h3 id="modal-config-topic-title" class="modal-title">Configurar Sesión de Estudio</h3>
+          <p class="modal-desc">Personalizá tu práctica antes de comenzar:</p>
+        </div>
+
+        <!-- Selector de formato de estudio (Cuestionario vs Flashcards) -->
+        <div class="config-format-selection">
+          <span class="config-section-label">Modo de Aprendizaje:</span>
+          <div class="format-options-grid">
+            <label class="format-option-card">
+              <input type="radio" name="study-format" value="quiz" checked>
+              <div class="format-card-inner">
+                <span class="format-card-icon">🎯</span>
+                <div class="format-card-texts">
+                  <span class="format-card-title">Cuestionario Clásico</span>
+                  <span class="format-card-sub">Múltiple opción y retroalimentación</span>
+                </div>
+              </div>
+            </label>
+            <label class="format-option-card">
+              <input type="radio" name="study-format" value="flashcards">
+              <div class="format-card-inner">
+                <span class="format-card-icon">🎴</span>
+                <div class="format-card-texts">
+                  <span class="format-card-title">Flashcards 3D</span>
+                  <span class="format-card-sub">Memoria activa y método Leitner</span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Selector de rondas -->
+        <div class="config-length-section">
+          <span class="config-section-label">Cantidad de Preguntas:</span>
+          <div class="length-options-grid">
+            <label class="length-option-card">
+              <input type="radio" name="quiz-length" value="15" checked>
+              <div class="length-card-inner">
+                <span class="length-pill-badge">⚡ Rápida</span>
+                <span class="length-number">15</span>
+                <span class="length-label">Preguntas</span>
+              </div>
+            </label>
+
+            <label class="length-option-card">
+              <input type="radio" name="quiz-length" value="30">
+              <div class="length-card-inner">
+                <span class="length-pill-badge">🎯 Media</span>
+                <span class="length-number">30</span>
+                <span class="length-label">Preguntas</span>
+              </div>
+            </label>
+
+            <label class="length-option-card">
+              <input type="radio" name="quiz-length" value="all">
+              <div class="length-card-inner">
+                <span class="length-pill-badge">📚 Completa</span>
+                <span id="modal-config-total-count" class="length-number">50</span>
+                <span class="length-label">Todas</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-toggle-row">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="config-shuffle-checkbox" checked>
+            <span class="checkbox-checkmark"></span>
+            <span class="checkbox-label">Mezclar preguntas y opciones aleatoriamente</span>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-start-configured-quiz" class="btn btn-primary btn-large">
+            Comenzar Cuestionario
+          </button>
+          <button id="btn-cancel-config" class="btn btn-ghost">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para error de CORS con selector directo -->
+    <div id="cors-modal" class="modal-backdrop" style="display: none;">
+      <div class="modal-box">
+        <div class="modal-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 class="modal-title">Acceso Local Restringido (CORS)</h3>
+        <p class="modal-desc">
+          Al abrir el archivo directamente con <code>file://</code>, el navegador bloquea la lectura automática de <code id="cors-modal-filename">archivo.json</code> por seguridad.
+        </p>
+        <p class="modal-desc">
+          Seleccioná el archivo manualmente para cargarlo en memoria al instante:
+        </p>
+        <div class="modal-actions">
+          <button id="btn-modal-pick-file" class="btn btn-primary">
+            📁 Seleccionar <span id="cors-modal-filebtn">archivo.json</span>
+          </button>
+          <button id="btn-modal-close" class="btn btn-ghost">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: MAPA VISUAL DE PREGUNTAS -->
+    <div id="question-map-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="question-map-title">
+      <div class="modal-box modal-box-wide">
+        <div class="modal-header-row">
+          <div>
+            <h3 id="question-map-title" class="modal-title">Mapa de Preguntas</h3>
+            <p id="question-map-subtitle" class="modal-desc">Tocá un número para saltar directamente</p>
+          </div>
+          <button id="btn-close-question-map" class="btn btn-ghost btn-sm" title="Cerrar mapa">&times; Cerrar</button>
+        </div>
+        <div class="question-map-legend">
+          <span class="legend-item"><span class="legend-dot dot-current"></span>Actual</span>
+          <span class="legend-item"><span class="legend-dot dot-correct"></span>Correcta / Respondida</span>
+          <span class="legend-item"><span class="legend-dot dot-wrong"></span>Incorrecta</span>
+          <span class="legend-item"><span class="legend-dot dot-pending"></span>Pendiente</span>
+          <span class="legend-item"><span class="legend-dot dot-starred"></span>Marcada</span>
+        </div>
+        <div id="question-map-grid" class="question-map-grid">
+          <!-- Botones numerados dinámicos -->
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HISTORIAL DE INTENTOS -->
+    <div id="history-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-box modal-box-wide">
+        <div class="modal-header-row">
+          <div>
+            <h3 id="history-modal-title" class="modal-title">Historial de Intentos</h3>
+            <p class="modal-desc">Tus últimas sesiones de práctica, simulacros y supervivencia</p>
+          </div>
+          <button id="btn-close-history" class="btn btn-ghost btn-sm">&times; Cerrar</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- Entradas de historial dinámicas -->
+        </div>
+        <div class="modal-actions modal-actions-between">
+          <button id="btn-clear-history" class="btn btn-ghost btn-sm">Limpiar historial</button>
+          <button id="btn-done-history" class="btn btn-primary btn-sm">Listo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: CONFIGURACIÓN DE SIMULACRO -->
+    <div id="simulacro-config-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="simulacro-config-title">
+      <div class="modal-box modal-box-config">
+        <div class="config-header">
+          <h3 id="simulacro-config-title" class="modal-title">Configurar simulacro</h3>
+          <p class="modal-desc">Elegí el parcial o el banco Global y el formato del examen:</p>
+        </div>
+        <div class="simulacro-scope-row">
+          <label for="simulacro-partial-filter">Banco del simulacro:</label>
+          <select id="simulacro-partial-filter" class="topic-filter-select">
+            <option value="all">Todos / Global</option>
+            <option value="1">Parcial 1</option>
+            <option value="2">Parcial 2</option>
+            <option value="3">Parcial 3</option>
+          </select>
+        </div>
+        <div class="simulacro-presets-grid">
+          <label class="simulacro-preset-card">
+            <input type="radio" name="simulacro-preset" value="standard" checked>
+            <div class="simulacro-preset-inner">
+              <div class="preset-top">
+                <strong class="preset-title">Estándar Equilibrado</strong>
+                <span class="preset-tag">40 preg &bull; 45 min</span>
+              </div>
+              <span class="preset-sub">Distribución equilibrada entre los temas del parcial seleccionado</span>
+            </div>
+          </label>
+          <label class="simulacro-preset-card">
+            <input type="radio" name="simulacro-preset" value="weighted">
+            <div class="simulacro-preset-inner">
+              <div class="preset-top">
+                <strong class="preset-title">Ponderado por tema</strong>
+                <span class="preset-tag">40 preg &bull; 45 min</span>
+              </div>
+              <span class="preset-sub">Proporcional al tamaño de cada banco de preguntas</span>
+            </div>
+          </label>
+          <label class="simulacro-preset-card">
+            <input type="radio" name="simulacro-preset" value="express">
+            <div class="simulacro-preset-inner">
+              <div class="preset-top">
+                <strong class="preset-title">Simulacro Express</strong>
+                <span class="preset-tag">20 preg &bull; 22 min</span>
+              </div>
+              <span class="preset-sub">Repaso rápido cronometrado con desglose completo por tema</span>
+            </div>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-launch-simulacro" class="btn btn-simulacro btn-large">Iniciar Simulacro</button>
+          <button id="btn-cancel-simulacro-config" class="btn btn-ghost">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal genérico de Confirmación / Alerta -->
+    <div id="app-dialog-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
+      <div class="modal-box modal-box-dialog">
+        <div id="app-dialog-icon" class="modal-icon dialog-icon-info">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 id="app-dialog-title" class="modal-title">Confirmar acción</h3>
+        <p id="app-dialog-message" class="modal-desc"></p>
+        <div class="modal-actions modal-actions-end">
+          <button id="btn-dialog-cancel" class="btn btn-ghost">Cancelar</button>
+          <button id="btn-dialog-confirm" class="btn btn-primary">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast de Notificaciones -->
+    <div id="toast" class="toast"></div>
+
+  </div>
+
+  <!-- Scripts: Primero la base de datos embebida (para funcionamiento sin CORS ni servidor), luego la lógica de app.js -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

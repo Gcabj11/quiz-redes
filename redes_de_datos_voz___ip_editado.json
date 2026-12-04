@@ -1,0 +1,332 @@
+[
+  {
+    "q": "Históricamente, ¿cuál fue la principal razón económica que impulsó a los operadores de redes de datos a interesarse en transportar voz a través de sus redes (Voz sobre IP)?",
+    "options": [
+      "La voz es más fácil de transportar que los datos.",
+      "El tráfico de voz crecía de manera exponencial, mientras que el tráfico de datos era plano.",
+      "La voz requería una gran cantidad de ancho de banda adicional en las redes de paquetes.",
+      "Vieron la telefonía de Internet como una forma de ganar una gran cantidad de dinero adicional sin tener que colocar una nueva fibra, ya que la voz requería ancho de banda minúsculo en redes ya dimensionadas para el tráfico de datos."
+    ],
+    "a": 3,
+    "info": "Transportar voz sobre redes de datos ya desplegadas permitía generar ingresos adicionales con bajo consumo relativo de ancho de banda."
+  },
+  {
+    "q": "La recomendación H.323 de la ITU se tituló 'Sistemas Telefónicos Visuales y Equipo para Redes de Área Local que Proporcionan una Calidad de Servicio No Garantizada'. ¿Cuál fue el objetivo principal de crear este estándar?",
+    "options": [
+      "Asegurar que la calidad de servicio siempre fuera perfecta.",
+      "Diseñar una forma más simple y modular de transmitir voz sobre IP.",
+      "Establecer una pila de protocolos común para evitar que cada fabricante diseñara la suya propia, asegurando que el sistema funcionara.",
+      "Reemplazar completamente la Red Telefónica Pública Conmutada (PSTN)."
+    ],
+    "a": 2,
+    "info": "H.323 definió un marco común estandarizado por la ITU para lograr interoperabilidad entre equipos multimedia en redes IP."
+  },
+  {
+    "q": "En el modelo arquitectónico H.323, ¿cuál es el componente central que conecta la red de Internet con la Red de Telefonía (PSTN)?",
+    "options": [
+      "El Terminal.",
+      "El Gatekeeper.",
+      "La Puerta de Enlace (Gateway).",
+      "El Protocolo RAS."
+    ],
+    "a": 2,
+    "info": "El Gateway traduce señalización y medios entre la red IP (H.323) y la red telefónica tradicional (PSTN)."
+  },
+  {
+    "q": "¿Qué componente en H.323 controla los 'puntos finales bajo su jurisdicción' (terminales), y a este conjunto de puntos finales y su controlador se le llama Zona?",
+    "options": [
+      "La Puerta de Enlace.",
+      "El Gatekeeper.",
+      "El Terminal.",
+      "La Red de Telefonía."
+    ],
+    "a": 1,
+    "info": "El Gatekeeper administra los terminales de su Zona y gestiona registro, admisión y traducción de direcciones."
+  },
+  {
+    "q": "Según la ITU, el sistema PCM (Modulación por Codificación de Pulsos) para codificar un canal de voz (Recomendación G.711) muestrea 8000 veces por segundo con una muestra de 8 bits. ¿Cuál es la tasa de bits resultante de la voz descomprimida que todos los sistemas H.323 deben soportar?",
+    "options": [
+      "8 Kbps.",
+      "32 Kbps.",
+      "64 Kbps.",
+      "128 Kbps."
+    ],
+    "a": 2,
+    "info": "8000 muestras/seg × 8 bits/muestra = 64.000 bps (64 Kbps) para voz codificada con G.711 PCM."
+  },
+  {
+    "q": "¿Cuál es el protocolo de la ITU utilizado en H.323 para establecer y liberar conexiones, proporcionar tonos de marcado, y emitir sonidos de marcado, similar a la telefonía estándar?",
+    "options": [
+      "H.225 (RAS).",
+      "G.711.",
+      "Q.931.",
+      "RTP."
+    ],
+    "a": 2,
+    "info": "Q.931 se encarga de la señalización para establecer y finalizar llamadas en H.323."
+  },
+  {
+    "q": "¿Qué protocolo utiliza el Terminal H.323 para hablar con el Gatekeeper, en un canal conocido como canal RAS (Registro/Admisión/Estado)?",
+    "options": [
+      "Q.931.",
+      "RTP.",
+      "H.225.",
+      "H.245."
+    ],
+    "a": 2,
+    "info": "H.225 define los mensajes del canal RAS entre terminales y Gatekeeper."
+  },
+  {
+    "q": "En H.323, ¿cuál es el protocolo que se utiliza para la transmisión real de los datos (audio/video) de la llamada, transportando el flujo de medios en tiempo real?",
+    "options": [
+      "TCP.",
+      "Q.931.",
+      "RTP (Real-time Transport Protocol).",
+      "H.225 (RAS)."
+    ],
+    "a": 2,
+    "info": "RTP transporta los flujos de audio y video en tiempo real."
+  },
+  {
+    "q": "Durante el procedimiento de llamada H.323, el Terminal PC primero tiene que descubrir y registrarse con el Gatekeeper. ¿Qué protocolo de transporte se utiliza para estos mensajes iniciales (descubrimiento y registro RAS) y por qué?",
+    "options": [
+      "TCP, porque es orientado a la conexión.",
+      "TCP, porque el sistema telefónico es orientado a la conexión.",
+      "UDP, porque genera menor información adicional (menor sobrecarga) en contraste con la necesidad de TCP.",
+      "UDP, porque H.323 no soporta TCP."
+    ],
+    "a": 2,
+    "info": "El canal RAS utiliza UDP para reducir sobrecarga en mensajes de control, registro y admisión."
+  },
+  {
+    "q": "En el procedimiento de llamada H.323, ¿por qué es necesario que la PC envíe un mensaje de admisión RAS solicitando ancho de banda al Gatekeeper antes de establecer la llamada (mensaje SETUP de Q.931)?",
+    "options": [
+      "Para que el Gatekeeper pueda iniciar el cifrado de la llamada.",
+      "Para que el Gatekeeper pueda limitar el número de llamadas y evitar sobrescribir la línea saliente, ayudando a proporcionar la calidad de servicio necesaria.",
+      "Porque Q.931 solo puede ejecutarse sobre una conexión UDP con ancho de banda preasignado.",
+      "Para que la PC pueda negociar los codecs (H.245)."
+    ],
+    "a": 1,
+    "info": "La solicitud de admisión permite al Gatekeeper controlar llamadas concurrentes y administrar el ancho de banda de la zona."
+  },
+  {
+    "q": "¿Qué protocolo utiliza la PC Invocadora para enviar el mensaje SETUP que especifica el número telefónico al que se está llamando, una vez que se ha establecido la conexión TCP con el Gatekeeper?",
+    "options": [
+      "H.225 (RAS).",
+      "RTP.",
+      "H.245.",
+      "Q.931."
+    ],
+    "a": 3,
+    "info": "El mensaje SETUP pertenece a Q.931 para iniciar el establecimiento de la llamada."
+  },
+  {
+    "q": "Una vez que se ha establecido la conexión y el teléfono de destino suena, la oficina central regresa un mensaje ALERT de Q.931. ¿Qué indica este mensaje a la PC invocadora?",
+    "options": [
+      "Que el Gatekeeper ya no está en el ciclo.",
+      "Que se ha proporcionado el ancho de banda.",
+      "Que la persona levantó el teléfono.",
+      "Que ya se ha emitido el sonido de timbre (sonando) en el teléfono al que se llama."
+    ],
+    "a": 3,
+    "info": "ALERT notifica que el extremo llamado está timbrando."
+  },
+  {
+    "q": "¿Qué protocolo se utiliza en H.323 para negociar los parámetros de la llamada (ej. si soporta vídeo, qué codecs soporta) una vez que la conexión se ha establecido?",
+    "options": [
+      "Q.931.",
+      "H.225.",
+      "H.245.",
+      "RTCP."
+    ],
+    "a": 2,
+    "info": "H.245 negocia capacidades, codecs y apertura de canales multimedia."
+  },
+  {
+    "q": "Una vez que se establecen los dos canales de datos unidireccionales mediante H.245, es posible que los codecs utilizados en los canales hacia adelante e inverso sean diferentes. ¿Por qué ocurre esto en H.323?",
+    "options": [
+      "Porque Q.931 fuerza el uso de diferentes codecs.",
+      "Porque solo RTP puede manejar codecs diferentes.",
+      "Porque el Gatekeeper requiere diferentes codecs para el control de congestión.",
+      "Debido a que cada lado puede tener equipo diferente, lo que resulta en codecs distintos en los canales de envío y recepción."
+    ],
+    "a": 3,
+    "info": "Al ser canales unidireccionales independientes, cada sentido puede emplear el codec soportado por su terminal receptor."
+  },
+  {
+    "q": "¿Qué protocolo, en el contexto de H.323, maneja el control de congestionamiento y, si el vídeo está presente, se encarga de la sincronización de audio/vídeo?",
+    "options": [
+      "RTP.",
+      "Q.931.",
+      "RTCP (Real-time Transport Control Protocol).",
+      "H.245."
+    ],
+    "a": 2,
+    "info": "RTCP acompaña a RTP para reportar calidad, congestión y sincronización entre flujos."
+  },
+  {
+    "q": "¿Cuál de los siguientes canales lógicos entre el invocador y el invocado es responsable de la transmisión real de datos de la llamada?",
+    "options": [
+      "Canal de señalamiento de llamada (Q.931).",
+      "Canal de control de llamada (H.245).",
+      "Canal hacia adelante de datos (RTP) y Canal inverso de datos (RTP).",
+      "Canal de control de datos (RTCP)."
+    ],
+    "a": 2,
+    "info": "Los canales de datos RTP transportan el flujo de voz/video en cada dirección."
+  },
+  {
+    "q": "El protocolo SIP (Protocolo de Inicio de Sesión) fue diseñado por la IETF con el objetivo de ser una forma más simple y modular de VoIP en comparación con H.323. ¿Cuál es una de las principales diferencias arquitectónicas entre ambos?",
+    "options": [
+      "H.323 es modular, y SIP es una pila de protocolos completa.",
+      "H.323 tiene una arquitectura monolítica (pila completa), y SIP es un solo módulo diseñado para interactuar con aplicaciones de Internet.",
+      "H.323 utiliza URL para el direccionamiento, y SIP utiliza números telefónicos.",
+      "SIP solo puede ejecutarse sobre TCP, mientras que H.323 solo puede ejecutarse sobre UDP."
+    ],
+    "a": 1,
+    "info": "SIP tiene un diseño modular ligero orientado a la web, mientras que H.323 agrupa un conjunto más amplio y complejo de protocolos."
+  },
+  {
+    "q": "En contraste con H.323 (que utiliza host o número telefónico), ¿cómo define SIP los números telefónicos en su protocolo?",
+    "options": [
+      "Como direcciones IP.",
+      "Como nombres DNS.",
+      "Como URLs, permitiendo que las páginas Web puedan contenerlos para iniciar llamadas con un clic.",
+      "Como coordenadas geográficas."
+    ],
+    "a": 2,
+    "info": "SIP identifica usuarios y destinos mediante URIs/URLs (como sip:usuario@dominio)."
+  },
+  {
+    "q": "A pesar de sus diferencias, ¿qué protocolo de la capa de transporte utiliza tanto H.323 (para la señalización de llamadas) como SIP (Protocolo de Inicio de Sesión) para el establecimiento de sesiones, debido a que el sistema telefónico existente está orientado a la conexión?",
+    "options": [
+      "UDP.",
+      "TCP.",
+      "RTP.",
+      "ICMP."
+    ],
+    "a": 1,
+    "info": "La señalización de llamada puede apoyarse en TCP para entrega fiable de mensajes de control."
+  },
+  {
+    "q": "¿Qué formato de mensajes utiliza el protocolo SIP, que facilita la integración con otras aplicaciones de Internet y lo diferencia de H.323?",
+    "options": [
+      "Binario comprimido.",
+      "Binario.",
+      "ASCII.",
+      "Base64."
+    ],
+    "a": 2,
+    "info": "SIP utiliza mensajes en texto ASCII (similar a HTTP), mientras que H.323 emplea codificación binaria."
+  },
+  {
+    "q": "¿Qué protocolo es el responsable de la terminación de una sesión SIP?",
+    "options": [
+      "INVITE.",
+      "ACK.",
+      "BYE.",
+      "OPTIONS."
+    ],
+    "a": 2,
+    "info": "El método BYE finaliza una sesión SIP establecida."
+  },
+  {
+    "q": "El protocolo SIP sólo maneja el establecimiento, manejo y terminación de sesiones. Para la transmisión de datos (medios), ¿qué protocolos utiliza SIP?",
+    "options": [
+      "Q.931 sobre TCP.",
+      "H.225 (RAS).",
+      "RTP/RTCP.",
+      "Mensajes de correo electrónico."
+    ],
+    "a": 2,
+    "info": "SIP gestiona la sesión, mientras RTP/RTCP transporta y controla los flujos de audio y video."
+  },
+  {
+    "q": "¿Qué método SIP se utiliza para informar a un servidor de redireccionamiento sobre la ubicación actual del usuario?",
+    "options": [
+      "INVITE.",
+      "ACK.",
+      "OPTIONS.",
+      "REGISTER."
+    ],
+    "a": 3,
+    "info": "REGISTER asocia la dirección SIP del usuario con su ubicación/IP actual en el servidor de registro."
+  },
+  {
+    "q": "En el procedimiento de llamada H.323, una vez que la PC Invocadora recibe el mensaje CONNECT de Q.931, ¿qué indica este mensaje?",
+    "options": [
+      "Que el teléfono de destino está sonando.",
+      "Que la PC Invocadora debe contactar al Gatekeeper para liberar el ancho de banda.",
+      "Que la persona en el otro extremo levantó el teléfono, y se ha establecido una conexión.",
+      "Que la llamada ha sido terminada."
+    ],
+    "a": 2,
+    "info": "CONNECT indica que el destino atendió y la llamada queda establecida."
+  },
+  {
+    "q": "Una vez que se ha establecido la conexión H.323, ¿cuál es la ruta que toman los paquetes de voz subsiguientes?",
+    "options": [
+      "Van directo al Gatekeeper.",
+      "Van directo a la oficina central de la PSTN.",
+      "Ignoran al Gatekeeper y van directo a la dirección IP de la Puerta de Enlace.",
+      "Pasan por el Servidor de Ubicación."
+    ],
+    "a": 2,
+    "info": "Una vez señalizada la llamada, el flujo de medios va directamente entre los extremos/Gateway sin pasar por el Gatekeeper."
+  },
+  {
+    "q": "¿Qué elemento en H.323 tiene una Base de Datos local para variables sobre estado e historia, similar a una MIB en SNMP, y está bajo la jurisdicción del Gatekeeper?",
+    "options": [
+      "El Servidor de Ubicación SIP.",
+      "La Puerta de Enlace.",
+      "El Agente SNMP.",
+      "El Terminal."
+    ],
+    "a": 3,
+    "info": "En la arquitectura H.323, el Terminal es el punto final de comunicación bajo la jurisdicción de la zona."
+  },
+  {
+    "q": "¿Cuál es el protocolo específico en H.323 que se utiliza para terminar la conexión cuando cualquiera de las dos partes cuelga?",
+    "options": [
+      "H.245 (Control de llamada).",
+      "RTCP (Control de datos).",
+      "H.225 (RAS).",
+      "Q.931 (Señalamiento de llamada)."
+    ],
+    "a": 3,
+    "info": "Q.931 participa tanto en el establecimiento como en la liberación de la llamada."
+  },
+  {
+    "q": "¿Qué mensaje RAS se envía al Gatekeeper para liberar el ancho de banda que se había asignado al inicio de la llamada, una vez que la conexión ha sido terminada?",
+    "options": [
+      "INVITE.",
+      "SETUP (Q.931).",
+      "BYE (SIP).",
+      "Un mensaje RAS (Registro/Admisión/Estado)."
+    ],
+    "a": 3,
+    "info": "Al finalizar la comunicación, se intercambia señalización RAS para liberar los recursos concedidos."
+  },
+  {
+    "q": "En el contexto de H.323, los Terminales necesitan un protocolo para unirse y dejar la zona, solicitar y regresar ancho de banda, y proporcionar actualizaciones de estado. ¿Cuál de los siguientes métodos SIP realiza una función similar al canal RAS de H.225 en H.323?",
+    "options": [
+      "INVITE.",
+      "BYE.",
+      "OPTIONS (Consulta de capacidades).",
+      "REGISTER (Ubicación actual del usuario)."
+    ],
+    "a": 3,
+    "info": "REGISTER cumple un rol análogo al registro de ubicación del terminal frente al servidor de registro."
+  },
+  {
+    "q": "¿Cuál es la principal desventaja de H.323 en comparación con SIP, según la IETF?",
+    "options": [
+      "H.323 es más modular y simple.",
+      "H.323 fue diseñado por la IETF, no por la ITU.",
+      "H.323 tiene una implementación grande y compleja debido a su naturaleza monolítica y el gran tamaño de sus estándares (1400 páginas).",
+      "H.323 no soporta llamadas de múltiples partes."
+    ],
+    "a": 2,
+    "info": "H.323 resulta más extenso y complejo de implementar en comparación con SIP."
+  }
+]

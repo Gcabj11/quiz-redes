@@ -1,0 +1,662 @@
+[
+  {
+    "q": "En el encabezado IPv4, el campo IHL (Internet Header Length) tiene una longitud de 4 bits. Si este campo tiene un valor binario de '0101' (5 en decimal), ¿qué indica sobre la longitud del encabezado?",
+    "options": [
+      "El encabezado tiene 5 bytes de longitud.",
+      "El encabezado tiene 20 bytes de longitud (5 palabras de 32 bits) y no contiene opciones.",
+      "El encabezado tiene 5 bits de longitud.",
+      "El encabezado tiene 40 bytes de longitud (5 palabras de 64 bits)."
+    ],
+    "a": 1,
+    "info": "5 palabras de 32 bits (4 bytes) = 20 bytes sin opciones."
+  },
+  {
+    "q": "¿Cuál es la función específica del campo 'Tiempo de Vida' (TTL) en la tercera palabra del encabezado IPv4?",
+    "options": [
+      "Indicar la fecha y hora exacta de creación del paquete para sincronización.",
+      "Evitar que los paquetes circulen indefinidamente en bucles de enrutamiento, decrementándose en 1 en cada router que atraviesa.",
+      "Medir el tiempo en milisegundos que tarda el paquete en llegar al destino.",
+      "Definir el tiempo que el paquete debe permanecer en el buffer del router antes de ser reenviado."
+    ],
+    "a": 1,
+    "info": "Evita bucles infinitos; cada router resta 1 y si llega a 0 descarta el paquete."
+  },
+  {
+    "q": "En el proceso de fragmentación IPv4, ¿qué unidad de medida utiliza el campo 'Desplazamiento del Fragmento' (Fragment Offset)?",
+    "options": [
+      "Bytes individuales.",
+      "Bloques de 8 bytes (64 bits).",
+      "Palabras de 32 bits.",
+      "Bits individuales."
+    ],
+    "a": 1,
+    "info": "El Fragment Offset se expresa en múltiplos/bloques de 8 bytes."
+  },
+  {
+    "q": "¿Qué sucede con el campo 'Suma de Verificación del Encabezado' (Header Checksum) cada vez que un router procesa un paquete IPv4?",
+    "options": [
+      "Se mantiene intacto para preservar la integridad de extremo a extremo.",
+      "Debe ser recalculado y modificado, ya que al decrementar el TTL cambia el contenido del encabezado.",
+      "Solo se verifica, pero no se modifica.",
+      "Se recalcula solo si se produce fragmentación."
+    ],
+    "a": 1,
+    "info": "Al cambiar el TTL en cada salto, debe recalcularse el checksum del encabezado."
+  },
+  {
+    "q": "El campo 'Protocolo' en el encabezado IPv4 (8 bits) tiene la función de:",
+    "options": [
+      "Identificar qué versión de IP se está utilizando (IPv4 o IPv6).",
+      "Identificar el protocolo de la Capa de Transporte (o superior) al que pertenecen los datos encapsulados (ej. 6 para TCP, 17 para UDP).",
+      "Negociar el tipo de servicio y prioridad del paquete.",
+      "Indicar el protocolo de enrutamiento utilizado (RIP, OSPF)."
+    ],
+    "a": 1,
+    "info": "Identifica el protocolo superior encapsulado (ej. TCP=6, UDP=17)."
+  },
+  {
+    "q": "¿Cuál es la longitud máxima teórica de un datagrama IPv4 según el campo 'Longitud Total' (16 bits)?",
+    "options": [
+      "1500 bytes.",
+      "65.535 bytes.",
+      "4.294.967.295 bytes.",
+      "32.768 bytes."
+    ],
+    "a": 1,
+    "info": "Con 16 bits, el valor máximo es 2^16 - 1 = 65.535 bytes."
+  },
+  {
+    "q": "En las banderas (Flags) del encabezado IPv4, ¿qué significa si el bit 'MF' (More Fragments) está establecido en 1?",
+    "options": [
+      "Que este es el último fragmento del datagrama original.",
+      "Que el paquete no debe ser fragmentado bajo ninguna circunstancia.",
+      "Que este no es el último fragmento y que se deben esperar más fragmentos posteriores.",
+      "Que el paquete es un fragmento medio (Middle Fragment) y tiene prioridad baja."
+    ],
+    "a": 2,
+    "info": "MF=1 indica que hay más fragmentos; MF=0 indica el último o único fragmento."
+  },
+  {
+    "q": "Si un host recibe un paquete con el bit 'DF' (Don't Fragment) en 1 y el paquete es más grande que la MTU de la red siguiente, ¿qué acción toma el router?",
+    "options": [
+      "Fragmenta el paquete ignorando el bit DF para asegurar la entrega.",
+      "Descarta el paquete y envía un mensaje ICMP de 'Destino inalcanzable, fragmentación necesaria' al origen.",
+      "Almacena el paquete en buffer hasta que la red siguiente aumente su MTU.",
+      "Trunca el paquete al tamaño de la MTU y lo envía."
+    ],
+    "a": 1,
+    "info": "Con DF=1 no puede fragmentar: descarta e informa vía ICMP."
+  },
+  {
+    "q": "En una dirección IP de Clase B, ¿cuántos bits se dedican por defecto a la identificación de la red y cuántos a la identificación del host?",
+    "options": [
+      "8 bits para red, 24 bits para host.",
+      "16 bits para red (los primeros dos deben ser 10xxxxxx), 16 bits para host.",
+      "24 bits para red, 8 bits para host.",
+      "14 bits para red, 16 bits para host."
+    ],
+    "a": 1,
+    "info": "Clase B por defecto (/16): 16 bits de red y 16 bits de host."
+  },
+  {
+    "q": "¿Cuál es el rango del primer octeto (decimal) que identifica a las direcciones de Clase A?",
+    "options": [
+      "1 a 126 (0 y 127 son reservados).",
+      "128 a 191.",
+      "192 a 223.",
+      "224 a 239."
+    ],
+    "a": 0,
+    "info": "Clase A asignable/estándar en primer octeto: 1 a 126."
+  },
+  {
+    "q": "¿Qué dirección IP se utiliza para referencia a 'este host' o como ruta por defecto desconocida en tablas de enrutamiento?",
+    "options": [
+      "127.0.0.1",
+      "255.255.255.255",
+      "0.0.0.0",
+      "192.168.0.1"
+    ],
+    "a": 2,
+    "info": "0.0.0.0 representa 'este host' o ruta por defecto."
+  },
+  {
+    "q": "Según la RFC 1918, ¿cuál es el rango de direcciones IP privadas reservadas para la Clase B?",
+    "options": [
+      "10.0.0.0 a 10.255.255.255",
+      "192.168.0.0 a 192.168.255.255",
+      "172.16.0.0 a 172.31.255.255",
+      "172.16.0.0 a 172.16.255.255"
+    ],
+    "a": 2,
+    "info": "Rango privado RFC 1918 para Clase B: 172.16.0.0 a 172.31.255.255."
+  },
+  {
+    "q": "¿Qué sucede si una PC intenta enviar un paquete a la dirección 127.0.0.1?",
+    "options": [
+      "El paquete se envía al Gateway por defecto.",
+      "El paquete se envía a la dirección de broadcast de la red local.",
+      "El paquete no sale de la interfaz de red; se procesa internamente como un bucle de retorno (loopback) para pruebas.",
+      "El paquete se descarta porque es una dirección inválida."
+    ],
+    "a": 2,
+    "info": "127.0.0.1 es loopback local y no sale por la interfaz física."
+  },
+  {
+    "q": "Para que una PC tenga conectividad completa hacia Internet, además de su Dirección IP y Máscara, ¿qué otros dos parámetros son obligatorios?",
+    "options": [
+      "Dirección MAC del Router y Servidor DHCP.",
+      "Puerta de Enlace (Gateway) y Servidor DNS.",
+      "Dirección de Loopback y Servidor WINS.",
+      "Dirección de Broadcast y Servidor NTP."
+    ],
+    "a": 1,
+    "info": "Puerta de enlace predeterminada y servidor DNS."
+  },
+  {
+    "q": "Si aplicamos una máscara de subred 255.255.255.224 (/27) a una red de Clase C, ¿cuántos bits se han tomado prestados de la parte de host y cuántas subredes se crean?",
+    "options": [
+      "2 bits prestados, 4 subredes.",
+      "3 bits prestados, 8 subredes.",
+      "4 bits prestados, 16 subredes.",
+      "5 bits prestados, 32 subredes."
+    ],
+    "a": 1,
+    "info": "3 bits prestados -> 2^3 = 8 subredes."
+  },
+  {
+    "q": "¿Qué representa una dirección IP donde todos los bits de la parte de 'host' son 1 (por ejemplo, 192.168.1.255 en una red /24)?",
+    "options": [
+      "La dirección de red (Wire address).",
+      "La dirección de loopback.",
+      "La dirección de Broadcast dirigido (Directed Broadcast) para esa red específica.",
+      "Una dirección de host válida asignable."
+    ],
+    "a": 2,
+    "info": "Todos los bits de host en 1 corresponden al broadcast dirigido de esa subred."
+  },
+  {
+    "q": "Si tenemos la dirección IP 172.20.10.5 con máscara 255.255.0.0, ¿cuál es la dirección de red?",
+    "options": [
+      "172.20.10.0",
+      "172.20.0.0",
+      "172.0.0.0",
+      "172.20.255.255"
+    ],
+    "a": 1,
+    "info": "Aplicando AND con 255.255.0.0 resulta 172.20.0.0."
+  },
+  {
+    "q": "¿Cuál es la principal ventaja de implementar Subredes (Subnetting) en una organización?",
+    "options": [
+      "Aumentar la cantidad total de direcciones IP públicas disponibles.",
+      "Reducir el tamaño de los dominios de broadcast, mejorando el rendimiento y la seguridad, y reflejar la estructura jerárquica física.",
+      "Eliminar la necesidad de routers dentro de la red.",
+      "Permitir que los hosts funcionen sin direcciones IP."
+    ],
+    "a": 1,
+    "info": "Reduce dominios de broadcast y estructura jerárquicamente la red."
+  },
+  {
+    "q": "En una subred con máscara /28 (255.255.255.240), ¿cuántas direcciones de host VÁLIDAS (asignables) existen por cada subred?",
+    "options": [
+      "16",
+      "14",
+      "30",
+      "32"
+    ],
+    "a": 1,
+    "info": "4 bits de host -> 2^4 - 2 = 14 hosts válidos."
+  },
+  {
+    "q": "¿Qué es el MTU (Maximum Transmission Unit) y cómo afecta al protocolo IP?",
+    "options": [
+      "Es la velocidad máxima del cable; si se excede, el paquete se descarta.",
+      "Es el tamaño máximo de PDU que puede transportar la capa de enlace de datos; si un paquete IP lo supera, debe fragmentarse.",
+      "Es el tiempo máximo que un paquete puede vivir en la red.",
+      "Es el número máximo de usuarios conectados."
+    ],
+    "a": 1,
+    "info": "Tamaño máximo de carga útil de enlace; si IP lo supera, se fragmenta."
+  },
+  {
+    "q": "Si un paquete IP tiene el destino 255.255.255.255, ¿quiénes lo procesan?",
+    "options": [
+      "Solo el router por defecto.",
+      "Todos los hosts de la red local (Broadcast limitado), pero el router no lo reenvía a otras redes.",
+      "Todos los hosts de Internet.",
+      "Solo los servidores DNS."
+    ],
+    "a": 1,
+    "info": "Es broadcast limitado a la red local y el router no lo reenvía a otras subredes."
+  },
+  {
+    "q": "¿Qué operación lógica utiliza un dispositivo para determinar la dirección de red a partir de una IP y su máscara?",
+    "options": [
+      "OR",
+      "XOR",
+      "AND",
+      "NOT"
+    ],
+    "a": 2,
+    "info": "Operación AND bit a bit entre IP y máscara."
+  },
+  {
+    "q": "En el encabezado IPv4, el campo 'Servicios Diferenciados' (antes Tipo de Servicio - TOS) se utiliza para:",
+    "options": [
+      "Indicar el tamaño del paquete.",
+      "Fragmentar el paquete.",
+      "Implementar Calidad de Servicio (QoS), marcando la prioridad y el tratamiento del paquete en los routers.",
+      "Verificar errores de transmisión."
+    ],
+    "a": 2,
+    "info": "Permite marcar prioridad/QoS de los paquetes."
+  },
+  {
+    "q": "¿Cuál es el valor del primer octeto para las direcciones de Clase C?",
+    "options": [
+      "1-126",
+      "128-191",
+      "192-223",
+      "224-239"
+    ],
+    "a": 2,
+    "info": "Clase C abarca del 192 al 223 en el primer octeto."
+  },
+  {
+    "q": "Si se necesita crear 50 subredes a partir de una dirección de red Clase C, ¿cuántos bits se deben pedir prestados como mínimo?",
+    "options": [
+      "4 bits (16 subredes).",
+      "5 bits (32 subredes).",
+      "6 bits (64 subredes).",
+      "7 bits (128 subredes)."
+    ],
+    "a": 2,
+    "info": "2^6 = 64 >= 50, se requieren 6 bits."
+  },
+  {
+    "q": "¿Qué sucede si el campo TTL de un paquete llega a 0?",
+    "options": [
+      "El paquete se devuelve al origen.",
+      "El router descarta el paquete y envía un mensaje ICMP 'Time Exceeded' al origen.",
+      "El router reinicia el TTL a 255.",
+      "El paquete se entrega al destino de todos modos."
+    ],
+    "a": 1,
+    "info": "Descarta el paquete y envía ICMP Time Exceeded al origen."
+  },
+  {
+    "q": "La dirección 169.254.x.x es conocida como APIPA. ¿Qué indica su presencia en una PC?",
+    "options": [
+      "Que la PC tiene conexión a Internet exitosa.",
+      "Que la PC no pudo obtener una dirección de un servidor DHCP y se autoasignó una dirección de enlace local.",
+      "Que la PC está configurada con una IP estática privada de Clase B.",
+      "Que es una dirección de Multicast."
+    ],
+    "a": 1,
+    "info": "Indica fallo de DHCP y autoasignación link-local (169.254.0.0/16)."
+  },
+  {
+    "q": "¿Cuál es la PDU que entrega la Capa de Transporte a la Capa de Interred para ser encapsulada?",
+    "options": [
+      "Datos.",
+      "Segmento.",
+      "Trama.",
+      "Bit."
+    ],
+    "a": 1,
+    "info": "La Capa de Transporte entrega un Segmento (o datagrama) a la Capa de Interred."
+  },
+  {
+    "q": "¿Qué característica define a una red 'Clase D'?",
+    "options": [
+      "Es para uso experimental.",
+      "Se utiliza para Multidifusión (Multicast), enviando datos a un grupo de hosts suscritos.",
+      "Permite millones de hosts por red.",
+      "Es exclusiva para gobiernos."
+    ],
+    "a": 1,
+    "info": "Clase D (224.0.0.0 - 239.255.255.255) está reservada para Multicast."
+  },
+  {
+    "q": "En una dirección IP, ¿pueden ser todos los bits de la parte de RED iguales a 0?",
+    "options": [
+      "Sí, es una dirección válida de host.",
+      "No, 'red 0' (ej. 0.x.x.x) se refiere a 'esta red' y no se usa como dirección de destino enrutada estándar.",
+      "Sí, se usa para broadcast.",
+      "No, está reservado para multicast."
+    ],
+    "a": 1,
+    "info": "Los bloques con red 0 están reservados y no se asignan como destino estándar."
+  },
+  {
+    "q": "¿Cuál es el propósito del campo 'Options' (Opciones) en el encabezado IPv4, aunque raramente se use?",
+    "options": [
+      "Aumentar la velocidad de transmisión.",
+      "Permitir funciones de control como 'Registrar Ruta', 'Marca de Tiempo' o 'Encaminamiento Estricto'.",
+      "Almacenar la dirección MAC de destino.",
+      "Comprimir los datos."
+    ],
+    "a": 1,
+    "info": "Permite funciones de diagnóstico y control como registro de ruta o timestamp."
+  },
+  {
+    "q": "Si una empresa recibe la red 200.10.10.0/24 y decide usar una máscara /26, ¿cuál es la dirección de la última subred utilizable?",
+    "options": [
+      "200.10.10.0",
+      "200.10.10.64",
+      "200.10.10.128",
+      "200.10.10.192"
+    ],
+    "a": 3,
+    "info": "Con /26 el salto es 64: las 4 subredes son .0, .64, .128 y .192."
+  },
+  {
+    "q": "¿Qué indica la máscara de subred 255.255.255.252 (/30)?",
+    "options": [
+      "Una red con 254 hosts.",
+      "Una red punto a punto con solo 2 direcciones de host válidas.",
+      "Una red de multicast.",
+      "Una dirección de host individual (/32)."
+    ],
+    "a": 1,
+    "info": "/30 brinda 2 hosts utilizables, ideal para enlaces punto a punto."
+  },
+  {
+    "q": "¿En qué orden aparecen las direcciones en el encabezado IP?",
+    "options": [
+      "Primero Destino, luego Origen.",
+      "Primero Origen, luego Destino.",
+      "Solo aparece la de Destino.",
+      "Depende del bit de bandera."
+    ],
+    "a": 1,
+    "info": "En IP primero va la dirección de Origen y luego la de Destino."
+  },
+  {
+    "q": "¿Qué es un 'Gateway por Defecto'?",
+    "options": [
+      "Un servidor DNS.",
+      "La IP de la interfaz del router local que permite a los hosts comunicarse con redes remotas.",
+      "La IP de broadcast.",
+      "El switch principal."
+    ],
+    "a": 1,
+    "info": "La interfaz del router local que permite alcanzar redes remotas."
+  },
+  {
+    "q": "¿Cuál es el rango de direcciones IP privadas de Clase C según RFC 1918?",
+    "options": [
+      "192.0.0.0 a 192.255.255.255",
+      "192.168.0.0 a 192.168.255.255",
+      "192.168.1.0 a 192.168.1.255",
+      "172.16.0.0 a 172.31.255.255"
+    ],
+    "a": 1,
+    "info": "El rango privado de Clase C es 192.168.0.0 a 192.168.255.255."
+  },
+  {
+    "q": "Al calcular subredes, ¿por qué se restan 2 direcciones del total de combinaciones posibles para los hosts?",
+    "options": [
+      "Para reservar dos direcciones para el router.",
+      "Porque la primera dirección es la ID de red y la última es la de Broadcast, y no se pueden asignar a interfaces.",
+      "Para uso de DNS y DHCP.",
+      "Por ineficiencia del protocolo binario."
+    ],
+    "a": 1,
+    "info": "Se reservan la dirección de subred y la dirección de broadcast."
+  },
+  {
+    "q": "Si la dirección IP es 10.10.10.10 y la máscara es 255.0.0.0, ¿cuál es la dirección de broadcast?",
+    "options": [
+      "10.10.10.255",
+      "10.255.255.255",
+      "10.10.255.255",
+      "255.255.255.255"
+    ],
+    "a": 1,
+    "info": "En 10.0.0.0/8, el broadcast es 10.255.255.255."
+  },
+  {
+    "q": "¿Qué significa que el protocolo IP sea 'No fiable'?",
+    "options": [
+      "Que los datos siempre llegan corruptos.",
+      "Que no garantiza la entrega, no verifica el orden y no solicita retransmisión de paquetes perdidos (best effort).",
+      "Que no usa cifrado.",
+      "Que solo funciona en redes locales."
+    ],
+    "a": 1,
+    "info": "Opera bajo 'best effort' sin garantizar entrega ni orden."
+  },
+  {
+    "q": "¿Qué es una dirección de red 'Classful'?",
+    "options": [
+      "Una red que utiliza máscaras de longitud variable (VLSM).",
+      "Una red que utiliza las máscaras por defecto según la clase de su primer octeto (A=/8, B=/16, C=/24).",
+      "Una red privada.",
+      "Una red IPv6."
+    ],
+    "a": 1,
+    "info": "Usa las máscaras por defecto asociadas a cada clase (/8, /16, /24)."
+  },
+  {
+    "q": "¿Cuál es la función principal de la Capa de Interred (Internet) donde reside IP?",
+    "options": [
+      "Corrección de errores.",
+      "Direccionamiento lógico y enrutamiento de paquetes a través de múltiples redes.",
+      "Control de acceso al medio.",
+      "Presentación de datos al usuario."
+    ],
+    "a": 1,
+    "info": "Direccionamiento lógico y encaminamiento de paquetes entre redes."
+  },
+  {
+    "q": "En la cabecera IPv4, el campo 'Versión' tiene 4 bits. ¿Qué valor binario lleva para IPv4?",
+    "options": [
+      "0110",
+      "0100",
+      "0001",
+      "1111"
+    ],
+    "a": 1,
+    "info": "0100 en binario equivale a 4."
+  },
+  {
+    "q": "¿Qué relación existe entre la dirección MAC y la dirección IP en el proceso de encapsulamiento?",
+    "options": [
+      "Son lo mismo.",
+      "La IP cambia en cada salto, la MAC se mantiene.",
+      "La IP identifica el destino final (lógico) y se mantiene; la MAC identifica el próximo salto físico y cambia en cada router.",
+      "La MAC encapsula a la IP dentro del paquete."
+    ],
+    "a": 2,
+    "info": "La IP identifica origen/destino extremo a extremo; las MACs cambian en cada salto de enlace."
+  },
+  {
+    "q": "¿Qué es CIDR (Classless Inter-Domain Routing)?",
+    "options": [
+      "Un protocolo de correo.",
+      "Un método para asignar direcciones IP y enrutamiento que abandona las clases rígidas (A, B, C) usando máscaras de longitud flexible (/n).",
+      "Un tipo de cable.",
+      "El nombre antiguo de DNS."
+    ],
+    "a": 1,
+    "info": "Enrutamiento sin clases mediante prefijos /n flexibles."
+  },
+  {
+    "q": "Si tengo la red 192.168.1.0/24 y quiero dividirla en subredes que soporten al menos 30 hosts cada una, ¿qué máscara debo usar?",
+    "options": [
+      "/26 (255.255.255.192)",
+      "/27 (255.255.255.224)",
+      "/28 (255.255.255.240)",
+      "/29 (255.255.255.248)"
+    ],
+    "a": 1,
+    "info": "Con /27 quedan 5 bits de host: 2^5 - 2 = 30 hosts útiles."
+  },
+  {
+    "q": "En una dirección de Clase A, el primer bit siempre es:",
+    "options": [
+      "1",
+      "0",
+      "10",
+      "110"
+    ],
+    "a": 1,
+    "info": "La Clase A comienza con el bit más significativo en 0."
+  },
+  {
+    "q": "¿Qué pasa si configuro mal la Máscara de Subred en una PC?",
+    "options": [
+      "La PC funcionará más lento.",
+      "La PC puede creer incorrectamente que hosts remotos están en su red local (y no enviará al gateway) o viceversa, perdiendo conectividad.",
+      "La PC cambiará su IP automáticamente.",
+      "No pasa nada, el router lo corrige."
+    ],
+    "a": 1,
+    "info": "Altera la determinación de qué destinos son locales o remotos."
+  },
+  {
+    "q": "¿Qué es una 'Dirección de Loopback'?",
+    "options": [
+      "Una dirección para probar la tarjeta de red propia (localhost), rango 127.0.0.0/8.",
+      "Una dirección de broadcast.",
+      "Una dirección pública.",
+      "Una dirección de servidor."
+    ],
+    "a": 0,
+    "info": "Rango 127.0.0.0/8 destinado a pruebas locales en el propio host."
+  },
+  {
+    "q": "En el esquema de direccionamiento IPv4, las direcciones se agotan. ¿Qué tecnología ayudó a retrasar este agotamiento permitiendo múltiples dispositivos privados salir con una sola IP pública?",
+    "options": [
+      "DHCP",
+      "DNS",
+      "NAT/PAT",
+      "ARP"
+    ],
+    "a": 2,
+    "info": "NAT/PAT permite compartir direcciones IP públicas entre múltiples hosts privados."
+  },
+  {
+    "q": "¿Cómo se calcula la cantidad de hosts válidos en una subred?",
+    "options": [
+      "2 elevado a la cantidad de bits de host.",
+      "2 elevado a la cantidad de bits de red.",
+      "(2 elevado a la cantidad de bits de host) - 2.",
+      "(2 elevado a la cantidad de bits de red) - 2."
+    ],
+    "a": 2,
+    "info": "(2^h) - 2, donde h es la cantidad de bits de host."
+  },
+  {
+    "q": "Si un paquete debe ser fragmentado, ¿qué campo se copia idéntico en todos los fragmentos para que el destino sepa que pertenecen al mismo paquete original?",
+    "options": [
+      "Fragment Offset.",
+      "Identification (Identificación).",
+      "Flags.",
+      "Checksum."
+    ],
+    "a": 1,
+    "info": "El campo Identification agrupa los fragmentos del mismo datagrama original."
+  },
+  {
+    "q": "¿Qué rango de direcciones IP se utiliza para 'Link-Local' (cuando falla DHCP en Windows)?",
+    "options": [
+      "192.168.x.x",
+      "10.x.x.x",
+      "169.254.x.x",
+      "127.x.x.x"
+    ],
+    "a": 2,
+    "info": "APIPA utiliza el bloque 169.254.0.0/16."
+  },
+  {
+    "q": "En la notación /24, ¿cuál es la máscara decimal punteada?",
+    "options": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.255"
+    ],
+    "a": 2,
+    "info": "/24 corresponde a 255.255.255.0."
+  },
+  {
+    "q": "¿Qué es VLSM (Variable Length Subnet Mask)?",
+    "options": [
+      "Usar la misma máscara para todas las subredes.",
+      "La capacidad de usar máscaras de diferentes longitudes dentro de la misma red principal para optimizar el espacio de direcciones (ej. /30 para enlaces, /24 para LANs).",
+      "Un protocolo de enrutamiento.",
+      "Una versión de IPv6."
+    ],
+    "a": 1,
+    "info": "Permite subredes de distintos tamaños dentro de una misma red."
+  },
+  {
+    "q": "Si la máscara es 255.255.255.192 (/26), ¿cuál es el 'salto' o incremento mágico para calcular las subredes?",
+    "options": [
+      "32",
+      "64",
+      "128",
+      "16"
+    ],
+    "a": 1,
+    "info": "256 - 192 = 64."
+  },
+  {
+    "q": "¿Qué dispositivo de red realiza la fragmentación de paquetes si es necesario?",
+    "options": [
+      "Switch.",
+      "Hub.",
+      "Router.",
+      "Cable."
+    ],
+    "a": 2,
+    "info": "Los routers fragmentan paquetes cuando el MTU de salida es menor (salvo DF=1)."
+  },
+  {
+    "q": "¿Cuántos bits tiene una dirección IPv4?",
+    "options": [
+      "32 bits (4 bytes).",
+      "48 bits (6 bytes).",
+      "64 bits (8 bytes).",
+      "128 bits (16 bytes)."
+    ],
+    "a": 0,
+    "info": "IPv4 tiene 32 bits (4 bytes)."
+  },
+  {
+    "q": "¿Qué significa que IP sea 'No orientado a conexión'?",
+    "options": [
+      "Que no funciona.",
+      "Que no establece un circuito o sesión previa con el destino antes de enviar el primer paquete; cada paquete se trata independientemente.",
+      "Que no usa cables.",
+      "Que solo usa UDP."
+    ],
+    "a": 1,
+    "info": "Cada paquete se envía y trata de forma independiente sin establecer conexión previa."
+  },
+  {
+    "q": "En una red /30 (255.255.255.252), ¿cuál es el uso típico?",
+    "options": [
+      "Una LAN de oficina.",
+      "Un enlace punto a punto entre dos routers.",
+      "Una red Wi-Fi pública.",
+      "Un servidor DHCP."
+    ],
+    "a": 1,
+    "info": "Enlaces punto a punto (ej. entre routers) donde solo se necesitan 2 IPs de host."
+  },
+  {
+    "q": "Si un paquete tiene TTL=1 al llegar a un router, ¿qué sucede?",
+    "options": [
+      "El router lo envía.",
+      "El router decrementa a 0, descarta el paquete y avisa al origen.",
+      "El router incrementa el TTL.",
+      "El router lo guarda."
+    ],
+    "a": 1,
+    "info": "Al decrementar en 1 llega a 0, se descarta y se notifica al origen."
+  }
+]

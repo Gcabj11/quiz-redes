@@ -21,128 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // CONFIGURACIÓN DE TEMAS Y ARCHIVOS JSON
   // Bancos organizados por parcial para práctica, búsqueda y simulacros.
   // ==========================================
-  const TOPICS = {
-    'arquitectura': {
-      id: 'arquitectura',
-      title: 'Arquitectura de Redes',
-      file: 'redes_de_datos_arquitectura_de_redes_editado.json',
-      expectedCount: 50,
-      summary: 'Modelos OSI / TCP/IP',
-      parcial: 1
-    },
-    'acceso-medio': {
-      id: 'acceso-medio',
-      title: 'Capa de acceso al medio',
-      file: 'redes_de_datos_capa_de_acceso_al_medio_editado.json',
-      expectedCount: 47,
-      summary: 'CSMA/CD, Ethernet, MAC',
-      parcial: 1
-    },
-    'ipv4': {
-      id: 'ipv4',
-      title: 'IPv4',
-      file: 'redes_de_datos_ipv4_editado.json',
-      expectedCount: 39,
-      summary: 'Subnetting, VLSM, Clases',
-      parcial: 1
-    },
-    'unidad1': {
-      id: 'unidad1',
-      title: 'Fundamentos de redes',
-      file: 'redes_de_datos_unidad_1_editado.json',
-      expectedCount: 40,
-      summary: 'Arquitectura, modelos y conceptos',
-      parcial: 1
-    },
-    'unidad2': {
-      id: 'unidad2',
-      title: 'Enlace de datos y conmutación',
-      file: 'redes_de_datos_unidad_2_editado.json',
-      expectedCount: 135,
-      summary: 'Tramas, Ethernet y switching',
-      parcial: 1
-    },
-    'unidad3': {
-      id: 'unidad3',
-      title: 'Capa de Red y enrutamiento',
-      file: 'redes_de_datos_unidad_3_editado.json',
-      expectedCount: 60,
-      summary: 'Direccionamiento IPv4 y protocolos de ruteo',
-      parcial: 1
-    },
-    'p2-unidad3': {
-      id: 'p2-unidad3',
-      title: 'Enrutamiento y MPLS',
-      file: 'redes_de_datos_unidad_3_p2.json',
-      expectedCount: 49,
-      summary: 'Rutas, protocolos y etiquetas MPLS',
-      parcial: 2
-    },
-    'p2-unidad4': {
-      id: 'p2-unidad4',
-      title: 'Direccionamiento IP y DHCP',
-      file: 'redes_de_datos_unidad_4_p2.json',
-      expectedCount: 58,
-      summary: 'IPv4, IPv6, ARP y configuración dinámica',
-      parcial: 2
-    },
-    'p3-aplicacion': {
-      id: 'p3-aplicacion',
-      title: 'Capa de Aplicación',
-      file: 'redes_de_datos_capa_aplicacion_editado.json',
-      expectedCount: 31,
-      summary: 'DNS, FTP, HTTP y SNMP',
-      parcial: 3
-    },
-    'p3-integradoras': {
-      id: 'p3-integradoras',
-      title: 'Repaso integrador de redes',
-      file: 'redes_de_datos_integradoras_editado.json',
-      expectedCount: 108,
-      summary: 'Preguntas que combinan varias unidades',
-      parcial: 3
-    },
-    'p3-nat-pat': {
-      id: 'p3-nat-pat',
-      title: 'NAT / PAT',
-      file: 'redes_de_datos_nat___pat_editado.json',
-      expectedCount: 29,
-      summary: 'Traducción de direcciones',
-      parcial: 3
-    },
-    'p3-pregunteros': {
-      id: 'p3-pregunteros',
-      title: 'Banco de preguntas de repaso',
-      file: 'redes_de_datos_pregunteros_editado.json',
-      expectedCount: 90,
-      summary: 'Repaso general de los contenidos',
-      parcial: 3
-    },
-    'p3-seguridad': {
-      id: 'p3-seguridad',
-      title: 'Seguridad',
-      file: 'redes_de_datos_seguridad_editado.json',
-      expectedCount: 30,
-      summary: 'Firewall, VPN e IPsec',
-      parcial: 3
-    },
-    'p3-tcp': {
-      id: 'p3-tcp',
-      title: 'TCP',
-      file: 'redes_de_datos_tcp_editado.json',
-      expectedCount: 30,
-      summary: 'Transporte confiable',
-      parcial: 3
-    },
-    'p3-voz-ip': {
-      id: 'p3-voz-ip',
-      title: 'Voz sobre IP',
-      file: 'redes_de_datos_voz___ip_editado.json',
-      expectedCount: 30,
-      summary: 'VoIP, SIP y RTP',
-      parcial: 3
-    }
-  };
+  const TOPICS = window.QUIZ_TOPICS;
 
   const TOPIC_ICON_SVGS = {
     arquitectura: `<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="7" rx="1.5"/><rect x="13" y="14" width="8" height="7" rx="1.5"/><path d="M7 10v4a2 2 0 0 0 2 2h4"/><circle cx="6" cy="6.5" r=".6" fill="currentColor"/><circle cx="16" cy="17.5" r=".6" fill="currentColor"/></svg>`,
@@ -416,6 +295,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnDialogCancel    = document.getElementById('btn-dialog-cancel');
   const btnDialogConfirm   = document.getElementById('btn-dialog-confirm');
   const toastEl            = document.getElementById('toast');
+  const modalFocusReturns = new WeakMap();
+  let activeModal = null;
+
+  function getTopOpenModal() {
+    const modals = [...document.querySelectorAll('.modal-backdrop')];
+    return modals.reverse().find(modal => window.getComputedStyle(modal).display !== 'none') || null;
+  }
+
+  function getModalFocusableElements(modal) {
+    return [...modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter(element => element.getClientRects().length > 0);
+  }
+
+  function focusFirstModalElement(modal) {
+    const [firstFocusable] = getModalFocusableElements(modal);
+    if (firstFocusable) firstFocusable.focus();
+    else modal.focus();
+  }
+
+  function synchronizeModalFocus() {
+    const nextModal = getTopOpenModal();
+    if (nextModal === activeModal) return;
+
+    const previousModal = activeModal;
+    activeModal = nextModal;
+    if (!nextModal) {
+      if (previousModal) {
+        const returnTarget = modalFocusReturns.get(previousModal);
+        modalFocusReturns.delete(previousModal);
+        if (returnTarget && returnTarget.isConnected) returnTarget.focus();
+      }
+      return;
+    }
+
+    if (previousModal && window.getComputedStyle(previousModal).display === 'none') {
+      const returnTarget = modalFocusReturns.get(previousModal);
+      modalFocusReturns.delete(previousModal);
+      if (returnTarget && nextModal.contains(returnTarget)) {
+        returnTarget.focus();
+        return;
+      }
+      if (returnTarget && !modalFocusReturns.has(nextModal)) {
+        modalFocusReturns.set(nextModal, returnTarget);
+      }
+    } else if (!modalFocusReturns.has(nextModal)) {
+      modalFocusReturns.set(nextModal, document.activeElement);
+    }
+
+    focusFirstModalElement(nextModal);
+  }
+
+  const modalFocusObserver = new MutationObserver(records => {
+    if (records.some(record => record.target.classList.contains('modal-backdrop'))) {
+      synchronizeModalFocus();
+    }
+  });
+  modalFocusObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['style'],
+    subtree: true
+  });
 
   // ==========================================
   // MOTOR 1: FONDO DE TOPOLOGÍA DE RED (CANVAS)
@@ -453,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function createNetworkNodes() {
       bgParticles = [];
-      const count = bgWidth < 768 ? 24 : 46;
+      const count = bgWidth < 768 ? 16 : 30;
       for (let i = 0; i < count; i++) {
         bgParticles.push({
           x: Math.random() * bgWidth,
@@ -514,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const glowAlpha = 0.4 + Math.sin(p.pulse) * 0.2;
       bgCtx.beginPath();
       bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      bgCtx.fillStyle = `rgba(56, 189, 248, ${glowAlpha})`;
+      bgCtx.fillStyle = `rgba(52, 211, 153, ${glowAlpha})`;
       bgCtx.fill();
 
       for (let j = i + 1; j < bgParticles.length; j++) {
@@ -529,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
           bgCtx.beginPath();
           bgCtx.moveTo(p.x, p.y);
           bgCtx.lineTo(p2.x, p2.y);
-          bgCtx.strokeStyle = `rgba(14, 165, 233, ${alpha})`;
+          bgCtx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
           bgCtx.lineWidth = 1;
           bgCtx.stroke();
         }
@@ -544,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bgCtx.beginPath();
         bgCtx.moveTo(p.x, p.y);
         bgCtx.lineTo(mousePos.x, mousePos.y);
-        bgCtx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+        bgCtx.strokeStyle = `rgba(52, 211, 153, ${alpha})`;
         bgCtx.lineWidth = 1.2;
         bgCtx.stroke();
       }
@@ -1317,9 +1258,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let totalBank = 0;
     for (const topicId in TOPICS) {
       const topic = TOPICS[topicId];
-      const count = (masterQuestionsByTopic[topicId] && masterQuestionsByTopic[topicId].length)
-                    ? masterQuestionsByTopic[topicId].length
-                    : topic.expectedCount;
+      const bank = masterQuestionsByTopic[topicId];
+      const count = Array.isArray(bank) ? bank.length : 0;
       totalBank += count;
       const metaEl = document.getElementById(`card-meta-${topicId}`);
       if (metaEl) {
@@ -1694,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalConfigTopicTitle.textContent = customTitle || topic.title || topicId;
 
     const pool = customPool || (masterQuestionsByTopic[topicId] || []);
-    const totalCount = pool.length || (TOPICS[topicId] ? TOPICS[topicId].expectedCount : 15);
+    const totalCount = pool.length;
     if (modalConfigTotalCount) modalConfigTotalCount.textContent = totalCount;
 
     // Reset format selector to quiz by default
@@ -3312,32 +3252,32 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
 
   function handleKeyboardShortcuts(e) {
-    // Diálogo de confirmación / alerta abierto
-    if (appDialogModal && appDialogModal.style.display === 'flex') {
-      if (e.key === 'Escape') {
+    const openModal = getTopOpenModal();
+    if (openModal) {
+      if (e.key === 'Tab') {
+        const focusableElements = getModalFocusableElements(openModal);
+        if (focusableElements.length === 0) {
+          e.preventDefault();
+          openModal.focus();
+        } else {
+          const firstFocusable = focusableElements[0];
+          const lastFocusable = focusableElements[focusableElements.length - 1];
+          if (e.shiftKey && (document.activeElement === firstFocusable || !openModal.contains(document.activeElement))) {
+            e.preventDefault();
+            lastFocusable.focus();
+          } else if (!e.shiftKey && (document.activeElement === lastFocusable || !openModal.contains(document.activeElement))) {
+            e.preventDefault();
+            firstFocusable.focus();
+          }
+        }
+      } else if (openModal === appDialogModal && e.key === 'Escape') {
         e.preventDefault();
         closeAppDialog(false);
-      } else if (e.key === 'Enter') {
+      } else if (openModal === appDialogModal && e.key === 'Enter') {
         e.preventDefault();
         closeAppDialog(true);
-      }
-      return;
-    }
-
-    // Modales abiertos: solo Escape
-    if (
-      modalLengthConfig.style.display === 'flex' ||
-      corsModal.style.display === 'flex' ||
-      (questionMapModal && questionMapModal.style.display === 'flex') ||
-      (historyModal && historyModal.style.display === 'flex') ||
-      (simulacroConfigModal && simulacroConfigModal.style.display === 'flex')
-    ) {
-      if (e.key === 'Escape') {
-        modalLengthConfig.style.display = 'none';
-        corsModal.style.display = 'none';
-        if (questionMapModal) questionMapModal.style.display = 'none';
-        if (historyModal) historyModal.style.display = 'none';
-        if (simulacroConfigModal) simulacroConfigModal.style.display = 'none';
+      } else if (e.key === 'Escape') {
+        openModal.style.display = 'none';
       }
       return;
     }
@@ -3820,7 +3760,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     return new Promise((resolve) => {
       dialogResolver = resolve;
-      btnDialogConfirm.focus();
     });
   }
 
@@ -3841,7 +3780,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     return new Promise((resolve) => {
       dialogResolver = resolve;
-      btnDialogConfirm.focus();
     });
   }
 
@@ -3866,8 +3804,11 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.onload = async (e) => {
       try {
         const data = JSON.parse(e.target.result);
-        if (!Array.isArray(data) || data.length === 0 || !data[0].q || !data[0].options) {
-          throw new Error('El archivo no posee el formato esperado ({q, options, a, info}).');
+        const validation = QuizBankValidation.validateQuestionBank(data, {
+          requiredOptionCount: 4
+        });
+        if (!validation.valid) {
+          throw new Error(`El archivo no posee el formato esperado:\n${validation.errors.join('\n')}`);
         }
 
         let title = file.name.replace('.json', '').replace(/_/g, ' ');

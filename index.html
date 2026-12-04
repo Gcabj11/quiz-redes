@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b100f">
-  <meta name="description" content="Simulacros y práctica por temas de Redes de Datos con 826 preguntas, modos de repaso y seguimiento de progreso.">
+  <meta name="description" content="Simulacros y práctica por temas de Redes de Datos con 842 preguntas, modos de repaso y seguimiento de progreso.">
   <title>Redes de Datos | Parciales 1, 2 y 3</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b100f'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%2334d399'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%232dd4bf'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%2334d399'/%3E%3Cpath d='M11.5 11.5L14.5 20.5M20.5 11.5L17.5 20.5M12 10H20' stroke='%2334d399' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -97,7 +97,7 @@
       <div class="menu-kpi-strip" role="group" aria-label="Resumen de progreso">
         <div class="kpi-pill">
           <span class="kpi-pill-label">Banco total</span>
-          <span class="kpi-pill-value"><span id="kpi-total-questions">826</span> preguntas</span>
+          <span class="kpi-pill-value"><span id="kpi-total-questions">842</span> preguntas</span>
         </div>
         <div class="kpi-pill">
           <span class="kpi-pill-label">Temas practicados</span>
@@ -720,7 +720,7 @@
     </main>
 
     <!-- MODAL: SELECTOR DE LONGITUD Y FORMATO DE CUESTIONARIO -->
-    <div id="modal-length-config" class="modal-backdrop" style="display: none;">
+    <div id="modal-length-config" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modal-config-topic-title" tabindex="-1">
       <div class="modal-box modal-box-config">
         <div class="config-header">
           <h3 id="modal-config-topic-title" class="modal-title">Configurar Sesión de Estudio</h3>
@@ -805,12 +805,12 @@
     </div>
 
     <!-- Modal para error de CORS con selector directo -->
-    <div id="cors-modal" class="modal-backdrop" style="display: none;">
+    <div id="cors-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="cors-modal-title" tabindex="-1">
       <div class="modal-box">
         <div class="modal-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
-        <h3 class="modal-title">Acceso Local Restringido (CORS)</h3>
+        <h3 id="cors-modal-title" class="modal-title">Acceso Local Restringido (CORS)</h3>
         <p class="modal-desc">
           Al abrir el archivo directamente con <code>file://</code>, el navegador bloquea la lectura automática de <code id="cors-modal-filename">archivo.json</code> por seguridad.
         </p>
@@ -944,7 +944,9 @@
 
   </div>
 
-  <!-- Scripts: Primero la base de datos embebida (para funcionamiento sin CORS ni servidor), luego la lógica de app.js -->
+  <!-- Datos y utilidades cargados como scripts clásicos para conservar compatibilidad con file:// -->
+  <script src="quiz-topics.js"></script>
+  <script src="quiz-bank-validation.js"></script>
   <script src="data.js"></script>
   <script src="quiz-core.js"></script>
   <script src="quiz-storage.js"></script>

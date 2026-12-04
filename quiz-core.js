@@ -1,10 +1,42 @@
 (function (root) {
+  const searchTextCache = new WeakMap();
+
   function normalizeSearchText(value) {
     return String(value || '')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLocaleLowerCase('es')
       .trim();
+  }
+
+  function getSearchableText(topic, question) {
+    const options = Array.isArray(question.options) ? question.options : [];
+    const cached = searchTextCache.get(question);
+    if (
+      cached &&
+      cached.topicTitle === topic.title &&
+      cached.question === question.q &&
+      cached.info === question.info &&
+      cached.options.length === options.length &&
+      cached.options.every((option, index) => option === options[index])
+    ) {
+      return cached.text;
+    }
+
+    const text = normalizeSearchText([
+      topic.title,
+      question.q,
+      question.info,
+      ...options
+    ].join(' '));
+    searchTextCache.set(question, {
+      topicTitle: topic.title,
+      question: question.q,
+      info: question.info,
+      options: [...options],
+      text
+    });
+    return text;
   }
 
   function searchQuestions(query, topics, questionBanks) {
@@ -16,12 +48,7 @@
       const topic = topics[topicId];
       const questions = questionBanks[topicId] || [];
       questions.forEach(question => {
-        const searchableText = normalizeSearchText([
-          topic.title,
-          question.q,
-          question.info,
-          ...question.options
-        ].join(' '));
+        const searchableText = getSearchableText(topic, question);
         if (!terms.every(term => searchableText.includes(term))) return;
 
         matches.push({

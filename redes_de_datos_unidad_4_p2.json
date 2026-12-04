@@ -671,15 +671,15 @@
     "info": "ICMP pertenece a la capa de Interred y se encapsula dentro de paquetes IP para reportar errores y diagnósticos."
   },
   {
-    "q": "¿Qué dirección IP de destino lleva un paquete ARP Request en una red local?",
+    "q": "En un ARP Request enviado por un host Ethernet, ¿a qué dirección MAC de destino se envía la trama?",
     "options": [
-      "La dirección IP de broadcast 255.255.255.255",
-      "La dirección IP de destino cuya dirección MAC se quiere resolver",
-      "La dirección IP del gateway predeterminado",
-      "La dirección IP 0.0.0.0"
+      "A FF:FF:FF:FF:FF:FF (broadcast)",
+      "A la MAC del gateway predeterminado",
+      "A la MAC asociada a la IP objetivo que se quiere resolver",
+      "A 01:00:5E:00:00:01 (multicast)"
     ],
     "a": 0,
-    "info": "En una solicitud ARP dentro de la LAN, la trama Ethernet va a broadcast (FF:FF:FF:FF:FF:FF) y el paquete solicita resolver la IP destino."
+    "info": "La trama Ethernet que transporta el ARP Request se envía a la MAC de broadcast porque todavía se desconoce la MAC destino. El mensaje ARP incluye la IP objetivo que se desea resolver."
   },
   {
     "q": "Cuando una PC envía un mensaje ARP Reply en respuesta a una consulta ARP, ¿cómo se envía esa trama?",
@@ -715,7 +715,7 @@
     "info": "BOOTP utiliza asignaciones estáticas vinculadas a la dirección MAC/interfaz, por lo que al mover el equipo a otra subred hay que ajustar la IP asignada para esa red."
   },
   {
-    "q": "Al configurar un servidor con la dirección IPv6 2001::2460:34:0:980, ¿cómo se escribe expandida en grupos de 16 bits sin ceros a la izquierda?",
+    "q": "Al configurar un servidor con la dirección IPv6 2001::2460:34:0:980, ¿cómo se escribe expandida en ocho grupos de 16 bits, completando cada grupo con cuatro dígitos hexadecimales?",
     "options": [
       "2001:0000:0000:0000:2460:0034:0000:0980",
       "2001:0000:0000:2460:0034:0000:0000:0980",
